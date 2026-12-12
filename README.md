@@ -1,58 +1,65 @@
-# edge-portfolio
+# andreamontana.com
 
-Andrea Montaña's site. The landing runs her existing hero unchanged; the
-information architecture is being rebuilt around it.
+Portfolio of Andrea Montaña, B.S. Computer Science & Artificial Intelligence at
+IE University (expected July 2028). Static site, deployed to GitHub Pages.
+
+**Live:** https://andreamontana.com
+
+## Pages
+
+| Path | Content |
+| --- | --- |
+| `/` | Landing page with the WebGL portrait |
+| `/online/` | Project index, filterable by subject |
+| `/online/<project>/` | Case studies: GLOBO, NoteCrafted, Top Living, 3D Anatomy, Robopreneur, DJESTHESIA, Sona, Ladybug Girl, Alma de María, OptiTrack, Isolation, Arcade, Polar Club |
+| `/experience/` | Work, research, education, leadership, certificates, skills |
+| `/contact/` | Contact details and internship availability |
+| `/coursework/` | University coursework |
+| `/design-art/` | Drawing, painting and digital design |
+
+`/off-track/`, `/online/battleship/`, `/online/the-shop/` and `/online/plia/`
+are redirects kept so old links still resolve.
+
+## Repository layout
+
+```
+index.html, <page>/index.html   pages
+custom/                         page styles, scripts, images and video
+ui/                             shared nav, translation (i18n.js) and base styles
+assets/                         Webflow stylesheet and runtime, WebGL bundle (runtime/dev-js/site-gl.js)
+gl/                             3D models, textures, decoders and font atlases used by the WebGL bundle
+rive/, vendor/                  Rive animations and the Rive runtime
+projects/plia/                  Android source for NoteCrafted (formerly PLIA)
+llms.txt, sitemap.xml, robots.txt
+```
+
+## Run locally
 
 ```bash
-python -m http.server 8920
+python serve.py        # http://localhost:8735, sends no-store so edits show on reload
 ```
 
-## Why the whole runtime is here
+Any static server works; `serve.py` only disables caching.
 
-The hero cannot be extracted. It mounts on a single `<div data-gl="head">`, but
-the bundle that fills that div (`assets/lando.itsoffbrand.io/dev-js/`) boots the
-entire site first: its entry awaits `allriveloaded`, so it will not mount any
-scene until every Rive canvas on the page has loaded, and it expects Lenis and
-GSAP to be running too.
+## Deploy
 
-Lifting just the bundle, its GL assets and the mount div into a bare page was
-tried. `window.landoGL` appears and registers all six scenes, then the boot
-throws `Cannot read properties of undefined (reading 'style')` and nothing
-mounts: zero canvases. A working hero means the working page.
+Pushing to `main` runs `.github/workflows/pages.yml`, which publishes the
+repository root to GitHub Pages. `CNAME` binds the custom domain.
 
-That is the trade this repo takes: the full template, about 63MB, in exchange
-for a hero that behaves exactly as the live one does.
+## Editing notes
 
-## Layout
+- **Translations (EN/ES/DE).** English is written in the HTML. Spanish and
+  German live in `ui/i18n.js` (site-wide strings), `custom/projects.js`
+  (project summaries) and `custom/experience-content.js` (Experience page).
+  Change all three languages together.
+- **Cache busting.** Stylesheets and scripts are linked with `?v=<date-tag>`.
+  Bump the tag when editing a file, or browsers keep the old copy.
+- **Internal links** carry `data-taxi-ignore`, which keeps the template's
+  page-transition router from intercepting them.
 
-```
-index.html      her landing, running the real hero
-custom/         her css and scripts
-gl/             models, textures, draco, basis, hdri, fonts
-assets/         the mirrored template bundles and images
-rive/           rive animations the bundle waits on
-online/ off-track/ calendar/ coursework/   her other pages
-structure/      the rebuilt landing, to be merged onto the above
-```
+## Credits
 
-`structure/` holds the version built on the portfolio layout: astronaut brand
-with no tabs, overlay menu, en/es/de, hero band, four section panels. It is the
-target arrangement. The job now is to move that structure onto the page above
-without disturbing the hero.
-
-## Not included on purpose
-
-**`CNAME`.** Her live repo claims `andreamontana.com`. A second repo publishing
-the same CNAME would fight the live site for the domain, so it is deliberately
-absent. Add it only when this repo is the one meant to serve that domain, and
-remove it from the other at the same time.
-
-## Notes
-
-- All internal links carry `data-taxi-ignore`; the Taxi.js page transitions
-  crash on subpages without it.
-- `custom/custom.css` is cache-busted with `?v=YYYYMMDDx` in every page's
-  `<link>`. Bump it on any CSS edit or the change will not take.
-- The loading screen is `custom/loading.mp4`: 2.45MB and not preloaded, so it
-  downloads before it can display. Worth revisiting.
-- `THEEDGE-README.md` is the original repo's readme, kept for its notes.
+The page shell, WebGL runtime and Rive animations are adapted from a
+third-party Webflow site. Content, case studies, project pages and the code in
+`custom/` (other than `custom/vendor/`) and `ui/` are my own. Earth imagery: NASA Earth Observatory (see
+`custom/journey-assets/CREDITS.md`).
