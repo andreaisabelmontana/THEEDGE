@@ -6,7 +6,7 @@ window.EDGE_PROJECTS = [
   "helm": "20",
   "year": 2026,
   "date": "2026 · Ongoing",
-  "tagline": "Ongoing support for data analysis, information management and reporting for Bogotá City Government’s International Relations Department.",
+  "tagline": "Dashboard prototypes with interactive maps, filters and 17 proposed indicators for Bogotá City Government’s international cooperation reporting.",
   "label": "PROFESSIONAL CONTRIBUTION",
   "track": "Professional",
   "categories": [
@@ -23,9 +23,9 @@ window.EDGE_PROJECTS = [
   ],
   "typeLabel": "Professional contribution",
   "summary": {
-    "en": "Ongoing support for data analysis, information management and reporting for Bogotá City Government’s International Relations Department.",
-    "es": "Apoyo continuo al análisis de datos, la gestión de información y la elaboración de informes para la Consejería Distrital de Relaciones Internacionales de Bogotá.",
-    "de": "Laufende Unterstützung bei Datenanalyse, Informationsmanagement und Berichterstattung für die Abteilung für internationale Beziehungen der Stadt Bogotá."
+    "en": "Dashboard prototypes with interactive maps, filters and 17 proposed indicators for Bogotá City Government’s international cooperation reporting.",
+    "es": "Prototipos de tableros con mapas interactivos, filtros y 17 indicadores propuestos para los reportes de cooperación internacional de la Alcaldía de Bogotá.",
+    "de": "Dashboard-Prototypen mit interaktiven Karten, Filtern und 17 vorgeschlagenen Indikatoren für die Berichterstattung der Stadt Bogotá zur internationalen Zusammenarbeit."
   },
   "typeLabels": {
     "en": "Professional contribution",
@@ -41,7 +41,7 @@ window.EDGE_PROJECTS = [
   "helm": "18",
   "year": 2026,
   "date": "2025–2026 · In development",
-  "tagline": "A native Android tablet notebook for handwritten thinking and thoughtful AI assistance, evolved from an earlier web AI-tutor demo.",
+  "tagline": "A native Android tablet notebook with handwriting input and an AI tutor, rebuilt from an earlier web demo.",
   "label": "LEARNING & AI",
   "track": "Personal",
   "categories": [
@@ -68,9 +68,9 @@ window.EDGE_PROJECTS = [
   ],
   "typeLabel": "Android tablet · Learning & AI",
   "summary": {
-    "en": "A native Android tablet notebook for handwritten thinking and thoughtful AI assistance, evolved from an earlier web AI-tutor demo.",
-    "es": "Un cuaderno nativo de Android para tabletas, centrado en escribir a mano y recibir ayuda de IA con intención. Evoluciona de una primera demo web de tutor de IA.",
-    "de": "Ein natives Android-Notizbuch für Tablets: handschriftlich denken und KI gezielt nutzen. Entstanden aus einer früheren Web-Demo eines KI-Tutors."
+    "en": "A native Android tablet notebook with handwriting input and an AI tutor, rebuilt from an earlier web demo.",
+    "es": "Un cuaderno nativo de Android para tabletas con escritura a mano y un tutor de IA, reconstruido a partir de una demo web anterior.",
+    "de": "Ein natives Android-Notizbuch für Tablets mit Handschrifteingabe und KI-Tutor, neu aufgebaut aus einer früheren Web-Demo."
   },
   "typeLabels": {
     "en": "Android tablet · Learning & AI",
@@ -337,9 +337,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "3D & animation",
     "summary": {
-      "en": "A little character, a storybook meadow, and a world to wander through.",
-      "es": "Un pequeño personaje, un prado de cuento y un mundo para recorrer.",
-      "de": "Eine kleine Figur, eine märchenhafte Wiese und eine Welt zum Erkunden."
+      "en": "A third-person Three.js scene with a rigged Blender character, blended walk and idle animations, and keyboard and touch controls.",
+      "es": "Una escena en tercera persona con Three.js, un personaje riggeado en Blender, animaciones combinadas y controles de teclado y táctiles.",
+      "de": "Eine Third-Person-Szene in Three.js mit geriggter Blender-Figur, überblendeten Animationen und Tastatur- und Touch-Steuerung."
     },
     "caseStudy": "./ladybug-girl/",
     "cover": "../custom/project-previews/ladybug-girl.webp",
@@ -379,9 +379,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Web & interaction",
     "summary": {
-      "en": "A thoughtful storefront for my family’s Colombian jewellery brand.",
-      "es": "Una tienda cuidada para la marca de joyería de mi familia en Colombia.",
-      "de": "Ein sorgfältig gestalteter Shop für die kolumbianische Schmuckmarke meiner Familie."
+      "en": "A multi-page storefront for my family’s Colombian jewellery brand, with a persistent cart and WhatsApp checkout.",
+      "es": "Una tienda de varias páginas para la marca de joyería de mi familia en Colombia, con carrito persistente y pedido por WhatsApp.",
+      "de": "Ein mehrseitiger Shop für die kolumbianische Schmuckmarke meiner Familie, mit dauerhaftem Warenkorb und Bestellung über WhatsApp."
     },
     "caseStudy": "./alma-de-maria/",
     "cover": "../custom/project-previews/alma-hand-preview.webp?v=20260922-handmotion",
@@ -417,9 +417,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Motion capture",
     "summary": {
-      "en": "Physical movement, brought into a digital space in real time.",
-      "es": "Movimiento físico llevado a un espacio digital en tiempo real.",
-      "de": "Körperliche Bewegung, in Echtzeit in einen digitalen Raum übertragen."
+      "en": "A recorded motion-capture demonstration using OptiTrack optical cameras and Motive.",
+      "es": "Una demostración grabada de captura de movimiento con cámaras ópticas OptiTrack y Motive.",
+      "de": "Eine aufgezeichnete Motion-Capture-Demonstration mit optischen OptiTrack-Kameras und Motive."
     },
     "caseStudy": "./optitrack/",
     "cover": "../custom/project-previews/optitrack.webp",
@@ -462,9 +462,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Algorithms & games",
     "summary": {
-      "en": "Six classic games, each with a solver you can watch think.",
-      "es": "Seis juegos clásicos, cada uno con un solucionador que puedes ver pensar.",
-      "de": "Sechs Spieleklassiker, jeder mit einem Löser, dem man beim Denken zusieht."
+      "en": "Six classic games, each paired with a visualized solver: probability, entropy, constraint solving, negamax, IDA* and BFS.",
+      "es": "Seis juegos clásicos, cada uno con un solucionador visualizado: probabilidad, entropía, restricciones, negamax, IDA* y BFS.",
+      "de": "Sechs Spieleklassiker, jeweils mit visualisiertem Löser: Wahrscheinlichkeit, Entropie, Constraint Solving, Negamax, IDA* und BFS."
     },
     "caseStudy": "./arcade/",
     "cover": "../custom/project-previews/arcade.webp",

@@ -48,9 +48,9 @@
     "de": "Student Ambassador"
   },
   "microsoft-leadership-copy": {
-    "en": "Connect IE University’s student developers with Microsoft’s AI and cloud technologies as a Student Ambassador.",
-    "es": "Conecto a los estudiantes desarrolladores de IE University con las tecnologías de IA y nube de Microsoft como Student Ambassador.",
-    "de": "Verbinde als Student Ambassador studentische Entwicklerinnen und Entwickler der IE University mit den KI- und Cloud-Technologien von Microsoft."
+    "en": "Connect IE University student developers with Microsoft’s AI and cloud programs.",
+    "es": "Conecto a los estudiantes desarrolladores de IE University con los programas de IA y nube de Microsoft.",
+    "de": "Verbinde studentische Entwicklerinnen und Entwickler der IE University mit den KI- und Cloud-Programmen von Microsoft."
   },
   "gdg-leadership-date": {
     "en": "Sep 2025 — Present",
@@ -88,9 +88,9 @@
     "de": "Kurszertifikat"
   },
   "anthropic-collection": {
-    "en": "CV-provided certificate packet · includes Claude 101",
-    "es": "Certificados incluidos en el CV · incluye Claude 101",
-    "de": "Zertifikate aus dem Lebenslauf · inklusive Claude 101"
+    "en": "Course certificates · includes Claude 101",
+    "es": "Certificados de cursos · incluye Claude 101",
+    "de": "Kurszertifikate · inklusive Claude 101"
   },
   "training-badge": {
     "en": "Training badge",
@@ -223,9 +223,9 @@
     "de": "Madrid, Spanien"
   },
   "ie-role": {
-    "en": "Project Manager (112&114)",
-    "es": "Project Manager (112&114)",
-    "de": "Project Manager (112&114)"
+    "en": "Project Manager",
+    "es": "Project Manager",
+    "de": "Project Manager"
   },
   "ie-point": {
     "en": "Restructured internal learning assets across IE departments, using AI agents and Microsoft Copilot workflows in place of manual editing.",
@@ -271,11 +271,6 @@
     "en": "Education",
     "es": "Educación",
     "de": "Ausbildung"
-  },
-  "education-sub": {
-    "en": "Learning the principles. Applying them in the lab.",
-    "es": "Aprender los principios. Aplicarlos en el laboratorio.",
-    "de": "Grundlagen lernen. Im Labor anwenden."
   },
   "degree-date": {
     "en": "Expected July 2028",
@@ -323,19 +318,14 @@
     "de": "Abschluss: Juni 2022"
   },
   "cng-curriculum": {
-    "en": "U.S. High School Diploma and Colombian Bachillerato program, with Advanced Placement offerings and a Mind, Body & Character focus on academics, athletics, leadership and service.",
-    "es": "Programa de U.S. High School Diploma y Bachillerato colombiano, con oferta de Advanced Placement y un enfoque Mind, Body & Character en formación académica, deporte, liderazgo y servicio.",
-    "de": "US-High-School-Diploma- und kolumbianisches Bachillerato-Programm mit Advanced-Placement-Angeboten und einem Mind, Body & Character-Fokus auf akademische Bildung, Sport, Führung und soziales Engagement."
+    "en": "U.S. High School Diploma and Colombian Bachillerato.",
+    "es": "U.S. High School Diploma y Bachillerato colombiano.",
+    "de": "US-High-School-Diploma und kolumbianisches Bachillerato."
   },
   "skills-heading": {
     "en": "Skills",
     "es": "Habilidades",
     "de": "Kenntnisse"
-  },
-  "skills-sub": {
-    "en": "Languages, systems and tools I bring to the work.",
-    "es": "Lenguajes, sistemas y herramientas con los que trabajo.",
-    "de": "Sprachen, Systeme und Werkzeuge für meine Arbeit."
   },
   "skill-languages": {
     "en": "Languages",
@@ -382,11 +372,6 @@
     "es": "Liderazgo",
     "de": "Engagement"
   },
-  "community-sub": {
-    "en": "Building with people, on campus and beyond.",
-    "es": "Crear con otras personas, dentro y fuera del campus.",
-    "de": "Gemeinsam gestalten, auf dem Campus und darüber hinaus."
-  },
   "campus-date": {
     "en": "Aug 2023 — Aug 2026",
     "es": "Ago 2023 — Ago 2026",
@@ -413,9 +398,9 @@
     "de": "Teilnehmerin"
   },
   "hack-copy": {
-    "en": "Built applied AI and venture solutions through the Sustainability Datathon, Tech Venture Bootcamp and hackathon-style product challenges.",
-    "es": "Desarrollé soluciones de IA aplicada y emprendimiento en el Sustainability Datathon, Tech Venture Bootcamp y retos de producto tipo hackathon.",
-    "de": "Angewandte KI- und Venture-Lösungen im Sustainability Datathon, Tech Venture Bootcamp und bei Produkt-Challenges im Hackathon-Format entwickelt."
+    "en": "Built applied AI and venture prototypes in the IE Sustainability Datathon and the Tech Venture Bootcamp.",
+    "es": "Desarrollé prototipos de IA aplicada y emprendimiento en el IE Sustainability Datathon y el Tech Venture Bootcamp.",
+    "de": "Prototypen für angewandte KI und Venture-Projekte im IE Sustainability Datathon und im Tech Venture Bootcamp entwickelt."
   },
   "estate-date": {
     "en": "Apr 2021 — Apr 2022",
@@ -436,11 +421,6 @@
     "en": "Journey",
     "es": "Recorrido",
     "de": "Stationen"
-  },
-  "journey-sub": {
-    "en": "The places that shaped how I learn, build and collaborate.",
-    "es": "Los lugares que marcaron mi forma de aprender, crear y colaborar.",
-    "de": "Die Orte, die mein Lernen, Arbeiten und Zusammenarbeiten geprägt haben."
   },
   "resume-link": {
     "en": "Request résumé",

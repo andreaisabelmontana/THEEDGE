@@ -19,7 +19,7 @@
       detail: ['IE University · first year', 'IE University · primer año', 'IE University · erstes Jahr'],
       when: ['', '', ''], lat: 40.94847, lon: -4.11675 },
     { id: 'madrid', city: ['Madrid', 'Madrid', 'Madrid'], country: ['Spain', 'España', 'Spanien'],
-      detail: ['IE University · subsequent years; IEX Labs and AI Global Markets', 'IE University · años posteriores; IEX Labs y AI Global Markets', 'IE University · Folgejahre; IEX Labs und AI Global Markets'],
+      detail: ['IE University, IEX Labs and IE AI Global Markets', 'IE University, IEX Labs e IE AI Global Markets', 'IE University, IEX Labs und IE AI Global Markets'],
       when: ['', '', ''], lat: 40.4168, lon: -3.7038 }
   ];
   var root = window.__SITE_ROOT || '';
