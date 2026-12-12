@@ -58,7 +58,7 @@
     });
     cards.forEach(card => {
       const label = card.querySelector('h3').textContent.trim() + ' — ' + card.querySelector('.am-career-org').textContent.trim();
-      card.querySelector('[data-details-open]').setAttribute('aria-label', words[language].open + ': ' + label);
+      card.querySelector('[data-details-open]')?.setAttribute('aria-label', words[language].open + ': ' + label);
     });
     dialog.querySelectorAll('[data-details-full-image]').forEach(link => {
       const caption = link.closest('figure').querySelector('h4');
@@ -223,6 +223,7 @@
 
   cards.forEach(card => {
     const button = card.querySelector('[data-details-open]');
+    if (!button) return;
     button.hidden = false;
     button.addEventListener('click', () => {
       if (closing) return;
