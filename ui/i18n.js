@@ -23,9 +23,9 @@
 
   const DICT = {
     "About me": {"es":"Sobre mí","de":"Über mich"},
-    "I grew up building with LEGO, always wondering what else I could make with the same pieces. I still get that feeling when I write code or make art. Creativity is how I follow my curiosity: I build something and see where it takes me.": {"es":"Crecí construyendo con LEGO, siempre preguntándome qué más podía hacer con las mismas piezas. Todavía siento eso cuando programo o hago arte. La creatividad es mi forma de seguir mi curiosidad: hago algo y veo adónde me lleva.","de":"Ich bin mit LEGO aufgewachsen und habe mich immer gefragt, was ich aus denselben Steinen noch bauen könnte. Beim Programmieren und beim Kunstmachen geht es mir heute genauso. Kreativität ist für mich eine Art, meiner Neugier zu folgen: Ich baue etwas und schaue, wohin es mich führt."},
     "“If people sat outside and looked at the stars each night, I'll bet they'd live a lot differently.”": {"es":"«Si la gente se sentara afuera a mirar las estrellas cada noche, apuesto a que viviría de otra manera».","de":"„Wenn die Leute jeden Abend draußen säßen und die Sterne anschauten, würden sie bestimmt ganz anders leben.“"},
     es: {
+      "contact.bio": "Crecí construyendo con LEGO, siempre preguntándome qué más podía hacer con las mismas piezas. Todavía siento eso cuando programo o hago arte. La creatividad es mi forma de seguir mi curiosidad: hago algo y veo adónde me lleva.",
       "hero.experience": "Experiencia",
       'nav.menu': 'menú',
       'hero.eyebrow': 'CS e IA · IE University, Madrid · Graduación 2028',
@@ -54,6 +54,7 @@
       'cta.view': 'Ver',
     },
     de: {
+      "contact.bio": "Ich bin mit LEGO aufgewachsen und habe mich immer gefragt, was ich aus denselben Steinen noch bauen könnte. Beim Programmieren und beim Kunstmachen geht es mir heute genauso. Kreativität ist für mich eine Art, meiner Neugier zu folgen: Ich baue etwas und schaue, wohin es mich führt.",
       "hero.experience": "Erfahrung",
       'nav.menu': 'Menü',
       'hero.eyebrow': 'CS & KI · IE University, Madrid · Abschluss 2028',

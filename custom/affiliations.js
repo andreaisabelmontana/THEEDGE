@@ -8,9 +8,6 @@
   var additions = [
     { key: 'alcaldia', label: 'Alcaldía Mayor de Bogotá', href: 'https://bogota.gov.co/',
       image: 'alcaldia-bogota.jpg', height: 58, width: 118 },
-    { key: 'microsoft', label: 'Microsoft Student Ambassadors', title: 'Microsoft',
-      href: 'https://mvp.microsoft.com/studentambassadors', image: 'microsoft-symbol.svg',
-      height: 30, width: 152 },
     { key: 'gdg', label: 'Google Developer Groups', title: 'Google Developer Groups',
       href: 'https://developers.google.com/community/gdg', image: 'gdg-symbol.svg',
       height: 22, width: 228 }
