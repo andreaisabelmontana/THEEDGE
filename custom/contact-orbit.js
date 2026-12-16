@@ -2,6 +2,7 @@
   const scene=document.querySelector('#stargazing');
   const canvas=scene?.querySelector('[data-contact-velocity]');
   const ctx=canvas?.getContext('2d');
+  const button=scene?.querySelector('[data-contact-orbit-toggle]');
   if(!ctx)return;
 
   // Adapted from VelocityParticles, The Race to Save Space (UN / Elkanodata).
@@ -10,6 +11,7 @@
   const colors=['#438490','#6ab395','#81d5d7','#cefef8','#f3c08d','#fccdef','#fd9737'];
   const cameraZ=300, limit=2000, random=Math.random;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const labels={en:['Pause animation','Play animation'],es:['Pausar animación','Reproducir animación'],de:['Animation anhalten','Animation abspielen']};
   let W=0,H=0,D=1,focal=1,particles=[],shown=false,enabled=!reduce.matches;
   let frame=0,previous=0,impulse=0,impulseTarget=0;
 
@@ -72,7 +74,14 @@
     previous=time;
     frame=requestAnimationFrame(tick);
   }
+  function label(){
+    if(!button)return;
+    const words=labels[document.documentElement.lang.split('-')[0]]||labels.en;
+    button.setAttribute('aria-label',words[enabled?0:1]);
+    button.classList.toggle('is-paused',!enabled);
+  }
   function sync(){
+    label();
     if(!shown||!enabled||document.hidden){
       cancelAnimationFrame(frame);frame=0;previous=0;
     }else if(!frame)frame=requestAnimationFrame(tick);
@@ -82,6 +91,11 @@
     if(!enabled)ctx.clearRect(0,0,W,H);
     sync();
   });
+  if(button){
+    button.hidden=false;
+    button.addEventListener('click',()=>{enabled=!enabled;sync();});
+    document.addEventListener('edge:lang',label);
+  }
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('wheel',e=>{if(shown&&enabled)impulseTarget=Math.abs(e.deltaY);},{passive:true});
   if('IntersectionObserver' in window){
