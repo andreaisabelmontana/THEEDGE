@@ -68,7 +68,7 @@ const WordleSolver = (() => {
   const S = WordleSolver;
   /* Opening ranking over all 2,000 answers, precomputed with the same code
    * (it is ~9 million pattern evaluations, too slow to redo on page load). */
-  const OPENERS = [["raise",5.909],["crate",5.867],["trace",5.861],["stare",5.854],["arise",5.852],["slate",5.85],["carte",5.848],["irate",5.837]];
+  const OPENERS = [["raise",5.909],["crate",5.873],["trace",5.865],["slate",5.854],["carte",5.853],["stare",5.853],["arise",5.852],["irate",5.841]];
 
   Arcade.register({
     id: 'wordle',
@@ -79,7 +79,7 @@ const WordleSolver = (() => {
     how: {
       algo: 'A guess sorts the remaining candidates into buckets by the colour pattern they would produce (3<sup>5</sup> = 243 possible patterns). A guess whose buckets are evenly sized tells you the most. The solver scores every allowed word by its expected information, <code>H = −Σ p·log₂ p</code> bits, and picks the highest. After each real guess it keeps only the words in the matching bucket.',
       ds: 'Words are stored once as a flat <code>Uint8Array</code> of letter codes, so comparing two words is ten array reads. A 243 slot counting array holds the bucket sizes, a 26 slot array counts letters for yellows, and a <code>Map</code> gives O(1) dictionary lookups.',
-      cost: 'Scoring is O(guesses × candidates): 4,681 × 2,000 ≈ 9.4 million pattern checks for the opening move (precomputed), then usually well under a million once the first guess has cut the list. Over all 2,000 answers it needs 3.43 guesses on average and never more than 6.',
+      cost: 'Scoring is O(guesses × candidates): 4,650 × 2,000 = 9.3 million pattern checks for the opening move (precomputed), then usually well under a million once the first guess has cut the list. Over all 2,000 answers it needs 3.43 guesses on average and never more than 6.',
     },
     glyph: () => {
       const rows = [['x', 'y', 'x', 'x', 'g'], ['g', 'x', 'y', 'g', 'g'], ['g', 'g', 'g', 'g', 'g']];
@@ -195,7 +195,7 @@ const WordleSolver = (() => {
           kids.push(el('p', { text: `Your last guess was expected to give ${last.expected.toFixed(2)} bits and actually gave ${last.got.toFixed(2)}.` }));
         }
         if (!over) {
-          if (!best) kids.push(el('p', { text: 'Scoring all 4,681 words…' }));
+          if (!best) kids.push(el('p', { text: 'Scoring all 4,650 words…' }));
           else {
             const top = best[0].h || 1;
             kids.push(el('p', { html: '<strong>Best next guesses</strong> by expected information:' }));
