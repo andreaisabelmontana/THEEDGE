@@ -388,7 +388,7 @@ window.EDGE_PROJECTS = [
     "title": "Ladybug Girl",
     "helm": "12",
     "year": 2026,
-    "date": "2025",
+    "date": "2026",
     "tagline": "A Three.js storybook meadow with a real skeletal walk cycle.",
     "label": "THREE.JS",
     "track": "Personal",
@@ -414,9 +414,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "3D & animation",
     "summary": {
-      "en": "A third-person Three.js scene with a rigged Blender character, blended walk and idle animations, and keyboard and touch controls.",
-      "es": "Una escena en tercera persona con Three.js, un personaje riggeado en Blender, animaciones combinadas y controles de teclado y táctiles.",
-      "de": "Eine Third-Person-Szene in Three.js mit geriggter Blender-Figur, überblendeten Animationen und Tastatur- und Touch-Steuerung."
+      "en": "A third-person Three.js scene with a character animated in Blender, blended walk and idle animations, and keyboard and touch controls.",
+      "es": "Una escena en tercera persona con Three.js, un personaje animado en Blender, animaciones combinadas y controles de teclado y táctiles.",
+      "de": "Eine Third-Person-Szene in Three.js mit einer in Blender animierten Figur, überblendeten Animationen und Tastatur- und Touch-Steuerung."
     },
     "caseStudy": "./ladybug-girl/",
     "cover": "../custom/project-previews/ladybug-girl.webp",

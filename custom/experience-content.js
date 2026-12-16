@@ -24,7 +24,7 @@
   "alcaldia-testing": {"en": "Tested GLOBO 2.0 and wrote a report comparing it with the current version.", "es": "Probé GLOBO 2.0 y escribí un informe que lo compara con la versión actual.", "de": "Testete GLOBO 2.0 und schrieb einen Bericht, der es mit der aktuellen Version vergleicht."},
   "alcaldia-bulletin-start": {"en": "Prototyped", "es": "Desarrollé", "de": "Entwickelte"},
   "alcaldia-bulletin-link": {"en": "a review workflow for the Boletín", "es": "un prototipo de revisión para el Boletín", "de": "einen Prüfablauf für den Boletín"},
-  "alcaldia-bulletin-end": {"en": "that removes repeated funding calls and flags unclear ones for a person.", "es": "que quita convocatorias repetidas y marca las dudosas para que alguien las revise.", "de": "als Prototyp, der doppelte Ausschreibungen entfernt und unklare zur Prüfung markiert."},
+  "alcaldia-bulletin-end": {"en": "that marks repeated funding calls and leaves unclear ones to a person.", "es": "que marca las convocatorias repetidas y deja las dudosas para que alguien las revise.", "de": "als Prototyp, der doppelte Ausschreibungen erkennt und unklare zur Prüfung markiert."},
   "ie-campus-first": {
     "en": "Segovia · first year",
     "es": "Segovia · primer año",
