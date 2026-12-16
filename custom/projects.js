@@ -372,8 +372,8 @@ window.EDGE_PROJECTS = [
     "typeLabel": "High-performance computing",
     "summary": {
       "en": "Estimates how often most of the stock market falls sharply on the same day.",
-      "es": "Estima con qué frecuencia casi toda la bolsa cae con fuerza el mismo día.",
-      "de": "Schätzt, wie oft fast der ganze Aktienmarkt am selben Tag stark fällt."
+      "es": "Estima con qué frecuencia la mayor parte de la bolsa cae con fuerza el mismo día.",
+      "de": "Schätzt, wie oft der größte Teil des Aktienmarkts am selben Tag stark fällt."
     },
     "caseStudy": "./crash-risk/",
     "cover": "../custom/project-previews/crash-risk.svg",
