@@ -27,7 +27,7 @@
     es: {
       "contact.copy": "Copiar", "contact.copied": "Copiado", "contact.time": "hora local", "contact.hi": "¡Hola!", "contact.bio": "Crecí construyendo con LEGO, siempre preguntándome qué más podía hacer con las mismas piezas. Todavía siento eso cuando programo o hago arte. La creatividad es mi forma de seguir mi curiosidad: hago algo y veo adónde me lleva.",
       "footer.credits": "Créditos",
-      "favorites.title": "Libros, películas, juegos y música que me encantan",
+      "favorites.title": "Mi personalidad en 37 portadas",
       "favorites.ring": "Anillo", "favorites.sphere": "Esfera", "favorites.table": "Tabla",
       "hero.experience": "Experiencia",
       'nav.menu': 'menú',
@@ -59,7 +59,7 @@
     de: {
       "contact.copy": "Kopieren", "contact.copied": "Kopiert", "contact.time": "Uhr Ortszeit", "contact.hi": "Hallo!", "contact.bio": "Ich bin mit LEGO aufgewachsen und habe mich immer gefragt, was ich aus denselben Steinen noch bauen könnte. Beim Programmieren und beim Kunstmachen geht es mir heute genauso. Kreativität ist für mich eine Art, meiner Neugier zu folgen: Ich baue etwas und schaue, wohin es mich führt.",
       "footer.credits": "Quellen",
-      "favorites.title": "Bücher, Filme, Spiele und Musik, die ich liebe",
+      "favorites.title": "Meine Persönlichkeit in 37 Covern",
       "favorites.ring": "Ring", "favorites.sphere": "Kugel", "favorites.table": "Tabelle",
       "hero.experience": "Erfahrung",
       'nav.menu': 'Menü',

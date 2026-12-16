@@ -1,6 +1,5 @@
 (() => {
   const scene=document.querySelector('#stargazing');
-  const button=scene?.querySelector('[data-contact-orbit-toggle]');
   if(!scene)return;
 
   // Adapted from VelocityParticles, The Race to Save Space (UN / Elkanodata).
@@ -9,7 +8,6 @@
   const colors=['#438490','#6ab395','#81d5d7','#cefef8','#f3c08d','#fccdef','#fd9737'];
   const cameraZ=300, limit=2000, random=Math.random;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const labels={en:['Pause animation','Play animation'],es:['Pausar animación','Reproducir animación'],de:['Animation anhalten','Animation abspielen']};
   let enabled=!reduce.matches,impulse=0,impulseTarget=0;
 
   // The field behind the quote, which speeds up with the scroll.
@@ -153,23 +151,12 @@
     nightSky(document.querySelector('[data-fav-stars]'))
   ].filter(Boolean);
 
-  function label(){
-    if(!button)return;
-    const words=labels[document.documentElement.lang.split('-')[0]]||labels.en;
-    button.setAttribute('aria-label',words[enabled?0:1]);
-    button.classList.toggle('is-paused',!enabled);
-  }
-  function sync(){label();fields.forEach(field=>field.sync());}
+  function sync(){fields.forEach(field=>field.sync());}
   reduce.addEventListener?.('change',()=>{
     enabled=!reduce.matches;
     if(!enabled)fields.forEach(field=>field.clear());
     sync();
   });
-  if(button){
-    button.hidden=false;
-    button.addEventListener('click',()=>{enabled=!enabled;sync();});
-    document.addEventListener('edge:lang',label);
-  }
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('wheel',e=>{if(enabled)impulseTarget=Math.abs(e.deltaY);},{passive:true});
   sync();

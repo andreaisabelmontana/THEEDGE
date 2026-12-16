@@ -240,7 +240,7 @@ body.contact-page .s.am-contact > #stargazing {
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse at center,#0c132778 0%,#0c132729 49%,transparent 76%);
 }
-#stargazing > :is(blockquote,figcaption,button,a) { position:relative;z-index:2;margin:0; }
+#stargazing > :is(blockquote,figcaption,a) { position:relative;z-index:2;margin:0; }
 #stargazing > blockquote {
   max-width:24ch;padding:0;border:0;border-inline:0;background:none;
   color:inherit;font:400 clamp(29px,5vw,84px)/1.1 Georgia,serif;letter-spacing:-.036em;text-wrap:balance;
@@ -251,7 +251,7 @@ body.contact-page .s.am-contact > #stargazing {
   position:absolute;bottom:clamp(14px,3vw,35px);font:550 .74rem/1.3 system-ui,sans-serif;color:#dbe7fc;
 }
 #stargazing > .am-contact-orbit-credit { left:clamp(16px,4vw,70px);text-underline-offset:.2em; }
-#stargazing :is(a,button):focus-visible { outline:2px solid #dde7ff;outline-offset:4px; }
+#stargazing a:focus-visible { outline:2px solid #dde7ff;outline-offset:4px; }
 @media(max-width:600px){body.contact-page .s.am-contact > #stargazing{min-height:68svh;}#stargazing > .am-contact-orbit-credit{max-width:50%;text-align:left;}}
 
 
@@ -282,17 +282,6 @@ body.contact-page .am-contact-about .am-contact-bio {
 body.contact-page .am-contact-about .am-contact-link { align-items:start; }
 body.contact-page .am-contact-about .am-contact-label { padding-top:.26em; }
 
-/* Small pause control under the stargazing quote. */
-body.contact-page #stargazing > .am-contact-orbit-toggle:not([hidden]) {
-  display:grid;flex:none;place-items:center;width:36px;height:36px;padding:0;
-  color:#d5e4ff;background:#111b32b3;border:1px solid #b9cdf259;border-radius:50%;cursor:pointer;
-}
-body.contact-page #stargazing > .am-contact-orbit-toggle::before { content:"";position:absolute;inset:-5px; }
-#stargazing .am-contact-orbit-toggle:hover { background:#24365f; }
-#stargazing .am-contact-orbit-toggle svg { width:14px;height:14px;fill:currentColor; }
-#stargazing .am-contact-orbit-toggle:not(.is-paused) .is-play,
-#stargazing .am-contact-orbit-toggle.is-paused .is-pause { display:none; }
-
 /* The right-hand end of each contact row: copy button, logo or Madrid's time. */
 body.contact-page .am-contact-row { position:relative; }
 body.contact-page .am-contact-row:has(> .am-contact-end) > .am-contact-link { padding-right:clamp(48px,14vw,150px); }
@@ -321,9 +310,9 @@ body.contact-page .am-contact-lego { grid-column:1;align-self:center;justify-sel
 body.contact-page .toy-me { position:relative;width:min(100%,276px);margin:0; }
 body.contact-page .toy-me img { display:block;max-width:none;height:auto; }
 body.contact-page .toy-me > img { width:100%; }
-body.contact-page .toy-hand { position:absolute;left:11.51%;top:16.228%;width:16.575%;overflow:hidden; }
+body.contact-page .toy-hand { position:absolute;right:11.51%;top:16.228%;width:16.575%;overflow:hidden; }
 body.contact-page .toy-hand img { width:1700%;transform:translateX(-47.0588%);will-change:transform; }
 body.contact-page .toy-say {
-  position:absolute;left:58%;top:4%;padding:7px 13px;border-radius:14px 14px 14px 3px;
+  position:absolute;right:58%;top:4%;padding:7px 13px;border-radius:14px 14px 3px 14px;
   color:var(--theme-accent,#2456cd);background:var(--theme-soft,#e3ebff);font:650 14px/1.2 "Mona Sans Variable",Arial,sans-serif;
 }
