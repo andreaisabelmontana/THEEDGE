@@ -49,6 +49,25 @@
   document.querySelectorAll('[data-case-play]').forEach(function (button) {
     const media = button.closest('[data-video-id]');
     if (!media || !/^[A-Za-z0-9_-]{11}$/.test(media.getAttribute('data-video-id'))) return;
+    if (media.hasAttribute('data-video-auto') && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const id = media.getAttribute('data-video-id'), poster = media.querySelector('img');
+      const seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        seen.disconnect();
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&playsinline=1&rel=0&start=' + parseInt(media.getAttribute('data-video-auto'), 10);
+        frame.title = media.getAttribute('data-video-title');
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        media.insertBefore(frame, poster);
+        media.classList.add('is-playing', 'is-auto');
+        // the still picture stays on top until the film is moving
+        frame.addEventListener('load', function () { setTimeout(function () { media.classList.add('is-started'); }, 2600); });
+      }, { threshold: .35 });
+      seen.observe(media);
+      return;
+    }
     button.hidden = false;
     button.addEventListener('click', function () {
       const frame = document.createElement('iframe');

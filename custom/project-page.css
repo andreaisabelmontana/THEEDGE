@@ -23,6 +23,8 @@
 .pp-section { margin-top:clamp(56px,7vw,88px); scroll-margin-top:100px; }
 .pp-section > h2, .pp-video h2 { font-size:clamp(25px,2.7vw,34px); font-weight:650; line-height:1.15; letter-spacing:-.025em; margin:0 0 24px; }
 .pp-section > .pp-lead { margin:-12px 0 26px; font-size:17px; line-height:1.5; color:var(--theme-muted); }
+.pp-section > .pp-news { margin:26px 0 0; font-size:15px; }
+.pp-news a { color:var(--theme-accent-ink); text-underline-offset:.2em; }
 
 /* Flowchart. Solid lines run offline; the dashed path needs a connection. */
 .pp-flow { display:grid; grid-template-columns:minmax(120px,.8fr) 40px minmax(0,4.6fr) 40px minmax(120px,.8fr); align-items:center; padding:clamp(20px,3vw,38px); border:1px solid var(--theme-line); border-radius:12px; background:#f7f9fe; }
