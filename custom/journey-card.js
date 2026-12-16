@@ -1,5 +1,5 @@
-/* The profile card under the Journey globe. Its banner, organization and text
-   follow the role in view. journey.js writes the role and place, then fires
+/* The glass profile card under the Journey globe. Its picture, organization and
+   text follow the role in view. journey.js writes the role and place, then fires
    "journey:marker"; the entry names its stop here with data-journey-stop. */
 (function () {
   'use strict';
@@ -32,7 +32,8 @@
       href: root + 'online/top-living/', label: ['Top Living website', 'Sitio web de Top Living', 'Website von Top Living']
     }] },
     ie: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
-      poster: root + 'custom/leadership/cyphy-lab.webp', label: ['Robotics at IE', 'Robótica en IE', 'Robotik an der IE']
+      src: previews + 'notecrafted-walkthrough.mp4', poster: previews + 'notecrafted-walkthrough.webp',
+      href: root + 'online/notecrafted/', label: ['NoteCrafted, begun at the IE Challenge', 'NoteCrafted, nacido en el IE Challenge', 'NoteCrafted, begonnen bei der IE Challenge']
     }] },
     trinity: { org: 'Trinity College Dublin', logo: logos + 'trinity-cutout.webp', bannerLogo: logos + 'trinity-cutout.webp' },
     cng: { org: 'Colegio Nueva Granada', logo: logos + 'cng-seal-hd.webp', media: [{
@@ -44,10 +45,20 @@
       poster: root + 'custom/leadership/basketball.webp', label: ['IE Basketball', 'Baloncesto en IE', 'IE-Basketball']
     }] },
     events: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
-      poster: root + 'custom/leadership/ryanair-datathon.webp', label: ['Ryanair datathon', 'Datathon de Ryanair', 'Ryanair-Datathon']
+      poster: root + 'custom/leadership/ie-hackathon.webp', label: ['IE hackathon', 'Hackathon en IE', 'Hackathon an der IE']
     }] },
     gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', media: [{
       poster: root + 'custom/leadership/gdg-hackathon.webp', label: ['GDG hackathon', 'Hackathon de GDG', 'GDG-Hackathon']
+    }] },
+    work: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
+      src: previews + '3d-anatomy-preview.mp4', poster: previews + '3d-anatomy-preview.webp',
+      href: root + 'online/3d-anatomy/', label: ['3D Anatomy', '3D Anatomy', '3D Anatomy']
+    }, {
+      src: previews + 'top-living-preview.mp4', poster: previews + 'top-living-preview.webp',
+      href: root + 'online/top-living/', label: ['Top Living', 'Top Living', 'Top Living']
+    }, {
+      src: previews + 'globo-dashboard.mp4', poster: previews + 'globo-dashboard.webp',
+      href: root + 'online/globo/', label: ['GLOBO', 'GLOBO', 'GLOBO']
     }] }
   };
 
@@ -142,4 +153,29 @@
   }).observe(frame);
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('edge:lang', function () { Promise.resolve().then(describe); });
+
+  // The glass leans towards the pointer and its highlight moves with it.
+  var pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var leanFrame = 0, pointerX = 0, pointerY = 0;
+  function lean() {
+    leanFrame = 0;
+    var box = card.getBoundingClientRect();
+    var x = Math.max(-1, Math.min(1, (pointerX - box.left) / box.width * 2 - 1));
+    var y = Math.max(-1, Math.min(1, (pointerY - box.top) / box.height * 2 - 1));
+    card.style.setProperty('--tilt-x', (-y * 3).toFixed(2) + 'deg');
+    card.style.setProperty('--tilt-y', (x * 4).toFixed(2) + 'deg');
+    card.style.setProperty('--glare-x', (50 + x * 50).toFixed(1) + '%');
+    card.style.setProperty('--glare-y', (35 + y * 45).toFixed(1) + '%');
+  }
+  companion.addEventListener('pointermove', function (event) {
+    if (!wide.matches || !pointerFine.matches || reducedMotion.matches) return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!leanFrame) leanFrame = requestAnimationFrame(lean);
+  }, { passive: true });
+  companion.addEventListener('pointerleave', function () {
+    if (leanFrame) cancelAnimationFrame(leanFrame);
+    leanFrame = 0;
+    ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y'].forEach(function (name) { card.style.removeProperty(name); });
+  });
 })();

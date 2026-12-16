@@ -62,7 +62,9 @@
       (contextOnly ? ['Spain', 'España', 'Spanien'][language] : entry.country[language]));
     var heading = currentMarker && currentMarker.querySelector('h3, strong, .am-career-lead');
     var campus = currentMarker && currentMarker.querySelector('[data-journey-copy]');
-    textIfChanged(detailLabel, manualScrollY === null && heading ?
+    var own = currentMarker && currentMarker.dataset.journeyDetail;
+    textIfChanged(detailLabel, manualScrollY === null && own ? own.split('|')[language] :
+      manualScrollY === null && heading ?
       heading.textContent + (campus ? ' · ' + campus.textContent : '') :
       entry.detail[language] + (entry.when[language] ? ' · ' + entry.when[language] : ''));
   }
@@ -302,7 +304,7 @@ void main() {
       renderer.outputEncoding = THREE.sRGBEncoding;
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-      camera.position.z = 3.95;
+      camera.position.z = 3.75;
       world = new THREE.Group();
       scene.add(world);
       // Rotate the standard SphereGeometry UV seam to match geographic lon/lat.
@@ -321,7 +323,7 @@ void main() {
         transparent: true, depthWrite: false,
         uniforms: { sun: { value: sun }, edge: { value: edge } },
         vertexShader: 'varying vec2 p; void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-        fragmentShader: 'uniform vec3 sun; uniform float edge; varying vec2 p; void main(){float r=length(p);float side=smoothstep(-0.75,0.8,dot(p/r,normalize(sun.xy)));float a=exp(-max(r-edge,0.0)*26.0)*mix(0.10,0.85,side);gl_FragColor=vec4(mix(vec3(0.30,0.55,1.0),vec3(0.72,0.87,1.0),a),a);}'
+        fragmentShader: 'uniform vec3 sun; uniform float edge; varying vec2 p; void main(){float r=length(p);float side=smoothstep(-0.75,0.8,dot(p/r,normalize(sun.xy)));float a=exp(-max(r-edge,0.0)*26.0)*mix(0.10,0.85,side)*smoothstep(1.14,1.08,r);gl_FragColor=vec4(mix(vec3(0.30,0.55,1.0),vec3(0.72,0.87,1.0),a),a);}'
       }));
       scene.add(halo);
       entries.forEach(function (entry, index) {
@@ -497,7 +499,7 @@ void main() {
     localize(['en', 'es', 'de'][language]);
   }
   function drawFallback() {
-    var size = canvas.width, radius = size * 0.43, half = size / 2;
+    var size = canvas.width, radius = size * 0.45, half = size / 2;
     var output = fallbackContext.createImageData(size, size);
     var cx = Math.cos(rotation.x), sx = Math.sin(rotation.x);
     var cy = Math.cos(rotation.y), sy = Math.sin(rotation.y);

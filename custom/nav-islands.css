@@ -135,30 +135,8 @@ body.experience-page .am-career-journey-layout #experience.am-career-section { p
 body.experience-page #top h1[data-edolus-title] { font-size: clamp(45px, 6vw, 88px); }
 body.experience-page #top h1[data-edolus-title]::before { font-size: .68em; vertical-align: .055em; }
 body.experience-page .am-career-opening-intro .am-career-lead { max-width: 32ch; font-size: clamp(21px, 2vw, 28px); }
-@media (min-width: 1100px) {
-  body.experience-page .am-career-page[data-sidebar] {
-    --career-gutter: clamp(32px, 4vw, 64px);
-    width: min(1440px, calc(100% - 2 * var(--career-gutter)));
-    margin-inline: auto;
-    grid-template-columns: 122px minmax(0, 1fr);
-    gap: clamp(18px, 2.2vw, 32px);
-  }
-  body.experience-page .am-career-nav-rail .am-section-nav { gap: 4px; padding-inline-start: 0; }
-  body.experience-page .am-career-nav-rail .am-section-nav a { padding-inline: 8px 4px; }
-  body.experience-page .am-career-nav-rail .am-section-nav a[aria-current="location"] { background: #edf3ff; }
-}
 @media (max-width: 620px) {
   body.experience-page #top h1[data-edolus-title] { font-size: clamp(32px, 9.4vw, 52px); }
-}
-
-/* Start the sidebar near the Experience heading, then keep it accessible
-   below the floating header as the reader moves through the sections. */
-@media screen and (min-width: 1100px) {
-  body.experience-page .am-career-page[data-sidebar] .am-career-nav-rail {
-    margin-top: 158px;
-    top: clamp(108px, 13vh, 132px);
-    max-height: calc(100svh - clamp(128px, 15vh, 152px));
-  }
 }
 
 /* Position the visible astronaut without the menu's animation resetting it. */
