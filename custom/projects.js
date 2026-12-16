@@ -387,7 +387,7 @@ window.EDGE_PROJECTS = [
     "slug": "ladybug-girl",
     "title": "Ladybug Girl",
     "helm": "12",
-    "year": 2025,
+    "year": 2026,
     "date": "2025",
     "tagline": "A Three.js storybook meadow with a real skeletal walk cycle.",
     "label": "THREE.JS",

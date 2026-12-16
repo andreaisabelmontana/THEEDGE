@@ -79,7 +79,7 @@ const WordleSolver = (() => {
     how: {
       algo: 'A guess sorts the remaining candidates into buckets by the colour pattern they would produce (3<sup>5</sup> = 243 possible patterns). A guess whose buckets are evenly sized tells you the most. The solver scores every allowed word by its expected information, <code>H = −Σ p·log₂ p</code> bits, and picks the highest. After each real guess it keeps only the words in the matching bucket.',
       ds: 'Words are stored once as a flat <code>Uint8Array</code> of letter codes, so comparing two words is ten array reads. A 243 slot counting array holds the bucket sizes, a 26 slot array counts letters for yellows, and a <code>Map</code> gives O(1) dictionary lookups.',
-      cost: 'Scoring is O(guesses × candidates): 4,681 × 2,000 ≈ 9.4 million pattern checks for the opening move (precomputed), then usually well under a million once the first guess has cut the list. In a test over 300 answers it needed 3.4 guesses on average and never more than 5.',
+      cost: 'Scoring is O(guesses × candidates): 4,681 × 2,000 ≈ 9.4 million pattern checks for the opening move (precomputed), then usually well under a million once the first guess has cut the list. Over all 2,000 answers it needs 3.43 guesses on average and never more than 6.',
     },
     glyph: () => {
       const rows = [['x', 'y', 'x', 'x', 'g'], ['g', 'x', 'y', 'g', 'g'], ['g', 'g', 'g', 'g', 'g']];

@@ -183,6 +183,7 @@ const SlideSolver = (() => {
 
       function slideTile(i) { /* move tile i (and any between it and the gap) into the gap */
         if (solved || busy) return false;
+        if (anim) { clearInterval(anim); anim = null; } /* a click takes over from the playback */
         const blank = tiles.indexOf(0);
         const br = Math.floor(blank / n), bc = blank % n, r = Math.floor(i / n), c = i % n;
         if (br !== r && bc !== c) return false;
