@@ -350,11 +350,11 @@ window.EDGE_PROJECTS = [
     "helm": "02",
     "year": 2026,
     "date": "2026",
-    "tagline": "Estimates how often most of the stock market falls sharply on the same day.",
+    "tagline": "You spread your money across many industries, and most of them crash on the same day. This estimates how often that happens.",
     "label": "HIGH-PERFORMANCE COMPUTING",
     "track": "Personal",
     "categories": [
-      "AI & ML"
+      "Software"
     ],
     "techstack": [
       "C++",
@@ -367,16 +367,16 @@ window.EDGE_PROJECTS = [
     },
     "featured": true,
     "subjects": [
-      "ai"
+      "software"
     ],
     "typeLabel": "High-performance computing",
     "summary": {
-      "en": "Estimates how often most of the stock market falls sharply on the same day.",
-      "es": "Estima con qué frecuencia la mayor parte de la bolsa cae con fuerza el mismo día.",
-      "de": "Schätzt, wie oft der größte Teil des Aktienmarkts am selben Tag stark fällt."
+      "en": "You spread your money across many industries, and most of them crash on the same day. This estimates how often that happens.",
+      "es": "Repartes tu dinero entre muchos sectores y la mayoría se desploma el mismo día. Esto calcula cada cuánto pasa.",
+      "de": "Du verteilst dein Geld auf viele Branchen, und die meisten stürzen am selben Tag ab. Das hier schätzt, wie oft das passiert."
     },
     "caseStudy": "./crash-risk/",
-    "cover": "../custom/project-previews/crash-risk.svg",
+    "cover": "../custom/project-previews/crash-risk.webp",
     "typeLabels": {
       "en": "High-performance computing",
       "es": "Computación de alto rendimiento",
@@ -389,7 +389,7 @@ window.EDGE_PROJECTS = [
     "helm": "02",
     "year": 2026,
     "date": "2026",
-    "tagline": "Tests when cleaning noisy market data really makes an investment portfolio safer.",
+    "tagline": "The mix of investments that looks safest on paper can be pure luck. This removes the noise from the data first.",
     "label": "LINEAR ALGEBRA",
     "track": "Personal",
     "categories": [
@@ -410,12 +410,12 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Linear algebra",
     "summary": {
-      "en": "Tests when cleaning noisy market data really makes an investment portfolio safer.",
-      "es": "Comprueba cuándo limpiar los datos ruidosos del mercado hace de verdad más seguro un portafolio de inversión.",
-      "de": "Prüft, wann das Bereinigen verrauschter Marktdaten ein Portfolio wirklich sicherer macht."
+      "en": "The mix of investments that looks safest on paper can be pure luck. This removes the noise from the data first.",
+      "es": "La combinación de inversiones que parece más segura en el papel puede ser pura suerte. Esto primero les quita el ruido a los datos.",
+      "de": "Die Mischung von Anlagen, die auf dem Papier am sichersten aussieht, kann reines Glück sein. Hier wird zuerst das Rauschen aus den Daten entfernt."
     },
     "caseStudy": "./portfolio-denoising/",
-    "cover": "../custom/project-previews/portfolio-denoising.svg",
+    "cover": "../custom/project-previews/portfolio-denoising.webp",
     "typeLabels": {
       "en": "Linear algebra",
       "es": "Álgebra lineal",
