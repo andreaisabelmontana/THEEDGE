@@ -396,9 +396,10 @@ body.edge-ready .panels { position: relative; z-index: 2; }
 
    every link to Arte de la Montaña goes: the bar, the menu and the footer. it
    is targeted by href rather than class, because .btn-layout.is-nav also wraps
-   the hamburger and hiding that would take the menu with it. */
-a[href*="Arte-De-La-Montana"],
-a[href*="arte-de-la-montana"] {
+   the hamburger and hiding that would take the menu with it. the Design & Art
+   cards on Projects link there too and stay visible. */
+a[href*="Arte-De-La-Montana"]:not(.project-card),
+a[href*="arte-de-la-montana"]:not(.project-card) {
   display: none !important;
 }
 

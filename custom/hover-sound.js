@@ -4,12 +4,12 @@
   const buttons=[
     'button:not([disabled])','input[type="button"]:not([disabled])','input[type="submit"]:not([disabled])',
     '[role="button"]:not([aria-disabled="true"])','a.btn-w','a.btn','a.portfolio-cv-link',
-    'a.otot-card','a.project-card','a.project-preview-btn','a.nav-menu-link-w'
+    'a.otot-card','.project-card','a.project-preview-btn','a.nav-menu-link-w'
   ].join(',');
   const languages='[data-lang-switch] button[data-lang]';
   // The UN sidebar uses "mouse"; its changing timeline numbers use "numbers".
   const base='https://projects.elkanodata.com/WIP/unhq-space/audio/';
-  const buffers=new Map(),pending=new Map();
+  const buffers=new Map(),pending=new Map(),failed=new Set();
   let engine,last=-Infinity,playing,timelineFallback;
   function load(name){
     if(buffers.has(name))return Promise.resolve(buffers.get(name));
@@ -18,7 +18,7 @@
       .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();})
       .then(bytes=>engine.decodeAudioData(bytes))
       .then(data=>{buffers.set(name,data);return data;})
-      .catch(()=>null).finally(()=>pending.delete(name));
+      .catch(()=>{failed.add(name);return null;}).finally(()=>pending.delete(name));
     pending.set(name,request);
     return request;
   }
@@ -60,6 +60,10 @@
     load('mouse');
     load('numbers');
   }
+  // Browsers keep a page silent until the visitor clicks. A click on an earlier page
+  // of this site counts, so wake up at once instead of waiting for another one.
+  const cameFromHere=document.referrer.startsWith(location.origin+'/');
+  if((cameFromHere||navigator.userActivation?.hasBeenActive)&&unlock())load('mouse');
   document.addEventListener('pointerdown',prepare,{passive:true,capture:true});
   document.addEventListener('keydown',prepare,{capture:true});
   document.addEventListener('click',async e=>{
@@ -77,6 +81,6 @@
     if(!button||button.closest('[data-no-hover-sound], [inert], [aria-disabled="true"]'))return;
     if(e.relatedTarget instanceof Node&&button.contains(e.relatedTarget))return;
     if(button.matches(languages)){load('numbers');return;}
-    play(buffers.get('mouse'));
+    play(buffers.get('mouse')||(failed.has('mouse')?fallbackTimelineTick():null));
   },{passive:true});
 })();

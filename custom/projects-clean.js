@@ -18,7 +18,7 @@
     cards.forEach(function(card){
       var visible=card.hasAttribute('data-artwork') ? active==='art' : active==='all'||card.dataset.subjects.split(' ').includes(active);
       card.hidden=!visible;
-      if(visible) shown++;
+      if(visible && !card.hasAttribute('data-gallery-link')) shown++;
       var project=(window.EDGE_PROJECTS||[]).find(function(p){return p.slug===card.dataset.slug;});
       var desc=card.querySelector('.project-card-description');
       var summary=project && ((project.summary && project.summary[lang])||project.tagline);
