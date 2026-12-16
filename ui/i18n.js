@@ -93,7 +93,7 @@
      in every language. */
   const PHRASES = {
     "Spanish (native) \u00b7 English (fluent) \u00b7 German (beginner)": {"es": "Español (nativo) · Inglés (fluido) · Alemán (principiante)", "de": "Spanisch (Muttersprache) · Englisch (fließend) · Deutsch (Anfänger)"},
-    "Internship agreement": {"es": "Convenio de prácticas", "de": "Praktikumsvereinbarung"},
+    "Internship agreement": {"es": "Convenio de prácticas", "de": "Praktikums\u00advereinbarung"},
     "Eligible through IE University": {"es": "Elegible a través de IE University", "de": "Über die IE University möglich"},
     "Enabled experiments in human–robot interaction by building ROBOPRENEUR with Python and Mesa, modelling agent behaviour and cryptocurrency-based task rewards.": {"es": "Facilité experimentos de interacción humano-robot al desarrollar ROBOPRENEUR con Python y Mesa, modelando el comportamiento de agentes y recompensas por tareas basadas en criptomonedas.", "de": "Experimente zur Mensch-Roboter-Interaktion ermöglicht, indem ROBOPRENEUR mit Python und Mesa entwickelt wurde, einschließlich Agentenverhalten und kryptowährungsbasierter Aufgabenbelohnungen."},
     "Made four simulation metrics available for live analysis by developing interactive Solara controls for wealth, battery levels, inequality and time allocation.": {"es": "Habilité el análisis en tiempo real de cuatro métricas mediante controles interactivos en Solara: riqueza, batería, desigualdad y distribución del tiempo.", "de": "Vier Simulationskennzahlen live analysierbar gemacht: interaktive Solara-Steuerung für Vermögen, Akkustand, Ungleichheit und Zeitverteilung entwickelt."},
