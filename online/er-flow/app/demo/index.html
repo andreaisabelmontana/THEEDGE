@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER Flow: same nurses, shorter waits</title>
+<meta name="description" content="Two emergency rooms with the same patients and the same nurse hours. Only the timetable differs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-t="title">Same nurses, shorter waits</h1>
+    <p data-t="intro">Both emergency rooms get the same patients and the same nurse hours. Only the timetable differs.</p>
+  </header>
+
+  <form class="controls" onsubmit="return false">
+    <button type="button" id="play" class="primary">Pause</button>
+    <label><span data-t="speed">Speed</span>
+      <select id="speed"><option value="30" data-t="slow">Slow</option><option value="90" data-t="normal" selected>Normal</option><option value="360" data-t="fast">Fast</option></select>
+    </label>
+    <label class="wide"><span data-t="volume">Patients a day</span> <output id="volumeText"></output>
+      <input type="range" id="volume" min="110" max="155" step="1">
+    </label>
+    <p id="clock" role="timer"></p>
+  </form>
+
+  <div class="rooms" id="rooms"></div>
+
+  <ul class="legend" aria-label="Colours">
+    <li><b data-t="urgency">Urgency</b></li>
+    <li><i style="background:#0e3d7e"></i><span data-t="first">1 Immediate</span></li><li><i style="background:#1757ac"></i>2</li>
+    <li><i style="background:#257de0"></i>3</li><li><i style="background:#519ced"></i>4</li>
+    <li><i style="background:#84b9f3"></i><span data-t="last">5 Not urgent</span></li>
+    <li><i class="open"></i><span data-t="free">Free bed</span></li><li><i class="closed"></i><span data-t="closed">Bed without a nurse</span></li>
+  </ul>
+
+  <section>
+    <h2 data-t="why">Why it works</h2>
+    <p data-t="whyText">Arrivals peak in the morning, but patients stay for hours. So beds are fullest from early afternoon into the evening, and that is when nurses are needed.</p>
+    <svg id="chart" role="img" aria-label="Beds needed and beds staffed for each hour of the day"></svg>
+    <ul class="legend lines" id="chartLegend"></ul>
+  </section>
+
+  <p class="note" data-t="note">Arrival times, urgency and treatment times come from the CDC’s 2022 survey of US emergency departments. One nurse covers four beds. Real waits also depend on doctors, tests and ward beds, which this model leaves out.</p>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

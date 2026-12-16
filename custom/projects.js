@@ -423,6 +423,45 @@ window.EDGE_PROJECTS = [
     }
   },
   {
+    "slug": "er-flow",
+    "title": "ER Flow",
+    "helm": "02",
+    "year": 2026,
+    "date": "2026",
+    "tagline": "Tests whether a better nurse timetable can cut emergency-room waits without adding staff.",
+    "label": "SIMULATION",
+    "track": "Personal",
+    "categories": [
+      "Simulation"
+    ],
+    "techstack": [
+      "JavaScript",
+      "Node.js",
+      "Python",
+      "pandas"
+    ],
+    "links": {
+      "github": "https://github.com/andreaisabelmontana/er-flow"
+    },
+    "featured": true,
+    "subjects": [
+      "software"
+    ],
+    "typeLabel": "Simulation",
+    "summary": {
+      "en": "Tests whether a better nurse timetable can cut emergency-room waits without adding staff.",
+      "es": "Comprueba si un mejor horario de enfermería puede reducir la espera en urgencias sin contratar más personal.",
+      "de": "Prüft, ob ein besserer Pflegedienstplan Wartezeiten in der Notaufnahme ohne mehr Personal senken kann."
+    },
+    "caseStudy": "./er-flow/",
+    "cover": "../custom/project-previews/er-flow.svg",
+    "typeLabels": {
+      "en": "Simulation",
+      "es": "Simulación",
+      "de": "Simulation"
+    }
+  },
+  {
     "slug": "ladybug-girl",
     "title": "Ladybug Girl",
     "helm": "12",
