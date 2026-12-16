@@ -10,7 +10,7 @@
   var origin = {
     optitrack:'coursework', isolation:'coursework', arcade:'coursework', sona:'coursework',
     globo:'real', boletin:'real', 'top-living':'real', robopreneur:'real', djesthesia:'real', 'alma-de-maria':'real',
-    notecrafted:'personal', 'crash-risk':'personal', 'portfolio-denoising':'personal', 'er-flow':'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
+    notecrafted:'personal', 'crash-risk':'personal', 'portfolio-denoising':'personal', 'er-flow':'personal', 'weak-link':'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
   };
   var typeCopy = {
     en:{all:'All projects',coursework:'Coursework',real:'Real-world',personal:'Personal'},

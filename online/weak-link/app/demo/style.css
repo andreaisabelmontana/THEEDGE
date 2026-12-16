@@ -1,0 +1,51 @@
+@font-face{font-family:"Mona Sans Variable";src:url("../../../../assets/cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67bc6274c5b4108b123aa4d5_MonaSans-VariableFont_wdth,wght.woff2") format("woff2");font-weight:200 900;font-display:swap}
+:root { --ink:#2b2436; --muted:#5c5868; --line:#d9dbe3; --accent:#2f6bea; --weak:#f47230; --dry:#b4b8c4; --fresh:#0b8a6a; }
+* { box-sizing:border-box; }
+body { margin:0; background:#fff; color:var(--ink); font:16px/1.5 "Mona Sans Variable",system-ui,"Segoe UI",Arial,sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:40px 24px 56px; }
+h1 { font-size:clamp(30px,5vw,46px); line-height:1.1; letter-spacing:-.02em; margin:0 0 10px; }
+h2 { font-size:16px; margin:22px 0 8px; }
+header p { margin:0; color:var(--muted); font-size:18px; max-width:62ch; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 18px; }
+button { font:inherit; color:inherit; min-height:42px; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+button:hover { border-color:var(--accent); }
+button:disabled { opacity:.5; cursor:default; }
+button:focus-visible { outline:3px solid #9dbcf8; outline-offset:2px; }
+.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+[aria-pressed=true] { border-color:var(--fresh); color:var(--fresh); font-weight:600; box-shadow:inset 0 0 0 1px var(--fresh); }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:24px; align-items:start; }
+.map { position:relative; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+#map { display:block; width:100%; height:auto; cursor:pointer; user-select:none; -webkit-user-select:none; }
+#map.zoomed { touch-action:none; }
+#map line { vector-effect:non-scaling-stroke; stroke-linecap:round; transition:stroke .25s; }
+#map .served { stroke:var(--accent); stroke-width:1.6; }
+#map .weak { stroke:var(--weak); }
+#map .dry { stroke:var(--dry); stroke-width:1.6; stroke-dasharray:3 4; }
+#map .fresh { stroke:var(--fresh); stroke-width:4; }
+#map .shut { stroke:var(--ink); stroke-width:1.6; stroke-dasharray:2 4; }
+#map #pointer { stroke:var(--ink); stroke-width:9; opacity:.18; }
+#map text { fill:var(--ink); font-weight:600; paint-order:stroke; stroke:#fff; }
+#map .cross { font-weight:800; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.zoom { position:absolute; top:10px; right:10px; display:flex; gap:6px; }
+.zoom button { width:40px; min-height:40px; padding:0; font-size:20px; line-height:1; }
+#hint { margin:0; padding:9px 14px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+.stats p { margin:0; font-size:14px; line-height:1.35; color:var(--muted); }
+.stats b { display:block; font-size:26px; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; }
+#next { list-style:none; margin:0; padding:0; display:grid; gap:6px; min-height:234px; align-content:start; }
+#next button { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:15px; background:linear-gradient(#fde3d5,#fde3d5) left/var(--w) 100% no-repeat #fff; }
+#next b { font-variant-numeric:tabular-nums; }
+.legend { list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:16px 0 20px; padding:0; font-size:14px; color:var(--muted); }
+.legend li { display:flex; align-items:center; gap:7px; }
+.legend i { width:22px; height:0; border-top:2px solid var(--accent); font-style:normal; }
+.legend .weak { border-top:4px solid var(--weak); }
+.legend .dry { border-top:2px dashed var(--dry); }
+.legend .fresh { border-top:4px solid var(--fresh); }
+.legend .shut { border:0; width:auto; height:auto; font-size:20px; line-height:1; font-weight:800; color:var(--ink); }
+.note { font-size:14px; color:var(--muted); max-width:76ch; margin:0; }
+.embedded { overflow:hidden; }
+.embedded main { max-width:none; padding:4px 0; }
+.embedded header { display:none; }
+.embedded .controls { margin-top:0; }
+@media (max-width:720px) { main { padding:28px 16px 44px; } .layout { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { #map line { transition:none; } }

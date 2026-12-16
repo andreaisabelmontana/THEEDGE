@@ -1,0 +1,36 @@
+// Every visible string of the demo, in three languages.
+export const COPY = {
+  en: {
+    title: 'Find the weak link', intro: 'Close a pipe and see who loses water, and which pipe the town now depends on.',
+    worst: 'Close the weakest', add: 'Add 5 new pipes', reset: 'Reset', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+    cut: 'of the town’s water cut off', weak: 'weak links left', closed: 'closed', time: 'to check every pipe',
+    next: 'Worst next break', none: 'Nothing left to cut.', served: 'Has water', weakKey: 'Weak link: closing it cuts someone off',
+    dry: 'No water', closedKey: 'Closed', fresh: 'New pipe', source: 'Reservoir', tank: 'Tank', pipe: 'Pipe', valve: 'Valve', pump: 'Pump',
+    hint: 'Click any pipe to close it. Click it again to open it.', map: 'Map of the town’s water pipes',
+    harmless: (name) => `${name}: closing it cuts nobody off`, harmful: (name, share) => `${name}: closing it cuts off ${share}`,
+    isClosed: (name) => `${name}: closed. Click to open it.`, isDry: (name) => `${name}: no water`,
+    note: 'L-Town is a fictional town based on a real network, published by KIOS Research Center for the BattLeDIM 2020 competition (CC BY 4.0). The map shows whether water can reach a place, not its pressure. New pipes are straight lines that ignore streets.',
+  },
+  es: {
+    title: 'Encuentra el punto débil', intro: 'Cierra un tubo y mira quién se queda sin agua y de cuál depende ahora el pueblo.',
+    worst: 'Cerrar el más débil', add: 'Agregar 5 tubos nuevos', reset: 'Reiniciar', zoomIn: 'Acercar', zoomOut: 'Alejar',
+    cut: 'del agua del pueblo cortada', weak: 'puntos débiles restantes', closed: 'cerrados', time: 'para revisar todos los tubos',
+    next: 'La peor rotura siguiente', none: 'No queda nada por cortar.', served: 'Con agua', weakKey: 'Punto débil: cerrarlo deja a alguien sin agua',
+    dry: 'Sin agua', closedKey: 'Cerrado', fresh: 'Tubo nuevo', source: 'Embalse', tank: 'Tanque', pipe: 'Tubo', valve: 'Válvula', pump: 'Bomba',
+    hint: 'Haz clic en un tubo para cerrarlo. Vuelve a hacer clic para abrirlo.', map: 'Mapa de los tubos de agua del pueblo',
+    harmless: (name) => `${name}: cerrarlo no deja a nadie sin agua`, harmful: (name, share) => `${name}: cerrarlo corta el ${share} del agua`,
+    isClosed: (name) => `${name}: cerrado. Haz clic para abrirlo.`, isDry: (name) => `${name}: sin agua`,
+    note: 'L-Town es un pueblo ficticio basado en una red real, publicado por el centro de investigación KIOS para la competencia BattLeDIM 2020 (CC BY 4.0). El mapa muestra si el agua puede llegar a un lugar, no con qué presión. Los tubos nuevos son líneas rectas que no siguen las calles.',
+  },
+  de: {
+    title: 'Finde die Schwachstelle', intro: 'Schließe ein Rohr und sieh, wer kein Wasser mehr hat und von welchem Rohr die Stadt jetzt abhängt.',
+    worst: 'Schwächstes schließen', add: '5 neue Rohre bauen', reset: 'Zurücksetzen', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern',
+    cut: 'des Wassers der Stadt abgeschnitten', weak: 'Schwachstellen übrig', closed: 'geschlossen', time: 'für die Prüfung aller Rohre',
+    next: 'Schlimmster nächster Bruch', none: 'Es gibt nichts mehr abzuschneiden.', served: 'Hat Wasser', weakKey: 'Schwachstelle: Schließen schneidet jemanden ab',
+    dry: 'Kein Wasser', closedKey: 'Geschlossen', fresh: 'Neues Rohr', source: 'Speicher', tank: 'Wassertank', pipe: 'Rohr', valve: 'Ventil', pump: 'Pumpe',
+    hint: 'Klicke auf ein Rohr, um es zu schließen. Ein weiterer Klick öffnet es.', map: 'Karte der Wasserrohre der Stadt',
+    harmless: (name) => `${name}: Schließen schneidet niemanden ab`, harmful: (name, share) => `${name}: Schließen schneidet ${share} des Wassers ab`,
+    isClosed: (name) => `${name}: geschlossen. Klicken zum Öffnen.`, isDry: (name) => `${name}: kein Wasser`,
+    note: 'L-Town ist eine fiktive Stadt nach einem echten Netz, veröffentlicht vom Forschungszentrum KIOS für den Wettbewerb BattLeDIM 2020 (CC BY 4.0). Die Karte zeigt, ob Wasser einen Ort erreichen kann, nicht mit welchem Druck. Neue Rohre sind gerade Linien, die Straßen ignorieren.',
+  },
+};

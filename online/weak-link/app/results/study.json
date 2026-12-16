@@ -1,0 +1,151 @@
+{
+ "town": {
+  "nodes": 785,
+  "links": 909,
+  "metres": 43163,
+  "cubicMetresPerDay": 4238
+ },
+ "before": {
+  "links": 909,
+  "weak": 68,
+  "weakShareOfLength": 0.068033,
+  "averageLoss": 0.00066148,
+  "worst": [
+   {
+    "link": "p239",
+    "share": 0.110887
+   },
+   {
+    "link": "PUMP_1",
+    "share": 0.110887
+   },
+   {
+    "link": "p240",
+    "share": 0.110094
+   },
+   {
+    "link": "p696",
+    "share": 0.053867
+   },
+   {
+    "link": "p697",
+    "share": 0.05338
+   },
+   {
+    "link": "p698",
+    "share": 0.052887
+   },
+   {
+    "link": "p699",
+    "share": 0.05189
+   },
+   {
+    "link": "p700",
+    "share": 0.051323
+   }
+  ]
+ },
+ "missedByTwoWaySearch": [
+  {
+   "link": "p235",
+   "share": 0.002157
+  }
+ ],
+ "pairs": {
+  "harmlessAloneTested": 351541,
+  "harmfulTogether": 1185,
+  "worst": {
+   "links": [
+    "p110",
+    "p227"
+   ],
+   "share": 0.994361
+  }
+ },
+ "planSettings": {
+  "longestNewPipe": 150,
+  "optionsTested": 6945
+ },
+ "plan": [
+  {
+   "a": 640,
+   "b": 654,
+   "length": 17.9,
+   "averageLoss": 0.00037087,
+   "from": "n641",
+   "to": "n655"
+  },
+  {
+   "a": 8,
+   "b": 11,
+   "length": 40.3,
+   "averageLoss": 0.00032516,
+   "from": "n9",
+   "to": "n12"
+  },
+  {
+   "a": 342,
+   "b": 386,
+   "length": 56,
+   "averageLoss": 0.00026368,
+   "from": "n343",
+   "to": "n387"
+  },
+  {
+   "a": 228,
+   "b": 654,
+   "length": 56,
+   "averageLoss": 0.00021867,
+   "from": "n229",
+   "to": "n655"
+  },
+  {
+   "a": 246,
+   "b": 252,
+   "length": 55.4,
+   "averageLoss": 0.00020062,
+   "from": "n247",
+   "to": "n253"
+  }
+ ],
+ "after": {
+  "links": 914,
+  "weak": 54,
+  "weakShareOfLength": 0.053756,
+  "averageLoss": 0.00020062,
+  "worst": [
+   {
+    "link": "p239",
+    "share": 0.110887
+   },
+   {
+    "link": "PUMP_1",
+    "share": 0.110887
+   },
+   {
+    "link": "PRV-3",
+    "share": 0.048814
+   },
+   {
+    "link": "p19",
+    "share": 0.009838
+   },
+   {
+    "link": "p12",
+    "share": 0.008501
+   },
+   {
+    "link": "p116",
+    "share": 0.008179
+   },
+   {
+    "link": "p258",
+    "share": 0.007873
+   },
+   {
+    "link": "p167",
+    "share": 0.005847
+   }
+  ]
+ }
+}

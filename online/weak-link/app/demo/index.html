@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak Link: find the weak link</title>
+<meta name="description" content="Close a pipe in a town's water network and see at once who loses water and which pipe matters most next.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-t="title">Find the weak link</h1>
+    <p data-t="intro">Close a pipe and see who loses water, and which pipe the town now depends on.</p>
+  </header>
+  <div class="controls">
+    <button type="button" id="worst" class="primary" data-t="worst">Close the weakest</button>
+    <button type="button" id="add" aria-pressed="false" data-t="add">Add 5 new pipes</button>
+    <button type="button" id="reset" data-t="reset">Reset</button>
+  </div>
+  <div class="layout">
+    <div class="map">
+      <svg id="map" role="img"></svg>
+      <div class="zoom"><button type="button" id="in">+</button><button type="button" id="out">−</button></div>
+      <p id="hint"></p>
+    </div>
+    <div class="panel">
+      <div class="stats" aria-live="polite">
+        <p><b id="cut"></b><span data-t="cut"></span></p>
+        <p><b id="weak"></b><span data-t="weak"></span></p>
+        <p><b id="closed"></b><span data-t="closed"></span></p>
+        <p><b id="time"></b><span data-t="time"></span></p>
+      </div>
+      <h2 data-t="next">Worst next break</h2>
+      <ol id="next"></ol>
+    </div>
+  </div>
+  <ul class="legend">
+    <li><i class="served"></i><span data-t="served"></span></li><li><i class="weak"></i><span data-t="weakKey"></span></li>
+    <li><i class="dry"></i><span data-t="dry"></span></li><li><i class="shut">×</i><span data-t="closedKey"></span></li>
+    <li><i class="fresh"></i><span data-t="fresh"></span></li>
+  </ul>
+  <p class="note" data-t="note"></p>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

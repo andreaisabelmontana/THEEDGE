@@ -462,6 +462,44 @@ window.EDGE_PROJECTS = [
     }
   },
   {
+    "slug": "weak-link",
+    "title": "Weak Link",
+    "helm": "02",
+    "year": 2026,
+    "date": "2026",
+    "tagline": "Finds the pipe a town can least afford to lose, on a map you can break yourself.",
+    "label": "ALGORITHMS",
+    "track": "Personal",
+    "categories": [
+      "Algorithms"
+    ],
+    "techstack": [
+      "JavaScript",
+      "Node.js",
+      "SVG"
+    ],
+    "links": {
+      "github": "https://github.com/andreaisabelmontana/weak-link"
+    },
+    "featured": true,
+    "subjects": [
+      "software"
+    ],
+    "typeLabel": "Graph algorithms",
+    "summary": {
+      "en": "Finds the pipe a town can least afford to lose, on a map you can break yourself.",
+      "es": "Encuentra el tubo que un pueblo menos puede perder, en un mapa que puedes romper.",
+      "de": "Findet das Rohr, auf das eine Stadt am wenigsten verzichten kann, auf einer Karte zum Kaputtmachen."
+    },
+    "caseStudy": "./weak-link/",
+    "cover": "../custom/project-previews/weak-link.svg",
+    "typeLabels": {
+      "en": "Graph algorithms",
+      "es": "Algoritmos de grafos",
+      "de": "Graphalgorithmen"
+    }
+  },
+  {
     "slug": "ladybug-girl",
     "title": "Ladybug Girl",
     "helm": "12",
