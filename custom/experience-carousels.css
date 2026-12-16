@@ -80,7 +80,7 @@
 .experience-page .am-media-carousel__arrow svg { width:15px;height:15px; }
 .experience-page .am-media-carousel__arrow:focus-visible { outline-offset:-3px; }
 
-/* IE Campus Life reuses the existing swipe and arrow controls, without auto-rotation. */
+/* IE Campus Life reuses the same rotation, swipe and arrow controls. */
 .experience-page .am-campus-galleries {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(16px,3vw,28px);max-width:46rem;margin-top:1.2rem;

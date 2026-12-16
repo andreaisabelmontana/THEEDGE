@@ -7,7 +7,7 @@
     const slides = [...track.children];
     const play = carousel.querySelector('[data-media-play]');
     const videos = slides.map(slide => slide.querySelector('video'));
-    let index = 0, destination = null, rotation = !!play && !reduce.matches, visible = false;
+    let index = 0, destination = null, rotation = !reduce.matches, visible = false;
     let hovering = false, interacting = false, timer = 0, idle = 0, manual = false, drag = null;
     carousel.dataset.carouselReady = 'true';
     track.setAttribute('data-lenis-prevent-touch', '');
@@ -99,14 +99,15 @@
     track.addEventListener('dragstart', event => { if (event.target.closest('img')) event.preventDefault(); });
     carousel.addEventListener('pointerenter', event => { if(event.pointerType!=='touch'){hovering=true;schedule();} });
     carousel.addEventListener('pointerleave', () => { hovering=false;schedule(); });
-    carousel.addEventListener('focusin', () => { interacting=true;schedule(); });
+    // Only keyboard focus holds the slides; a clicked arrow keeps focus and would stop them for good.
+    carousel.addEventListener('focusin', event => { interacting=event.target.matches(':focus-visible');schedule(); });
     carousel.addEventListener('focusout', event => { if(!carousel.contains(event.relatedTarget)){interacting=false;schedule();} });
     videos.filter(Boolean).forEach(video => ['play','pause','ended'].forEach(event => video.addEventListener(event,schedule)));
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { visible=entry.intersectionRatio>=.35;schedule(); },{threshold:[0,.35]}).observe(carousel);
     }
     document.addEventListener('visibilitychange', schedule);
-    reduce.addEventListener?.('change', () => { rotation = !reduce.matches && rotation;updateButton();schedule(); });
+    reduce.addEventListener?.('change', () => { rotation = !reduce.matches;updateButton();schedule(); });
     updateButton();
   });
 })();
