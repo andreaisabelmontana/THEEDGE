@@ -18,6 +18,10 @@
   labels.en.play = 'Play demo';
   labels.es.play = 'Reproducir demo';
   labels.de.play = 'Demo abspielen';
+  // Headings of the standard project page (custom/project-page.css).
+  Object.assign(labels.en, { problem: 'Challenge', approach: 'Approach', result: 'Outcome', how: 'How it works', screens: 'Screens', walkthrough: 'Video', codeTitle: 'Code', viewCode: 'View code', watch: 'Watch video' });
+  Object.assign(labels.es, { problem: 'Reto', approach: 'Enfoque', result: 'Resultado', how: 'Cómo funciona', screens: 'Pantallas', walkthrough: 'Vídeo', codeTitle: 'Código', viewCode: 'Ver código', watch: 'Ver vídeo' });
+  Object.assign(labels.de, { problem: 'Aufgabe', approach: 'Ansatz', result: 'Ergebnis', how: 'So funktioniert es', screens: 'Ansichten', walkthrough: 'Video', codeTitle: 'Code', viewCode: 'Code ansehen', watch: 'Video ansehen' });
   function render(language) {
     const lang = labels[language] ? language : 'en';
     const copy = Object.assign({}, labels[lang], content.en, content[lang] || {});
