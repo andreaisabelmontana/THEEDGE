@@ -345,6 +345,45 @@ window.EDGE_PROJECTS = [
     }
   },
   {
+    "slug": "crash-risk",
+    "title": "Crash Risk Engine",
+    "helm": "02",
+    "year": 2026,
+    "date": "2026",
+    "tagline": "Estimates how often most of the stock market falls sharply on the same day.",
+    "label": "HIGH-PERFORMANCE COMPUTING",
+    "track": "Personal",
+    "categories": [
+      "AI & ML"
+    ],
+    "techstack": [
+      "C++",
+      "OpenMP",
+      "Python",
+      "NumPy"
+    ],
+    "links": {
+      "github": "https://github.com/andreaisabelmontana/crash-risk-engine"
+    },
+    "featured": true,
+    "subjects": [
+      "ai"
+    ],
+    "typeLabel": "High-performance computing",
+    "summary": {
+      "en": "Estimates how often most of the stock market falls sharply on the same day.",
+      "es": "Estima con qué frecuencia casi toda la bolsa cae con fuerza el mismo día.",
+      "de": "Schätzt, wie oft fast der ganze Aktienmarkt am selben Tag stark fällt."
+    },
+    "caseStudy": "./crash-risk/",
+    "cover": "../custom/project-previews/crash-risk.svg",
+    "typeLabels": {
+      "en": "High-performance computing",
+      "es": "Computación de alto rendimiento",
+      "de": "High-Performance-Computing"
+    }
+  },
+  {
     "slug": "ladybug-girl",
     "title": "Ladybug Girl",
     "helm": "12",
