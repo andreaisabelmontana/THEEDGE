@@ -72,6 +72,76 @@
     card.classList.add('am-credential-compact');
   }
 
+  // Certificates that share data-credential-stack become one pile that swipes by itself.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const stacks = new Map();
+  for (const card of section.querySelectorAll('[data-credential-stack]')) {
+    const name = card.dataset.credentialStack;
+    stacks.set(name, [...(stacks.get(name) || []), card]);
+  }
+  for (const cards of stacks.values()) {
+    if (cards.length < 2) continue;
+    const pile = document.createElement('li');
+    pile.className = 'am-credential-stack';
+    const list = document.createElement('ul');
+    const dots = document.createElement('div');
+    dots.className = 'am-credential-dots';
+    cards[0].before(pile);
+    list.append(...cards);
+    pile.append(list, dots);
+    let front = 0, timer = 0, visible = false, startX = null, swiped = false;
+
+    const place = () => {
+      cards.forEach((card, i) => {
+        const depth = (i - front + cards.length) % cards.length;
+        card.dataset.depth = Math.min(depth, 2);
+        card.inert = depth > 0;
+        dots.children[i].setAttribute('aria-current', String(depth === 0));
+      });
+    };
+    const show = (next) => {
+      if (next === front) return;
+      const leaving = cards[front];
+      front = next;
+      place();
+      if (calm.matches) return;
+      leaving.classList.remove('is-leaving');
+      void leaving.offsetWidth;
+      leaving.classList.add('is-leaving');
+    };
+    const busy = () => dialog.open || pile.matches(':hover') || pile.contains(document.activeElement);
+    const run = () => {
+      clearInterval(timer);
+      if (visible && !calm.matches) timer = setInterval(() => { if (!busy()) show((front + 1) % cards.length); }, 3600);
+    };
+
+    cards.forEach((card, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', card.querySelector('h4').textContent);
+      dot.addEventListener('click', () => { show(i); run(); });
+      dots.append(dot);
+      card.addEventListener('animationend', () => card.classList.remove('is-leaving'));
+    });
+    pile.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; swiped = false; }, { passive:true });
+    pile.addEventListener('touchend', (event) => {
+      const moved = event.changedTouches[0].clientX - startX;
+      if (Math.abs(moved) < 40) return;
+      swiped = true;
+      show((front + (moved < 0 ? 1 : cards.length - 1)) % cards.length);
+      run();
+    });
+    pile.addEventListener('click', (event) => {
+      if (!swiped) return;
+      swiped = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }, { threshold:.5 }).observe(pile);
+    calm.addEventListener('change', run);
+    place();
+  }
+
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
