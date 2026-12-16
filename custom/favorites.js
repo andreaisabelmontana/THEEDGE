@@ -391,7 +391,7 @@
       }
     });
   }
-  // Slides out of the cover in front, turning: a record from its sleeve, a disc from its case.
+  // Slides out of its cover, turning: a record from its sleeve, a disc from its case.
   function drawDisc(item, pose) {
     var w = item.shape[0] * size.unit, record = item.kind === 'album', side = w * (record ? .94 : .9);
     var turn = (record ? 40 : 75) * item.slide * radians, a = Math.cos(turn), b = Math.sin(turn);
@@ -412,7 +412,17 @@
     link.href = favorites[index][6];
     credit.textContent = favorites[index][2] + ' · ' + favorites[index][3];
   }
+  // Where on a cover the mouse is: -1 to 1 from left to right and from top to bottom.
+  function aim(item) {
+    var points = corners(item).slice(0, 4);
+    return [0, 1].map(function (axis) {
+      var all = points.map(function (p) { return p[axis]; }), low = Math.min.apply(null, all), high = Math.max.apply(null, all);
+      return Math.max(-1, Math.min(1, (mouse[axis] - low) / (high - low) * 2 - 1));
+    });
+  }
   // Moves the lifting, opening and sliding along. True while something still moves.
+  // The cover in the middle and the one under the mouse open up: a book its pages, the rest
+  // their disc. The one under the mouse also comes closer and leans to where the mouse is.
   function settle(dt) {
     var quick = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 8), slow = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 4.5), moving = false;
     function go(item, name, to, rate) {
@@ -423,14 +433,19 @@
     }
     items.forEach(function (item, i) {
       var first = i === front, touched = i === hovered || i === focused, book = item.kind === 'book', goal = [0, 0, 0];
-      if (first && view === 'table') goal = touched && book ? [150, -15, -6] : [150, -9, 0];
-      else if (first) goal = !touched ? [50, 0, 0] : book ? [80, -8, -6] : [80, -10, 0];
-      else if (touched && book) goal = [0, -6, -5];
+      if (first && view === 'table') goal = book ? [150, -15, -6] : [150, -9, 0];
+      else if (touched) goal = book ? [84, -12, -6] : [80, -10, 0];
+      else if (first) goal = book ? [60, -12, -5] : [50, 0, 0];
+      if (i === hovered && mouse && !reducedMotion.matches) {
+        var lean = aim(item);
+        goal[1] += lean[0] * 9;
+        goal[2] -= lean[1] * 7;
+      }
       go(item, 'lift', goal[0], quick);
       go(item, 'yaw', goal[1], quick);
       go(item, 'roll', goal[2], quick);
-      go(item, 'open', book && touched ? 1.2 : 0, slow);
-      go(item, 'slide', !book && first ? 1 : 0, slow);
+      go(item, 'open', book && (first || touched) ? 1.2 : 0, slow);
+      go(item, 'slide', !book && (first || touched) ? 1 : 0, slow);
       go(item, 'fade', item.cover ? 1 : 0, slow);
     });
     return moving;
@@ -534,13 +549,14 @@
     }
     if (!drag && view !== 'table') {
       // After a drag, coast down to a slow turn. Hold still on keyboard focus, for a few
-      // seconds after a click, and in the ring while the pointer is on the front cover.
-      var still = reducedMotion.matches || time < holdUntil || focused >= 0 || (view === 'ring' && hovered >= 0 && hovered === front);
+      // seconds after a click, and in the ring while the mouse is on a cover on the near side.
+      var pointed = hovered >= 0 && shown[hovered].facing > 0;
+      var still = reducedMotion.matches || time < holdUntil || focused >= 0 || (view === 'ring' && pointed);
       if (target !== null) {
         speed = (target - spin[view]) * 5;
         if (Math.abs(target - spin[view]) < .02 || reducedMotion.matches) { spin[view] = target; speed = 0; target = null; }
       } else {
-        speed += ((still ? 0 : view === 'ring' ? -2.5 : -10) - speed) * Math.min(1, dt * 2.2);
+        speed += ((still ? 0 : view === 'ring' || pointed ? -2.5 : -10) - speed) * Math.min(1, dt * 2.2);
         if (!still) pitchTarget = rest;
       }
       spin[view] += speed * dt;
