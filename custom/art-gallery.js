@@ -1,4 +1,4 @@
-/* Design & Art: languages for the rooms, and the closer view of one picture. */
+/* Design & Art: languages for the series, and the closer view of one picture. */
 (() => {
   'use strict';
   const gallery = document.getElementById('art-gallery');
@@ -7,7 +7,7 @@
   const { ui, rooms, works } = JSON.parse(data.textContent);
   const view = gallery.querySelector('.ag-view');
   const picture = view.querySelector('.ag-stage img');
-  const [position, title, meta, text] = ['.ag-pos', 'h3', '.ag-meta', '.ag-text'].map(s => view.querySelector(s));
+  const [position, title, meta] = ['.ag-pos', 'h3', '.ag-meta'].map(s => view.querySelector(s));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const link = id => gallery.querySelector(`[data-art="${id}"]`);
   let now = -1;
@@ -23,7 +23,6 @@
     const l = language();
     gallery.querySelectorAll('[data-ag]').forEach(el => { el.textContent = ui[el.dataset.ag][l]; });
     gallery.querySelectorAll('[data-room]').forEach(el => { el.textContent = rooms[el.dataset.room].n[l]; });
-    gallery.querySelectorAll('[data-room-text]').forEach(el => { el.textContent = rooms[el.dataset.roomText].t[l]; });
     gallery.querySelector('.ag-head nav').setAttribute('aria-label', ui.rooms[l]);
     for (const work of works) {
       const a = link(work.id);
@@ -44,7 +43,6 @@
     position.textContent = `${rooms[work.r].n[l]}, ${now + 1} ${ui.of[l]} ${works.length}`;
     title.textContent = work.t;
     meta.textContent = [work.y, medium(work, l, true)].filter(Boolean).join(', ');
-    text.textContent = work.d[l];
     picture.alt = work.d[l];
   }
 
@@ -153,14 +151,6 @@
     if (id) open(id, true);
     else if (view.open) { fromBack = true; close(); }
   }
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    if (Math.abs(scrollY - lastY) < 6) return;
-    const down = scrollY > lastY && !gallery.hidden && gallery.getBoundingClientRect().top < 40;
-    document.body.classList.toggle('is-looking', down);
-    lastY = scrollY;
-  }, { passive: true });
-
   addEventListener('popstate', follow);
   document.addEventListener('edge:lang', translate);
   translate();
