@@ -384,6 +384,45 @@ window.EDGE_PROJECTS = [
     }
   },
   {
+    "slug": "portfolio-denoising",
+    "title": "Portfolio Denoising",
+    "helm": "02",
+    "year": 2026,
+    "date": "2026",
+    "tagline": "Tests when cleaning noisy market data really makes an investment portfolio safer.",
+    "label": "LINEAR ALGEBRA",
+    "track": "Personal",
+    "categories": [
+      "AI & ML"
+    ],
+    "techstack": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "Matplotlib"
+    ],
+    "links": {
+      "github": "https://github.com/andreaisabelmontana/portfolio-denoising"
+    },
+    "featured": true,
+    "subjects": [
+      "ai"
+    ],
+    "typeLabel": "Linear algebra",
+    "summary": {
+      "en": "Tests when cleaning noisy market data really makes an investment portfolio safer.",
+      "es": "Comprueba cuándo limpiar los datos ruidosos del mercado hace de verdad más seguro un portafolio de inversión.",
+      "de": "Prüft, wann das Bereinigen verrauschter Marktdaten ein Portfolio wirklich sicherer macht."
+    },
+    "caseStudy": "./portfolio-denoising/",
+    "cover": "../custom/project-previews/portfolio-denoising.svg",
+    "typeLabels": {
+      "en": "Linear algebra",
+      "es": "Álgebra lineal",
+      "de": "Lineare Algebra"
+    }
+  },
+  {
     "slug": "ladybug-girl",
     "title": "Ladybug Girl",
     "helm": "12",
