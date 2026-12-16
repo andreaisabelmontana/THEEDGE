@@ -152,14 +152,14 @@ html[data-theme] body .status-dot { background: var(--theme-accent); animation-n
 
 /* Experience, education, credentials and journey. */
 html[data-theme] .experience-page .am-career-hero { background: radial-gradient(ellipse at 88% 6%, var(--theme-soft), transparent 48%); }
-html[data-theme] .experience-page :is(.am-career-lead, .am-career-org, .am-career-prior strong, .am-career-skills dt) { color: var(--theme-ink); }
+html[data-theme] .experience-page :is(.am-career-lead, .am-career-org, .am-career-prior strong) { color: var(--theme-ink); }
 html[data-theme] .experience-page :is(.am-career-eligibility, .am-career-stack, .am-career-additional .am-career-org) { color: var(--theme-dim); }
 html[data-theme] .experience-page .am-career-summary > .am-career-eligibility { color: var(--theme-dim); }
 html[data-theme] .experience-page :is(.am-career-index, .am-career-scholarship, .am-section-nav a > span:first-child) { color: var(--theme-accent-ink); }
 html[data-theme] .experience-page :is(.am-career-actions a, .am-career-evidence a) { color: var(--theme-accent-ink); border-color: var(--theme-line-strong); }
 html[data-theme] .experience-page :is(.am-career-actions a:hover, .am-career-evidence a:hover, .am-section-nav a:hover) { color: var(--theme-accent-hover); border-color: var(--theme-accent); }
 html[data-theme] .experience-page .am-career-status { background: var(--theme-soft); color: var(--theme-accent-ink); border-color: var(--theme-line-strong); }
-html[data-theme] .experience-page :is(.am-career-prior, .am-career-skills > div, #journey.am-career-section) { border-color: var(--theme-line); }
+html[data-theme] .experience-page :is(.am-career-prior, #journey.am-career-section) { border-color: var(--theme-line); }
 html[data-theme] .experience-page .am-career-role-body::before { background: var(--theme-dim); }
 html[data-theme] .experience-page .am-career-role-current .am-career-role-body::before { background: var(--theme-accent); box-shadow: 0 0 0 5px var(--theme-soft); }
 html[data-theme] .experience-page .am-career-bullets li::before { color: var(--theme-accent-ink); }

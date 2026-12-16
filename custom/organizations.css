@@ -17,7 +17,6 @@
 .experience-page .am-career-additional { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .experience-page #leadership { position: relative; }
 .experience-page .am-anchor-alias { position: absolute; top: 0; scroll-margin-top: 100px; }
-.experience-page #skills { padding-bottom: 64px; }
 @media (max-width: 900px) {
   .experience-page :is(.am-career-role, .am-career-study, .am-career-prior) { column-gap: 34px; }
 }

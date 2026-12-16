@@ -51,19 +51,7 @@
         href: entry.querySelector('.am-credential-link').href, label: [title, title, title]
       };
     }) },
-    skills: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
-      src: previews + 'globo-dashboard.mp4', poster: previews + 'globo-dashboard.webp',
-      href: root + 'online/globo/', label: ['GLOBO: React, TypeScript', 'GLOBO: React, TypeScript', 'GLOBO: React, TypeScript']
-    }, {
-      src: previews + 'sona-reveal.mp4', poster: previews + 'sona.webp',
-      href: root + 'online/sona/', label: ['Sona: Python, scikit-learn', 'Sona: Python, scikit-learn', 'Sona: Python, scikit-learn']
-    }, {
-      src: previews + 'top-living-preview.mp4', poster: previews + 'top-living-preview.webp',
-      href: root + 'online/top-living/', label: ['Top Living: PHP, Google Maps API', 'Top Living: PHP, Google Maps API', 'Top Living: PHP, Google Maps API']
-    }, {
-      src: previews + 'notecrafted-walkthrough.mp4', poster: previews + 'notecrafted-walkthrough.webp',
-      href: root + 'online/notecrafted/', label: ['NoteCrafted: Java, JavaScript', 'NoteCrafted: Java, JavaScript', 'NoteCrafted: Java, JavaScript']
-    }] }
+    skills: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [] } // filled by experience-skills.js
   };
 
   var frame = card.querySelector('[data-journey-banner]');
@@ -128,7 +116,7 @@
     var node = !item ? createImage(stops[key].bannerLogo, 'is-logo') :
       item.src ? createVideo(item) : createImage(item.poster, item.paper ? 'is-paper' : '');
     node.setAttribute('aria-hidden', 'true');
-    if (item && item.portrait) node.classList.add('is-portrait');
+    if (item && (item.portrait || item.loop)) node.classList.add('is-portrait');
     if (video) video.pause();
     video = item && item.src ? node : null;
     frame.append(node);
@@ -152,6 +140,13 @@
   companion.addEventListener('journey:marker', function (event) {
     lastMarker = event.detail;
     update();
+  });
+  // Beside the skills, the card plays the project that is named there.
+  companion.addEventListener('journey:show', function (event) {
+    stops.skills.media = [event.detail];
+    if (key !== 'skills') return;
+    index = 0;
+    show();
   });
   // Pointing at a certificate brings it up on the card.
   certificates.forEach(function (entry, i) {

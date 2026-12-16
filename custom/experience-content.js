@@ -355,10 +355,25 @@
     "es": "Español (nativo) · Inglés (fluido) · Alemán (principiante)",
     "de": "Spanisch (Muttersprache) · Englisch (fließend) · Deutsch (Anfängerin)"
   },
-  "skill-other": {
+  "skill-hint": {
+    "en": "Point at a skill to see where I used it.",
+    "es": "Pasa el cursor por una habilidad para ver dónde la usé.",
+    "de": "Zeig auf eine Fähigkeit, um zu sehen, wo ich sie eingesetzt habe."
+  },
+  "skill-hint-touch": {
+    "en": "Tap a skill to see where I used it.",
+    "es": "Toca una habilidad para ver dónde la usé.",
+    "de": "Tippe auf eine Fähigkeit, um zu sehen, wo ich sie eingesetzt habe."
+  },
+  "skill-also": {
     "en": "Also",
     "es": "También",
     "de": "Außerdem"
+  },
+  "skill-other": {
+    "en": "Design & writing",
+    "es": "Diseño y redacción",
+    "de": "Design & Text"
   },
   "other": {
     "en": "UI/UX design · Prototyping · Video editing · Technical writing",
