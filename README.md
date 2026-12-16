@@ -26,6 +26,8 @@ are redirects kept so old links still resolve.
 ```
 index.html, <page>/index.html   pages
 custom/                         page styles, scripts, images and video
+custom/project-page.css         shared layout of the project pages (challenge, approach, outcome, flow, screens, code)
+custom/project-screens/         screenshots and charts shown on those pages
 ui/                             shared nav, translation (i18n.js) and base styles
 assets/                         Webflow stylesheet and runtime, WebGL bundle (runtime/dev-js/site-gl.js)
 gl/                             3D models, textures, decoders and font atlases used by the WebGL bundle

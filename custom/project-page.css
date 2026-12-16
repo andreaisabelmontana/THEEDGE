@@ -95,3 +95,38 @@ html .case-page :is(.pp-code-links,.pp-video) p a, html .case-page .pp-code-link
   .pp-screens { grid-template-columns:minmax(0,1fr); }
   .pp-snippet pre { font-size:12.5px; padding:18px; }
 }
+
+/* Variations used by other projects. */
+.pp-hero .case-media { border-radius:12px; order:0; width:100%; }
+.pp-hero .case-media img { border:0; border-radius:0; }
+.pp-flow.is-single .pp-lane ol { grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
+.pp-flow.is-single .pp-node b, .pp-flow.is-dense .pp-node b { font-size:14.5px; }
+.pp-flow.is-single .pp-fork { align-self:center; height:8px; margin:0; transform:none; }
+.pp-flow.is-single .pp-fork::before { inset:3px 5px auto 4px; border:0; border-top:1.5px solid var(--theme-line-strong); border-radius:0; }
+.pp-flow.is-single .pp-fork::after { left:auto; right:6px; top:0; width:7px; height:7px; border:solid var(--theme-line-strong); border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
+.pp-screens.is-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pp-screens.is-contain a { aspect-ratio:var(--ratio,4/3); }
+.pp-screens.is-contain img { height:100%; object-fit:contain; }
+.pp-code.is-list { grid-template-columns:minmax(0,1fr); }
+.pp-code.is-list .pp-repo { border:0; }
+.pp-videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px; }
+.pp-videos figure { margin:0; }
+.pp-videos .case-media img { width:100%; height:100%; object-fit:cover; }
+.pp-videos figcaption { font-size:15px; color:var(--theme-ink); font-weight:600; }
+
+@media(max-width:1100px) and (min-width:901px) {
+  .pp-flow.is-single { grid-template-columns:minmax(0,1fr); }
+  .pp-flow.is-single .pp-fork { height:26px; }
+  .pp-flow.is-single .pp-fork::before { inset:0 auto 0 50%; border:0; border-left:1.5px solid var(--theme-line-strong); }
+  .pp-flow.is-single .pp-fork::after { display:none; }
+}
+@media(max-width:900px) {
+  .pp-flow.is-single .pp-fork { height:26px; }
+  .pp-flow.is-single .pp-fork::before { inset:0 auto 0 50%; border:0; border-left:1.5px solid var(--theme-line-strong); }
+  .pp-flow.is-single .pp-fork::after { display:none; }
+}
+@media(max-width:620px) {
+  .pp-flow.is-single .pp-lanes, .pp-flow.is-single .pp-lane ol, .pp-screens.is-three, .pp-videos { grid-template-columns:minmax(0,1fr); }
+  .pp-flow.is-single .pp-lane li + li::before { left:50%; }
+}
+.pp-snippet .c { color:#8f9dc4; }

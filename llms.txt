@@ -16,7 +16,7 @@ Andrea Montaña is a Computer Science and Artificial Intelligence student at IE 
 
 ## Highlights
 
-- Research Assistant at IEX Labs (CyPhy Life) since January 2025: built the Python/Mesa ROBOPRENEUR simulation with four live Solara metrics; related team paper RODEO accepted at IEEE ICRA 2026.
+- Research Assistant at IEX Labs (CyPhy Life) since January 2025, supporting the lab’s ROBOPRENEUR and DJESTHESIA projects. The lab’s related paper RODEO was accepted at IEEE ICRA 2026.
 - Contributed testing and calibration to DJESTHESIA, selected for SIGGRAPH Real-Time Live! 2025, using TouchDesigner and OptiTrack.
 - Software Engineer at Top Living Inmobiliaria (April 2021 to April 2024): map-based property search, REST/Domus API integrations and automated lead routing for a site with 11,000+ active users.
 - Independent visual artist: sold 50+ commissioned artworks across Colombia and Spain.

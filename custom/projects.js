@@ -188,7 +188,7 @@ window.EDGE_PROJECTS = [
     "helm": "04",
     "year": 2026,
     "date": "2026",
-    "tagline": "Research contribution: Python/Mesa human–robot simulation with cryptocurrency-based task rewards and Solara dashboards, supporting work accepted at IEEE ICRA 2026.",
+    "tagline": "A robot that is paid for its work and pays for its own charging: smart contracts, evidence checks and a simulation, based on the lab’s RODEO research (IEEE ICRA 2026).",
     "label": "ROBOTICS",
     "track": "Research",
     "categories": [
@@ -197,16 +197,13 @@ window.EDGE_PROJECTS = [
     ],
     "techstack": [
       "Python",
-      "Mesa",
-      "Solara",
-      "pandas",
-      "NumPy",
-      "Matplotlib",
-      "Docker"
+      "Solidity",
+      "Hardhat",
+      "Raspberry Pi"
     ],
     "links": {
       "live": "https://youtu.be/L5voOWKFLzk",
-      "github": "https://github.com/andreaisabelmontana/robopreneur-sim"
+      "github": "https://github.com/andreaisabelmontana/robopreneur-andes"
     },
     "featured": true,
     "subjects": [
@@ -214,9 +211,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Robotics & simulation",
     "summary": {
-      "en": "Research contribution: Python/Mesa human–robot simulation with cryptocurrency-based task rewards and Solara dashboards, supporting work accepted at IEEE ICRA 2026.",
-      "es": "Contribución de investigación: simulación humano–robot en Python/Mesa con recompensas en criptomonedas y paneles Solara, como apoyo a trabajo aceptado en IEEE ICRA 2026.",
-      "de": "Forschungsbeitrag: Mensch–Roboter-Simulation mit Python/Mesa, kryptowährungsbasierten Vergütungen und Solara-Dashboards, zur Unterstützung von für die IEEE ICRA 2026 angenommener Forschung."
+      "en": "A robot that is paid for its work and pays for its own charging: smart contracts, evidence checks and a simulation, based on the lab’s RODEO research (IEEE ICRA 2026).",
+      "es": "Un robot que cobra por su trabajo y paga su propia recarga: contratos inteligentes, revisión de evidencia y simulación, a partir de la investigación RODEO del laboratorio (IEEE ICRA 2026).",
+      "de": "Ein Roboter, der für Arbeit bezahlt wird und sein Laden selbst bezahlt: Smart Contracts, Nachweisprüfung und Simulation, auf Basis der RODEO-Forschung des Labors (IEEE ICRA 2026)."
     },
     "caseStudy": "./robopreneur/",
     "cover": "../custom/project-previews/robopreneur-preview.webp",
