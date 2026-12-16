@@ -1,0 +1,99 @@
+/* Design & Art: pictures hung in rooms. No picture is cropped and nothing covers one. */
+.ag {
+  --wall: #f4f1ea;
+  --ag-ink: #221e1a;
+  --ag-soft: #675f55;
+  --ag-line: #221e1a24;
+  --ag-pad: clamp(20px, 3vw, 64px);
+  position: relative;
+  left: 50%;
+  z-index: 1;
+  width: 100vw;
+  margin-top: 30px;
+  transform: translateX(-50%);
+  background: var(--wall);
+  color: var(--ag-ink);
+}
+.ag[hidden], #project-grid[hidden], [data-subject="art"] > .project-index-meta { display: none; }
+.ag-in { width: min(1720px, 100% - 2 * var(--ag-pad)); margin-inline: auto; padding-block: clamp(44px, 5vw, 76px) clamp(72px, 8vw, 120px); }
+.ag :is(p, h2, h3, figure) { margin: 0; }
+.ag a { color: inherit; text-decoration: none; }
+.ag cite { display: block; font: italic 400 17px/1.35 Georgia, serif; color: var(--ag-ink); }
+.ag :focus-visible { outline: 2px solid #164cc9; outline-offset: 4px; }
+
+.ag-head nav { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 2.2vw, 34px); }
+.ag-head nav a { padding-block: 6px; font: 400 20px/1.3 Georgia, serif; color: var(--ag-ink); white-space: nowrap; }
+.ag-head nav span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+.ag-head nav a:hover span { background-size: 100% 1px; }
+.ag-head small { font: 500 12px/1 "Mona Sans Variable", Arial, sans-serif; color: var(--ag-soft); vertical-align: 5px; }
+
+.ag-room { padding-top: clamp(72px, 8vw, 124px); scroll-margin-top: 0; }
+.ag-head + .ag-room { padding-top: clamp(52px, 5.4vw, 84px); }
+.ag-name { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46ch); align-items: end; gap: 12px 40px; margin-bottom: clamp(26px, 3vw, 44px); }
+.ag-name h2 { font: 400 clamp(42px, 5vw, 76px)/1 Georgia, serif; letter-spacing: -.025em; text-transform: none; color: var(--ag-ink); outline: 0; }
+.ag-name p { font-size: 16px; line-height: 1.55; color: var(--ag-soft); text-wrap: pretty; }
+
+/* The page blurs whatever scrolls under its top edge. Not the pictures. */
+body.projects-page:has(.ag:not([hidden]))::before { display: none; }
+/* Nor does its bar stay in front of them: it steps aside on the way down and returns on the way up. */
+body.projects-page .nav { transition: translate .35s cubic-bezier(.3, .7, .2, 1); }
+body.projects-page.is-looking .nav:not(:focus-within) { translate: 0 -115%; }
+@media (min-width: 760px) { .projects-page:has(.ag:not([hidden])) h1:has(.project-title-word) { white-space: nowrap; } }
+
+/* One row, one height: each width follows from the picture's own proportions. */
+.ag-row { display: flex; gap: clamp(22px, 2.5vw, 36px); }
+.ag-row + .ag-row { margin-top: clamp(40px, 4.4vw, 64px); }
+.ag-row.is-set { gap: 12px; }
+.ag-work { flex: calc(var(--r) * 100) 1 0; min-width: 0; }
+.ag-work a { display: block; cursor: zoom-in; }
+.ag-work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); background: #e6e1d7; box-shadow: 0 0 0 1px #221e1a12, 0 16px 26px -20px #221e1a80; transition: box-shadow .35s ease, transform .35s ease; }
+.ag-work a:hover img { transform: translateY(-4px); box-shadow: 0 0 0 1px #221e1a1f, 0 26px 34px -22px #221e1a99; }
+.ag figcaption { margin-top: 13px; text-align: left; font-size: 13.5px; line-height: 1.5; color: var(--ag-soft); }
+.ag-more { padding-top: clamp(56px, 6vw, 88px); font-size: 15px; }
+/* ui.css hides links to the art website everywhere else. */
+.ag .ag-more a[href] { display: inline !important; padding-block: 8px; border-bottom: 1px solid var(--ag-line); }
+.ag-more a:hover { border-color: currentColor; }
+
+/* Three narrow pictures: the room's name hangs beside them. */
+@media (min-width: 900px) {
+  .ag-room.is-sea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: 0 clamp(32px, 5vw, 80px); align-items: end; }
+  .is-sea .ag-name { grid-template-columns: minmax(0, 1fr); align-self: start; margin: 0; }
+}
+@media (max-width: 899px) {
+  .ag-name { grid-template-columns: minmax(0, 1fr); }
+  .ag-row { flex-wrap: wrap; gap: 30px 14px; }
+  .ag-work { flex: calc(var(--r) * 100) 1 calc(var(--r) * 190px); max-width: calc(var(--r) * 440px); }
+  .ag-row.is-set { flex-wrap: nowrap; }
+  .is-set .ag-work { flex-basis: 0; max-width: none; }
+}
+@media (max-width: 620px) { .ag-row.is-set { display: grid; gap: 26px; } }
+
+/* A step closer to one picture, on the same wall. */
+.ag-view { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wall); color: var(--ag-ink); overflow: hidden; }
+.ag-view[open] { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 24vw, 350px); }
+.ag-view::backdrop { background: var(--wall, #f4f1ea); }
+.ag-stage { --room: min(5vw, 60px); display: grid; place-items: center; min-width: 0; min-height: 0; padding: var(--room); container-type: size; }
+.ag-stage img { display: block; width: min(100cqw, 100cqh * var(--r, 1), var(--w, 1500px)); height: auto; aspect-ratio: var(--r, 1); background: #e6e1d7; box-shadow: 0 0 0 1px #221e1a12, 0 26px 44px -30px #221e1a99; }
+.ag-label { display: flex; flex-direction: column; align-self: end; padding: 0 var(--ag-pad) min(5vw, 60px) 0; }
+.ag-label h3 { margin: 10px 0 4px; font: italic 400 clamp(26px, 2.3vw, 34px)/1.15 Georgia, serif; text-transform: none; }
+.ag-pos, .ag-meta { font-size: 13.5px; line-height: 1.5; color: var(--ag-soft); }
+.ag-text { margin-top: 18px !important; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.ag-go { display: flex; gap: 10px; margin-top: 30px; }
+.ag-view button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--ag-line); border-radius: 50%; background: none; color: inherit; font: 400 20px/1 "Mona Sans Variable", Arial, sans-serif; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.ag-view button:hover { background: var(--ag-ink); color: var(--wall); }
+.ag-close { position: absolute; top: 20px; right: 20px; font-size: 26px !important; }
+@media (max-width: 760px), (orientation: portrait) {
+  .ag-view[open] { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .ag-stage { padding: 76px 16px 14px; }
+  .ag-label { position: relative; align-self: auto; padding: 6px 20px max(22px, env(safe-area-inset-bottom)); min-height: 190px; }
+  .ag-label h3 { margin: 6px 124px 2px 0; font-size: 25px; }
+  .ag-text { margin-top: 10px !important; font-size: 15px; }
+  .ag-go { position: absolute; top: 6px; right: 20px; margin: 0; }
+  .ag-close { top: 14px; right: 16px; }
+}
+::view-transition-group(ag-pic) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .ag *, .ag-view * { transition: none !important; }
+  .ag-work a:hover img { transform: none; }
+}
+@media print { .ag-view { display: none !important; } .ag-work { break-inside: avoid; } }

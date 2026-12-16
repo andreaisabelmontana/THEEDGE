@@ -4,7 +4,7 @@
   const buttons=[
     'button:not([disabled])','input[type="button"]:not([disabled])','input[type="submit"]:not([disabled])',
     '[role="button"]:not([aria-disabled="true"])','a.btn-w','a.btn','a.portfolio-cv-link',
-    'a.otot-card','.project-card','a.project-preview-btn','a.nav-menu-link-w'
+    'a.otot-card','.project-card','.ag-work a','a.project-preview-btn','a.nav-menu-link-w'
   ].join(',');
   const languages='[data-lang-switch] button[data-lang]';
   // The UN sidebar uses "mouse"; its changing timeline numbers use "numbers".

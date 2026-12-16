@@ -15,7 +15,7 @@ IE University (expected July 2028). Static site, deployed to GitHub Pages.
 | `/experience/` | Work, research, education, leadership, certificates, skills |
 | `/contact/` | Contact details and internship availability |
 | `/coursework/` | University coursework |
-| `/design-art/` | Drawing, painting and digital design |
+| `/online/?subject=art` | Design & Art: 34 pictures hung in five rooms |
 | `/credits/` | Design references, image sources and software |
 
 `/off-track/`, `/online/battleship/`, `/online/the-shop/` and `/online/plia/`
