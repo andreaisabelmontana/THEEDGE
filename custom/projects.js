@@ -46,7 +46,7 @@ window.EDGE_PROJECTS = [
   "title": "Boletín",
   "year": 2026,
   "date": "2026 · Ongoing",
-  "tagline": "A prototype that gathers international funding calls, removes repeats and sends unclear ones to a person.",
+  "tagline": "A prototype that gathers international funding calls, marks repeats and sends unclear ones to a person.",
   "label": "PROFESSIONAL CONTRIBUTION",
   "track": "Professional",
   "categories": [
@@ -65,9 +65,9 @@ window.EDGE_PROJECTS = [
   ],
   "typeLabel": "Professional contribution",
   "summary": {
-    "en": "A prototype that gathers international funding calls, removes repeats and sends unclear ones to a person.",
-    "es": "Un prototipo que reúne convocatorias internacionales, quita las repetidas y deja las dudosas para que alguien las revise.",
-    "de": "Ein Prototyp, der internationale Ausschreibungen sammelt, Duplikate entfernt und unklare Fälle an einen Menschen gibt."
+    "en": "A prototype that gathers international funding calls, marks repeats and sends unclear ones to a person.",
+    "es": "Un prototipo que reúne convocatorias internacionales, marca las repetidas y deja las dudosas para que alguien las revise.",
+    "de": "Ein Prototyp, der internationale Ausschreibungen sammelt, Duplikate markiert und unklare Fälle an einen Menschen gibt."
   },
   "typeLabels": {
     "en": "Professional contribution",
@@ -83,7 +83,7 @@ window.EDGE_PROJECTS = [
   "helm": "18",
   "year": 2026,
   "date": "2025–2026 · In development",
-  "tagline": "A native Android tablet notebook with handwriting input and an AI tutor, rebuilt from an earlier web demo.",
+  "tagline": "A native Android tablet notebook with handwriting input and answers from Claude or ChatGPT, rebuilt from an earlier web demo.",
   "label": "LEARNING & AI",
   "track": "Personal",
   "categories": [
@@ -110,9 +110,9 @@ window.EDGE_PROJECTS = [
   ],
   "typeLabel": "Android tablet · Learning & AI",
   "summary": {
-    "en": "A native Android tablet notebook with handwriting input and an AI tutor, rebuilt from an earlier web demo.",
-    "es": "Un cuaderno nativo de Android para tabletas con escritura a mano y un tutor de IA, reconstruido a partir de una demo web anterior.",
-    "de": "Ein natives Android-Notizbuch für Tablets mit Handschrifteingabe und KI-Tutor, neu aufgebaut aus einer früheren Web-Demo."
+    "en": "A native Android tablet notebook with handwriting input and answers from Claude or ChatGPT, rebuilt from an earlier web demo.",
+    "es": "Un cuaderno nativo de Android para tabletas con escritura a mano y respuestas de Claude o ChatGPT, reconstruido a partir de una demo web anterior.",
+    "de": "Ein natives Android-Notizbuch für Tablets mit Handschrifteingabe und Antworten von Claude oder ChatGPT, neu aufgebaut aus einer früheren Web-Demo."
   },
   "typeLabels": {
     "en": "Android tablet · Learning & AI",
@@ -311,7 +311,7 @@ window.EDGE_PROJECTS = [
     "helm": "02",
     "year": 2025,
     "date": "2025",
-    "tagline": "Song mood predicted from audio, with a duplicate-data flaw found and fixed.",
+    "tagline": "Song mood predicted from Spotify audio features, with a duplicate-data flaw found and fixed.",
     "label": "MACHINE LEARNING",
     "track": "Coursework",
     "categories": [
@@ -332,9 +332,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Machine learning",
     "summary": {
-      "en": "Song mood predicted from audio, with a duplicate-data flaw found and fixed.",
-      "es": "Estado de ánimo predicho a partir del audio, con un fallo de datos duplicados hallado y corregido.",
-      "de": "Songstimmung aus Audiodaten, mit gefundenem und behobenem Duplikatfehler."
+      "en": "Song mood predicted from Spotify audio features, with a duplicate-data flaw found and fixed.",
+      "es": "Ánimo de una canción predicho con las características de audio de Spotify, con un fallo de datos duplicados hallado y corregido.",
+      "de": "Songstimmung aus Spotify-Audiomerkmalen, mit gefundenem und behobenem Duplikatfehler."
     },
     "caseStudy": "./sona/",
     "cover": "../custom/project-previews/sona.webp",

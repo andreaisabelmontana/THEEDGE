@@ -362,7 +362,7 @@
   },
   "other": {
     "en": "UI/UX design · Prototyping · Video editing · Technical writing",
-    "es": "Diseño UI/UX · Prototipado · Edición de vídeo · Escritura técnica",
+    "es": "Diseño UI/UX · Prototipado · Edición de video · Escritura técnica",
     "de": "UI/UX-Design · Prototyping · Videoschnitt · Technisches Schreiben"
   },
   "community-heading": {

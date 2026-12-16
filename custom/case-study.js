@@ -20,7 +20,7 @@
   labels.de.play = 'Demo abspielen';
   // Headings of the standard project page (custom/project-page.css).
   Object.assign(labels.en, { problem: 'Challenge', approach: 'Approach', result: 'Outcome', how: 'How it works', screens: 'Screens', walkthrough: 'Video', codeTitle: 'Code', viewCode: 'View code', watch: 'Watch video' });
-  Object.assign(labels.es, { problem: 'Reto', approach: 'Enfoque', result: 'Resultado', how: 'Cómo funciona', screens: 'Pantallas', walkthrough: 'Vídeo', codeTitle: 'Código', viewCode: 'Ver código', watch: 'Ver vídeo' });
+  Object.assign(labels.es, { problem: 'Reto', approach: 'Enfoque', result: 'Resultado', how: 'Cómo funciona', screens: 'Pantallas', walkthrough: 'Video', codeTitle: 'Código', viewCode: 'Ver código', watch: 'Ver video' });
   Object.assign(labels.de, { problem: 'Aufgabe', approach: 'Ansatz', result: 'Ergebnis', how: 'So funktioniert es', screens: 'Ansichten', walkthrough: 'Video', codeTitle: 'Code', viewCode: 'Code ansehen', watch: 'Video ansehen' });
   Object.assign(labels.en, { starS: 'Situation', starT: 'Task', starA: 'Action', starR: 'Result', sysTitle: 'System design', sysSource: 'Mermaid source', keyDecision: 'Decision', keyStore: 'Stored data', keyExternal: 'Outside service', keyError: 'Failure', keyDashed: 'Optional' });
   Object.assign(labels.es, { starS: 'Situación', starT: 'Tarea', starA: 'Acción', starR: 'Resultado', sysTitle: 'Diseño del sistema', sysSource: 'Código Mermaid', keyDecision: 'Decisión', keyStore: 'Datos guardados', keyExternal: 'Servicio externo', keyError: 'Fallo', keyDashed: 'Opcional' });

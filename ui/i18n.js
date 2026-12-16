@@ -273,7 +273,7 @@
       de: "DJESTHESIAs greifbare Multimedia-Schnittstelle mit TouchDesigner und OptiTrack-Motion-Capture aufgebaut und getestet.",
     },
     'Ran the literature review for ROBOPRENEUR and worked on the final video prototype for its IEEE submission.': {
-      es: 'Realicé la revisión bibliográfica de ROBOPRENEUR y trabajé en el prototipo de vídeo final para su envío al IEEE.',
+      es: 'Realicé la revisión bibliográfica de ROBOPRENEUR y trabajé en el prototipo de video final para su envío al IEEE.',
       de: 'Die Literaturrecherche für ROBOPRENEUR durchgeführt und am finalen Video-Prototyp für die IEEE-Einreichung mitgearbeitet.',
     },
     'Started a motion capture and Blender animation pipeline, prototyping character work for a Unity based game.': {
