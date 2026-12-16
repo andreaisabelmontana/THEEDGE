@@ -106,6 +106,16 @@
       var delta = Math.max(rect.top - focusY, focusY - rect.bottom, 0);
       if (delta < distance) { nearest = marker; distance = delta; }
     });
+    if (nearest) {
+      // Entries side by side take turns, left to right, as their row goes by.
+      var place = nearest.getBoundingClientRect();
+      var row = markers.filter(function (marker) {
+        var rect = marker.getBoundingClientRect();
+        return rect.height && Math.abs(rect.top - place.top) < 2;
+      });
+      var turn = Math.floor((focusY - place.top) / place.height * row.length);
+      nearest = row[Math.max(0, Math.min(row.length - 1, turn))];
+    }
     if (!nearest || nearest === currentMarker) return;
     currentMarker = nearest;
     announceMarker();

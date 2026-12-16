@@ -57,3 +57,12 @@ html[data-theme] body.experience-page .am-career-logo-column a.am-org-logo:is(.a
   html[data-theme] body.experience-page .am-career-logo-column a.am-org-logo:not(.am-org-logo--ie) { width: 100px; height: 100px; }
   html[data-theme] body.experience-page .am-career-logo-column a.am-org-logo:is(.am-org-logo--cyphy,.am-org-logo--top) { width: 128px; height: 100px; }
 }
+
+/* Google takes the full row, text beside its photo, so the two IE roles sit
+   together underneath and no column is left empty. */
+@media (min-width: 621px) {
+  .experience-page #leadership-gdg { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; align-content: start; }
+  .experience-page #leadership-gdg > * { grid-column: 1; justify-self: start; }
+  .experience-page #leadership-gdg > .am-role-photos { grid-column: 2; grid-row: 1 / span 6; justify-self: stretch; max-width: none; margin: 0; }
+  .experience-page #leadership-gdg .am-leadership-photo { aspect-ratio: 16 / 9; }
+}

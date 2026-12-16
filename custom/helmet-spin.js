@@ -10,6 +10,23 @@
   var startT = null;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Measured when the hero changes size, not on every frame.
+  var hero = null, heroHeight = 0;
+  var heroSize = 'ResizeObserver' in window
+    ? new ResizeObserver(function () { heroHeight = hero ? hero.offsetHeight : 0; })
+    : null;
+  function measureHero() {
+    if (!hero || !hero.isConnected) {
+      if (heroSize) heroSize.disconnect();
+      hero = document.querySelector('.s.is-on-track-home');
+      if (hero) {
+        heroHeight = hero.offsetHeight;
+        if (heroSize) heroSize.observe(hero);
+      }
+    } else if (!heroSize) heroHeight = hero.offsetHeight;
+    return hero ? heroHeight : window.innerHeight * 0.56;
+  }
+
   function tick(t) {
     try {
       var gl = window.edgeGL;
@@ -37,11 +54,10 @@
         // sized down so the whole helmet clears the title block below it: at
         // 0.85 of the viewport height its base ran past the hero and the chin
         // was cut off
-        var hero = document.querySelector('.s.is-on-track-home');
         var clean = document.body.classList.contains('projects-page');
         var mobile = window.innerWidth <= 600;
-        var heroHeight = hero ? hero.offsetHeight : window.innerHeight * 0.56;
-        var available = mobile ? 210 : heroHeight - 116;
+        var heroSpace = measureHero();
+        var available = mobile ? 210 : heroSpace - 116;
         var endSize = clean
           ? Math.min(available * 0.9, window.innerWidth * (mobile ? 0.60 : 0.34))
           : Math.min(window.innerHeight * 0.40, window.innerWidth * 0.30);
@@ -53,7 +69,7 @@
         var endX = window.innerWidth * (clean && !mobile ? 0.76 : 0.5);
         gl.bounds.helmetScroll.left = startX + (endX - startX) * k;
         gl.bounds.helmetScroll.top = clean
-          ? (mobile ? 198 : 76 + (heroHeight - 76) / 2)
+          ? (mobile ? 198 : 76 + (heroSpace - 76) / 2)
           : window.innerHeight * 0.28 - window.scrollY * 0.5;
         gl.bounds.helmetScroll.width = size;
         gl.bounds.helmetScroll.height = size;

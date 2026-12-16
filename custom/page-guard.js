@@ -37,7 +37,15 @@
      and the real layout is in place before anything is measured */
   var SETTLE = [1200, 2600, 5000, 9000];
 
+  /* a resize makes every scene and trigger on the page rebuild, which is a
+     visible hitch, so it is only sent when there is something new to measure. */
+  var measured = '';
+
   function refresh() {
+    var now = location.pathname + ' ' + window.innerWidth + ' ' +
+      document.documentElement.scrollHeight;
+    if (now === measured) return;
+    measured = now;
     window.dispatchEvent(new Event('resize'));
   }
 

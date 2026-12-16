@@ -94,6 +94,20 @@
     fit();
   }
 
+  /* every element inherits from the root, so writing this restyles the whole
+     page. while scrolling it only ever moves by rounding error. */
+  let headBottom = -1;
+  function setHeadBottom(px) {
+    if (Math.abs(px - headBottom) < 1) return;
+    headBottom = px;
+    document.documentElement.style.setProperty('--head-bottom', px + 'px');
+  }
+
+  // only the single-column layout moves the portrait with the page
+  function fitOnScroll() {
+    if (window.innerWidth < 1024) fit();
+  }
+
   function fit() {
     updatePortraitMode();
     if (!clip || !wrap) return;
@@ -119,7 +133,7 @@
       const left = Math.max(0, s.left);
       clip.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
       map = { tx, ty, k, mobile: true, bounds: s };
-      document.documentElement.style.setProperty('--head-bottom', (s.bottom + window.scrollY) + 'px');
+      setHeadBottom(s.bottom + window.scrollY);
       return;
     }
 
@@ -128,7 +142,7 @@
       clip.style.clipPath = 'none';
       wrap.style.transform = 'none';
       map = null;
-      document.documentElement.style.setProperty('--head-bottom', vh + 'px');
+      setHeadBottom(vh);
       return;
     }
 
@@ -157,7 +171,7 @@
     /* the scaled canvas stops painting at ty + k*vh, and that hard line is
        where she visibly ends. published so the hero's black can finish on the
        same line instead of running past her. */
-    document.documentElement.style.setProperty('--head-bottom', (ty + k * vh) + 'px');
+    setHeadBottom(ty + k * vh);
   }
 
   /* her nav stays and ours is gone: it already carries the astronaut and the
@@ -302,7 +316,7 @@
         window.dispatchEvent(new Event('resize'));
       }, d),
     );
-    addEventListener('scroll', fit, { passive: true });
+    addEventListener('scroll', fitOnScroll, { passive: true });
     addEventListener('resize', fit);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
     document.addEventListener('edge:lang', () => requestAnimationFrame(fit));
