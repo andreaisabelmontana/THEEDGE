@@ -16,6 +16,7 @@ IE University (expected July 2028). Static site, deployed to GitHub Pages.
 | `/contact/` | Contact details and internship availability |
 | `/coursework/` | University coursework |
 | `/design-art/` | Drawing, painting and digital design |
+| `/credits/` | Design references, image sources and software |
 
 `/off-track/`, `/online/battleship/`, `/online/the-shop/` and `/online/plia/`
 are redirects kept so old links still resolve.
@@ -59,7 +60,7 @@ repository root to GitHub Pages. `CNAME` binds the custom domain.
 
 ## Credits
 
-The page shell, WebGL runtime and Rive animations are adapted from a
-third-party Webflow site. Content, case studies, project pages and the code in
-`custom/` (other than `custom/vendor/`) and `ui/` are my own. Earth imagery: NASA Earth Observatory (see
-`custom/journey-assets/CREDITS.md`).
+Every source is listed at [andreamontana.com/credits](https://andreamontana.com/credits/).
+The page shell, WebGL runtime and Rive animations are adapted from the Lando
+Norris site by OFF+BRAND. When you add an image, effect or library that is not
+original, add it to `credits/index.html`.

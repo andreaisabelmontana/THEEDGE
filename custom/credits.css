@@ -1,0 +1,22 @@
+/* Credits page. The shell comes from design-art.css. */
+.credits-page .art-main { max-width: 980px; }
+.credits-page .credits-intro { max-width: 56ch; margin: 20px 0 0; font-size: 18px; line-height: 1.6; }
+.credits-page section { margin-top: 56px; }
+.credits-page section h2 { margin: 0 0 8px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -.02em; }
+.credits-page dl { margin: 0; }
+.credits-page dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--theme-line);
+}
+.credits-page dt { font-weight: 600; }
+.credits-page dd { margin: 0; color: var(--theme-muted); }
+.credits-page :is(dt, dd, section p) { font-size: 16px; line-height: 1.6; }
+.credits-page section p { max-width: 68ch; margin: 12px 0 0; }
+.credits-page main a { color: var(--theme-accent-ink); text-decoration: underline; text-underline-offset: .18em; }
+.credits-page .portfolio-cv-link { margin-left: auto; }
+@media (max-width: 640px) {
+  .credits-page dl > div { grid-template-columns: 1fr; }
+}
