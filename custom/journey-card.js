@@ -44,12 +44,8 @@
     campus: { org: 'IE Campus Life', logo: logos + 'ie-university-symbol.svg', media: [{
       poster: root + 'custom/leadership/basketball.webp', label: ['IE Basketball', 'Baloncesto en IE', 'IE-Basketball']
     }] },
-    events: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
-      poster: root + 'custom/leadership/ie-hackathon.webp', label: ['IE hackathon', 'Hackathon en IE', 'Hackathon an der IE']
-    }] },
-    gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', media: [{
-      poster: root + 'custom/leadership/gdg-hackathon.webp', label: ['GDG hackathon', 'Hackathon de GDG', 'GDG-Hackathon']
-    }] },
+    events: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', bannerLogo: logos + 'ie-science-technology.svg' },
+    gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', bannerLogo: logos + 'gdg-symbol.svg' },
     work: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
       src: previews + '3d-anatomy-preview.mp4', poster: previews + '3d-anatomy-preview.webp',
       href: root + 'online/3d-anatomy/', label: ['3D Anatomy', '3D Anatomy', '3D Anatomy']
@@ -154,7 +150,81 @@
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('edge:lang', function () { Promise.resolve().then(describe); });
 
-  // The glass leans towards the pointer and its highlight moves with it.
+  // The outline of the glass: its left edge runs up around the photo, then a small
+  // curve leads back down to the top edge. The numbers match the photo in the CSS.
+  var glass = card.querySelector('[data-journey-glass]');
+  function drawOutline() {
+    if (!wide.matches) return;
+    var pop = 47, ring = 55, bend = 18, corner = 26;
+    var width = card.offsetWidth, height = card.offsetHeight + pop;
+    var across = Math.sqrt(Math.pow(ring + bend, 2) - Math.pow(ring - pop + bend, 2));
+    var share = ring / (ring + bend);
+    var turn = function (x, y) { return 'A' + corner + ' ' + corner + ' 0 0 1 ' + x + ' ' + y; };
+    var outline = 'M0 ' + (height - corner) + 'V' + ring +
+      'A' + ring + ' ' + ring + ' 0 0 1 ' + (ring + across * share).toFixed(2) + ' ' + (ring - (ring - pop + bend) * share).toFixed(2) +
+      'A' + bend + ' ' + bend + ' 0 0 0 ' + (ring + across).toFixed(2) + ' ' + pop +
+      'H' + (width - corner) + turn(width, pop + corner) +
+      'V' + (height - corner) + turn(width - corner, height) +
+      'H' + corner + turn(0, height - corner) + 'Z';
+    glass.classList.add('is-shaped');
+    glass.style.clipPath = 'path("' + outline + '")';
+    glass.querySelectorAll('path').forEach(function (line) { line.setAttribute('d', outline); });
+    drawLens(width, height, pop, ring, corner);
+  }
+
+  // Refraction, as in thick glass: near the edge, what is behind is shown shifted inwards.
+  // The shift is a picture (red = sideways, green = up and down) that an SVG filter reads.
+  // Only Chromium can use such a filter on the background; elsewhere the glass just blurs.
+  var lens = null, lensSize = '';
+  function drawLens(width, height, pop, ring, corner) {
+    if (!(window.chrome || (navigator.userAgentData && navigator.userAgentData.brands.some(function (b) { return b.brand === 'Chromium'; })))) return;
+    if (lensSize === width + 'x' + height) return;
+    lensSize = width + 'x' + height;
+    var rim = 30, shift = 46;
+    var w = Math.ceil(width / 2), h = Math.ceil(height / 2);
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var paint = canvas.getContext('2d'), image = paint.createImageData(w, h), data = image.data;
+    // Distance to the outline, negative inside: the rounded card joined with the photo's circle.
+    function distance(x, y) {
+      var dx = Math.abs(x - width / 2) - width / 2 + corner;
+      var dy = Math.abs(y - (height + pop) / 2) - (height - pop) / 2 + corner;
+      var body = Math.min(Math.max(dx, dy), 0) + Math.sqrt(Math.pow(Math.max(dx, 0), 2) + Math.pow(Math.max(dy, 0), 2)) - corner;
+      var circle = Math.sqrt(Math.pow(x - ring, 2) + Math.pow(y - ring, 2)) - ring;
+      var blend = Math.max(24 - Math.abs(body - circle), 0) / 24;
+      return Math.min(body, circle) - blend * blend * 6;
+    }
+    for (var j = 0, k = 0; j < h; j++) {
+      for (var i = 0; i < w; i++, k += 4) {
+        var x = i * 2 + 1, y = j * 2 + 1, d = distance(x, y), near = Math.max(0, Math.min(1, 1 + d / rim)), pull = near * near;
+        data[k] = 128 - 127 * pull * (distance(x + 1, y) - distance(x - 1, y)) / 2;
+        data[k + 1] = 128 - 127 * pull * (distance(x, y + 1) - distance(x, y - 1)) / 2;
+        data[k + 2] = 128;
+        data[k + 3] = 255;
+      }
+    }
+    paint.putImageData(image, 0, 0);
+    if (!lens) {
+      var make = function (name, attributes) {
+        var node = document.createElementNS('http://www.w3.org/2000/svg', name);
+        Object.keys(attributes).forEach(function (key) { node.setAttribute(key, attributes[key]); });
+        return node;
+      };
+      var filter = make('filter', { id: 'glass-lens', x: 0, y: 0, width: 1, height: 1, primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+      lens = make('feImage', { x: 0, y: 0, preserveAspectRatio: 'none', result: 'shift' });
+      filter.append(lens, make('feDisplacementMap', { in: 'SourceGraphic', in2: 'shift', scale: shift * 2, xChannelSelector: 'R', yChannelSelector: 'G' }));
+      glass.querySelector('defs').append(filter);
+    }
+    lens.setAttribute('width', width);
+    lens.setAttribute('height', height);
+    lens.setAttribute('href', canvas.toDataURL());
+    glass.style.backdropFilter = 'url(#glass-lens) blur(3px) saturate(1.5) brightness(.92)';
+  }
+  new ResizeObserver(drawOutline).observe(card);
+
+  // The glass leans towards the pointer, and the light on its edge turns with it.
+  var light = glass.querySelector('linearGradient');
   var pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var leanFrame = 0, pointerX = 0, pointerY = 0;
   function lean() {
@@ -164,8 +234,7 @@
     var y = Math.max(-1, Math.min(1, (pointerY - box.top) / box.height * 2 - 1));
     card.style.setProperty('--tilt-x', (-y * 3).toFixed(2) + 'deg');
     card.style.setProperty('--tilt-y', (x * 4).toFixed(2) + 'deg');
-    card.style.setProperty('--glare-x', (50 + x * 50).toFixed(1) + '%');
-    card.style.setProperty('--glare-y', (35 + y * 45).toFixed(1) + '%');
+    light.setAttribute('gradientTransform', 'rotate(' + (x * 26 + y * 14).toFixed(1) + ' .5 .5)');
   }
   companion.addEventListener('pointermove', function (event) {
     if (!wide.matches || !pointerFine.matches || reducedMotion.matches) return;
@@ -176,6 +245,8 @@
   companion.addEventListener('pointerleave', function () {
     if (leanFrame) cancelAnimationFrame(leanFrame);
     leanFrame = 0;
-    ['--tilt-x', '--tilt-y', '--glare-x', '--glare-y'].forEach(function (name) { card.style.removeProperty(name); });
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+    light.removeAttribute('gradientTransform');
   });
 })();

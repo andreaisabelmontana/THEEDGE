@@ -69,12 +69,6 @@
   var shown = [], from = null, morph = 1; // a change of view blends from what was on screen
   var drag = null, suppressClick = false, hovered = null, holdUntil = 0, onScreen = false, frame = 0, last = 0;
 
-  // The heading counts the covers, so its number stays right when the list changes.
-  var heading = root.querySelector('#favorites-title');
-  function countCovers() { heading.textContent = heading.textContent.replace(/\d+/, count); }
-  document.addEventListener('edge:lang', countCovers);
-  countCovers();
-
   function element(className, text) {
     var node = document.createElement('div');
     node.className = className;

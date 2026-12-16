@@ -6,7 +6,7 @@
     '[role="button"]:not([aria-disabled="true"])','a.btn-w','a.btn','a.portfolio-cv-link',
     'a.otot-card','.project-card','.ag-work a','a.project-preview-btn','a.nav-menu-link-w'
   ].join(',');
-  const languages='[data-lang-switch] button[data-lang]';
+  const languages='[data-lang-switch] button[data-lang]',views='[data-fav-view]';
   // The UN sidebar uses "mouse"; its changing timeline numbers use "numbers".
   const base='https://projects.elkanodata.com/WIP/unhq-space/audio/';
   const buffers=new Map(),pending=new Map(),failed=new Set();
@@ -73,14 +73,15 @@
     if(!hovered||engine?.state!=='running')return;
     const wait=last+.1-engine.currentTime;
     if(wait>0){late=setTimeout(tick,wait*1000);return;}
-    if(!buffers.has('mouse')&&!failed.has('mouse')){
+    const name=hovered.matches(views)?'numbers':'mouse';
+    if(!buffers.has(name)&&!failed.has(name)){
       const target=hovered,asked=performance.now();
-      load('mouse').then(()=>{if(hovered===target&&performance.now()-asked<400)tick();});
+      load(name).then(()=>{if(hovered===target&&performance.now()-asked<400)tick();});
       return;
     }
-    // The recording is much quieter than the backup tone.
-    const sound=buffers.get('mouse');
-    play(sound||fallbackTimelineTick(),sound?.3:.15);
+    // This recording is much quieter than the other one and the backup tone.
+    const sound=buffers.get(name);
+    play(sound||fallbackTimelineTick(),sound&&name==='mouse'?.3:.15);
   }
   function enter(target){
     if(target===hovered)return;
@@ -110,8 +111,8 @@
   document.addEventListener('pointerdown',prepare,{passive:true,capture:true});
   document.addEventListener('keydown',prepare,{capture:true});
   document.addEventListener('click',async e=>{
-    const lang=e.target instanceof Element?e.target.closest(languages):null;
-    if(!e.isTrusted||!lang||lang.getAttribute('aria-pressed')==='true'||lang.disabled||!unlock())return;
+    const choice=e.target instanceof Element?e.target.closest(languages+','+views):null;
+    if(!e.isTrusted||!choice||choice.getAttribute('aria-pressed')==='true'||choice.disabled||!unlock())return;
     const time=performance.now();
     if(engine.state!=='running') {
       try{await engine.resume();}catch{return;}
