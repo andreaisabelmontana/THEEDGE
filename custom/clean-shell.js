@@ -16,6 +16,7 @@
     surfaceFrame = 0;
     const nav = document.querySelector('.nav');
     const boundary = nav ? nav.getBoundingClientRect().bottom : 76;
+    if (nav) nav.toggleAttribute('data-scrolled', window.scrollY > 24);
     let surface = 'dark';
     document.querySelectorAll('[data-surface]').forEach(function (section) {
       const rect = section.getBoundingClientRect();

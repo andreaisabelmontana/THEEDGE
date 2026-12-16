@@ -307,3 +307,18 @@ html[data-theme] body.clean-portfolio .nav[data-nav-wrap] .nav-ham[data-nav-ham]
   height: 100% !important;
   clip-path: inset(24%);
 }
+
+/* Once the page scrolls, only the logo and the menu stay in the header.
+   Language and CV return at the top, with the menu open, or on keyboard focus. */
+@media screen {
+  html[data-theme] body.clean-portfolio .nav[data-nav-wrap] :is([data-lang-switch], a.portfolio-cv-link) {
+    transition: opacity .25s ease, background-color .2s ease, color .2s ease;
+  }
+  html[data-theme] body.clean-portfolio .nav[data-nav-wrap][data-scrolled]:not(:has(.nav-ham[aria-expanded="true"], :focus-visible)) :is([data-lang-switch], [data-lang-switch] *, a.portfolio-cv-link) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] body.clean-portfolio .nav[data-nav-wrap] :is([data-lang-switch], a.portfolio-cv-link) { transition: none; }
+}
