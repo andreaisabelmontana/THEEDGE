@@ -4,8 +4,8 @@
 <script src="../custom/theme.js?v=20261009-google-blue"></script>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coursework — Andrea Montaña</title>
-<meta name="description" content="Interactive study companions for computer science and artificial intelligence courses in IE University's degree programme, created by Andrea Montaña."/>
+<title>Courses &amp; projects at IE University — Andrea Montaña</title>
+<meta name="description" content="Andrea Montaña's computer science and AI courses at IE University: what each covers, the projects built and the code."/>
 <style>
   @font-face {
     font-family: 'Mona Sans';
@@ -65,6 +65,16 @@
   a.course:hover { background: #101013; }
   .name { font-size: 19px; font-weight: 700; transition: color .15s ease; }
   .desc { color: var(--dim); font-size: 14.5px; line-height: 1.5; margin-top: 4px; }
+  .term span { color: var(--dim); font-weight: 500; letter-spacing: .04em; text-transform: none; margin-left: 10px; }
+  .course, .work { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .work { padding: 24px 0; }
+  .work-course, .skills { color: var(--dim); font-size: 13px; line-height: 1.5; }
+  .work .name { font-size: 24px; margin: 4px 0; }
+  .desc b { color: var(--ink); font-weight: 650; margin-right: 6px; }
+  .skills { margin-top: 8px; }
+  .links, .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 14.5px; }
+  .links a, .jump a, .desc a { color: var(--accent); text-underline-offset: 3px; }
+  .next { list-style: none; padding: 14px 0 0; color: var(--dim); font-size: 15px; line-height: 1.9; }
   .back {
     display: inline-block;
     margin-top: 64px;
@@ -74,67 +84,58 @@
   }
   .back:hover { color: var(--accent); }
 </style>
-<meta property="og:title" content="Coursework — Andrea Montaña"/><meta property="og:description" content="Interactive study companions for computer science and artificial intelligence courses in IE University's degree programme, created by Andrea Montaña."/><meta name="twitter:title" content="Coursework — Andrea Montaña"/><meta name="twitter:description" content="Interactive study companions for computer science and artificial intelligence courses in IE University's degree programme, created by Andrea Montaña."/><link rel="canonical" href="https://andreamontana.com/coursework/"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrea Montaña","url":"https://andreamontana.com/","sameAs":["https://github.com/andreaisabelmontana","https://www.linkedin.com/in/andreaimontana/"],"jobTitle":["Research Assistant"],"affiliation":[{"@type":"Organization","name":"IEX Labs, CyPhy Life at IE University"}],"knowsAbout":["Artificial intelligence","Machine learning","Computer vision","Human-computer interaction","Robotics","Python","JavaScript","TypeScript","Interactive 3D","Full-stack development"]}</script><link rel="stylesheet" href="../ui/locale-roll.css"><link rel="stylesheet" href="../custom/clean-shell.css?v=20261014-menu-startup"><link rel="stylesheet" href="../custom/theme.css?v=20261014-menu-startup"/>
+<meta property="og:title" content="Courses &amp; projects at IE University — Andrea Montaña"/><meta property="og:description" content="Andrea Montaña's computer science and AI courses at IE University: what each covers, the projects built and the code."/><meta name="twitter:title" content="Courses &amp; projects at IE University — Andrea Montaña"/><meta name="twitter:description" content="Andrea Montaña's computer science and AI courses at IE University: what each covers, the projects built and the code."/><link rel="canonical" href="https://andreamontana.com/coursework/"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrea Montaña","url":"https://andreamontana.com/","sameAs":["https://github.com/andreaisabelmontana","https://www.linkedin.com/in/andreaimontana/"],"jobTitle":["Research Assistant"],"affiliation":[{"@type":"Organization","name":"IEX Labs, CyPhy Life at IE University"}],"knowsAbout":["Artificial intelligence","Machine learning","Computer vision","Human-computer interaction","Robotics","Python","JavaScript","TypeScript","Interactive 3D","Full-stack development"]}</script><link rel="stylesheet" href="../ui/locale-roll.css"><link rel="stylesheet" href="../custom/clean-shell.css?v=20261014-menu-startup"><link rel="stylesheet" href="../custom/theme.css?v=20261014-menu-startup"/>
 <link rel="stylesheet" href="../custom/portfolio-cv.css?v=20261121-minimal"><script defer src="../custom/hover-sound.js?v=20261216-cards"></script></head>
 <body class="clean-portfolio">
 <main class="wrap"><div class="portfolio-cv-course-row"><a class="portfolio-cv-link" data-taxi-ignore href="mailto:amontana.ieu2023@student.ie.edu?subject=CV%20request" aria-label="Request CV by email">CV</a></div>
-  <p class="eyebrow">Course portfolio</p>
-  <h1>Coursework.</h1>
-  <p class="intro">37 courses across the four-year Computer Science &amp; AI degree at IE University. Each one got its own interactive companion site — notes, live demos and projects, all built from scratch. Click any course to open it.</p>
+  <p class="eyebrow">IE University · Madrid</p>
+  <h1>Courses &amp; projects.</h1>
+  <p class="intro">B.S. in Computer Science &amp; Artificial Intelligence, expected July 2028. What each course covers, what I built, and the code behind it.</p>
+  <p class="jump"><a href="../online/?type=coursework" data-taxi-ignore>Coursework in Projects →</a><a href="https://github.com/andreaisabelmontana" target="_blank" rel="noopener">GitHub ↗</a></p>
 
-  <h2 class="term">Year 4 · Semester 2</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/blockchain-playground/" target="_blank" rel="noopener"><span class="name">Blockchain, Cryptocurrencies &amp; FinTech</span><p class="desc">Interactive playground of blockchain and fintech concepts — 17 in-browser modules.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/cs-ethics/" target="_blank" rel="noopener"><span class="name">Ethics, Policy &amp; Legislation in CS</span><p class="desc">Visual walkthroughs of the course's core ethics, policy and legislation concepts.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/Robotics-Automation/" target="_blank" rel="noopener"><span class="name">Robotics &amp; Automation</span><p class="desc">In-browser visualizations of 13 robotics concepts, from kinematics and ROS to planning.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/uxui-hci-interactive/" target="_blank" rel="noopener"><span class="name">UX/UI &amp; Human-Computer Interaction</span><p class="desc">Interactive concept map for UX, UI and human-computer interaction.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/apex-athlete/" target="_blank" rel="noopener"><span class="name">Capstone Project — APEX</span><p class="desc">Concept site for a unified digital infrastructure for high-performance multisport athletes.</p></a>
+  <h2 class="term">Selected work</h2>
+  <article class="work"><p class="work-course">AI: Reasoning &amp; Problem Solving</p><h3 class="name">Isolation</h3><p class="desc">A 7×7 knight strategy game with three computer levels. The strongest uses four-ply alpha-beta search and breadth-first move distances to judge territory.</p><p class="skills">Adversarial search · alpha-beta pruning · BFS</p><p class="links"><a href="../online/isolation/" data-taxi-ignore>Case study →</a><a href="https://andreaisabelmontana.github.io/isolation-game/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/andreaisabelmontana/isolation-game" target="_blank" rel="noopener">Code ↗</a></p></article>
+  <article class="work"><p class="work-course">AI: Reasoning &amp; Problem Solving</p><h3 class="name">Battleship</h3><p class="desc">A C11 terminal game and a browser version checked against it. The opponent picks shots from a probability-density map and never sees your grid.</p><p class="skills">C · probabilistic search · parity testing</p><p class="links"><a href="https://andreaisabelmontana.github.io/battleship/" target="_blank" rel="noopener">Play ↗</a><a href="https://github.com/andreaisabelmontana/battleship" target="_blank" rel="noopener">Code ↗</a></p></article>
+  <article class="work"><p class="work-course">Software Development &amp; DevOps</p><h3 class="name">The Shop</h3><p class="desc">My own React and Vite rebuild of our team project’s storefront. It uses the same FastAPI contract as the backend my teammates wrote, and deploys through GitHub Actions.</p><p class="skills">React · REST · CI/CD</p><p class="links"><a href="https://andreaisabelmontana.github.io/Software-Development-And-Devops/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/andreaisabelmontana/Software-Development-And-Devops" target="_blank" rel="noopener">Code ↗</a><a href="https://github.com/Geethika2506/Devopsfinalproject" target="_blank" rel="noopener">Team repository ↗</a></p></article>
+  <article class="work"><p class="work-course">Computer Programming II</p><h3 class="name">Keys to Madrid and gallery database</h3><p class="desc">Browser case studies on object-oriented design: a property desk for homes to rent or buy, and an SQLite gallery catalogue. Sample data throughout.</p><p class="skills">Object-oriented design · SQL · SQLite</p><p class="links"><a href="https://andreaisabelmontana.github.io/art-gallery-case-study/real-estate/" target="_blank" rel="noopener">Property desk ↗</a><a href="https://github.com/andreaisabelmontana/art-gallery-case-study" target="_blank" rel="noopener">Code ↗</a></p></article>
 
-  <h2 class="term">Year 3 · Semester 2</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/chatbots-recsys-lab/" target="_blank" rel="noopener"><span class="name">AI: Chatbots &amp; Recommendation Engines</span><p class="desc">24+ live demos covering conversational agents and recommendation engines.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/cs-vision/" target="_blank" rel="noopener"><span class="name">AI: Computer Vision</span><p class="desc">17 in-browser demos, from image formation through generative models.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/nlp-lab/" target="_blank" rel="noopener"><span class="name">AI: NLP &amp; Semantic Analysis</span><p class="desc">23 live demos from text preprocessing to transformers.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/reinforce-interactive/" target="_blank" rel="noopener"><span class="name">AI: Reinforcement Learning</span><p class="desc">Playground for every core RL idea — bandits, MDPs, temporal difference, REINFORCE, A2C.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/stat-learning/" target="_blank" rel="noopener"><span class="name">AI: Statistical Learning &amp; Prediction</span><p class="desc">Visual k-NN, SVMs, MLPs, trees, ensembles, PCA and k-means.</p></a>
+  <h2 class="term">Year 3 <span>2025–26 and autumn 2026</span></h2>
+  <section class="course"><h3 class="name">AI: Reasoning &amp; Problem Solving</h3><p class="desc"><b>Learned</b> Agents, search, constraint satisfaction, game theory and decisions under uncertainty.</p><p class="desc"><b>Did</b> Search and game-playing assignments, plus a team project building game agents.</p></section>
+  <section class="course"><h3 class="name">High Performance Computing</h3><p class="desc"><b>Learned</b> Parallel architectures, MPI, OpenMP, GPU computing and performance profiling.</p><p class="desc"><b>Did</b> MPI, OpenMP, OpenACC and CUDA integration assignment, plus a team project.</p></section>
+  <section class="course"><h3 class="name">Software Development &amp; DevOps</h3><p class="desc"><b>Learned</b> Architecture patterns, testing, agile delivery, infrastructure as code and cloud-native deployment.</p><p class="desc"><b>Did</b> Testing exercise and a full-stack team project.</p></section>
+  <section class="course"><h3 class="name">Computer Programming II</h3><p class="desc"><b>Learned</b> Object-oriented Java, data structures, exceptions, JavaFX and unit testing.</p><p class="desc"><b>Did</b> Hybrid block encryption algorithm, object-oriented design assignment and a team application.</p></section>
+  <section class="course"><h3 class="name">IE Challenge</h3><p class="desc"><b>Learned</b> Design thinking and lean methods applied to a sustainability problem.</p><p class="desc"><b>Did</b> Team proposal. <a href="https://canva.link/hah28m2jrnhfj42" target="_blank" rel="noopener">View the deck ↗</a></p></section>
 
-  <h2 class="term">Year 3 · Semester 1</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/java-study/" target="_blank" rel="noopener"><span class="name">Computer Programming II</span><p class="desc">Browser-only Java study companion — lessons, quiz mode and a cheatsheet.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/sddo-notes/" target="_blank" rel="noopener"><span class="name">Software Development &amp; DevOps</span><p class="desc">Course notes site for software development and DevOps practice.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/robotics-lab-interactive/" target="_blank" rel="noopener"><span class="name">Introduction to Robotics Lab</span><p class="desc">Kinematics, sensors, PID control and autonomy, interactive in the browser.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/ai-reasoning-games/" target="_blank" rel="noopener"><span class="name">AI: Reasoning &amp; Problem Solving</span><p class="desc">Playable Quoridor, Ghosts and UNO with simple AI opponents.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/hpc-lab/" target="_blank" rel="noopener"><span class="name">High Performance Computing</span><p class="desc">Interactive HPC companion — caches, parallelism and GPU computing demos.</p></a>
-  <a class="course" href="https://canva.link/hah28m2jrnhfj42" target="_blank" rel="noopener"><span class="name">IE Challenge</span><p class="desc">Team challenge deliverable — slide deck.</p></a>
+  <h2 class="term">Year 2 <span>2024–25</span></h2>
+  <section class="course"><h3 class="name">AI: Machine Learning Foundations</h3><p class="desc"><b>Learned</b> Core algorithms and the engineering process for building and evaluating models.</p><p class="desc"><b>Did</b> Data preparation and model creation assignments, plus a team application.</p></section>
+  <section class="course"><h3 class="name">AI: Personality &amp; Emotion for AI Design</h3><p class="desc"><b>Learned</b> Models of personality and emotion, and how they shape AI design.</p><p class="desc"><b>Did</b> Team project.</p></section>
+  <section class="course"><h3 class="name">Algorithms &amp; Data Structures</h3><p class="desc"><b>Learned</b> Complexity analysis, trees, heaps, hash tables, graphs, dynamic programming and backtracking.</p><p class="desc"><b>Did</b> Board game team project.</p></section>
+  <section class="course"><h3 class="name">Designing and Using Databases</h3><p class="desc"><b>Learned</b> Relational design and SQL, through to a working application.</p><p class="desc"><b>Did</b> End-of-term project built with Django.</p></section>
+  <section class="course"><h3 class="name">Cloud Computing</h3><p class="desc"><b>Learned</b> Cloud architecture, virtualization, containers and automation on Azure and AWS.</p></section>
+  <section class="course"><h3 class="name">Computer Programming I</h3><p class="desc"><b>Learned</b> C, pointers, dynamic memory, threads, processes and sockets.</p></section>
+  <section class="course"><h3 class="name">Computer Architecture, Networks &amp; Operating Systems</h3><p class="desc"><b>Learned</b> How hardware, networks and operating systems fit together.</p></section>
+  <section class="course"><h3 class="name">Calculus for Computer Science</h3><p class="desc"><b>Learned</b> Limits, derivatives, integrals, multivariable functions and optimization.</p></section>
+  <section class="course"><h3 class="name">Matrices &amp; Linear Transformations</h3><p class="desc"><b>Learned</b> Linear systems, vector spaces, eigenvalues and orthonormal bases.</p></section>
+  <section class="course"><h3 class="name">Probability for Computing Science</h3><p class="desc"><b>Learned</b> Random variables, Markov chains, Poisson processes and Bayesian networks.</p></section>
+  <section class="course"><h3 class="name">Entrepreneurship</h3><p class="desc"><b>Learned</b> Finding, testing and pitching a venture idea.</p></section>
+  <section class="course"><h3 class="name">Technology</h3><p class="desc"><b>Learned</b> Emerging technologies and their effect on society.</p></section>
 
-  <h2 class="term">Year 2 · Semester 2</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/ml-lab/" target="_blank" rel="noopener"><span class="name">AI: Machine Learning Foundations</span><p class="desc">Train/test splits, gradient descent and the foundations of ML, interactive.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/affect-lab/" target="_blank" rel="noopener"><span class="name">AI: Personality &amp; Emotion for AI Design</span><p class="desc">Personality and emotion for AI companions — from neurons to affect models.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/sql-lab/" target="_blank" rel="noopener"><span class="name">Designing and Using Databases</span><p class="desc">SQL playground running entirely in the browser, with a sample database and schema diagram.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/entrep-lab/" target="_blank" rel="noopener"><span class="name">IE Impact Entrepreneurship</span><p class="desc">Opportunity scoring and design-thinking tools for impact entrepreneurship.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/linalg-lab/" target="_blank" rel="noopener"><span class="name">Matrices &amp; Linear Transformations</span><p class="desc">Vectors, dot products and linear transformations you can drag around.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/stats-lab/" target="_blank" rel="noopener"><span class="name">Probability for Computing Science</span><p class="desc">Visual statistics and probability demos.</p></a>
+  <h2 class="term">Year 1 <span>2023–24</span></h2>
+  <section class="course"><h3 class="name">Principles of Programming</h3><p class="desc"><b>Learned</b> Python fundamentals, control flow, functions and data structures.</p></section>
+  <section class="course"><h3 class="name">Simulating &amp; Modelling to Understand Change</h3><p class="desc"><b>Learned</b> Random number generation, Monte Carlo, discrete-event simulation, regression and classification.</p></section>
+  <section class="course"><h3 class="name">Fundamentals of Data Analysis</h3><p class="desc"><b>Learned</b> Inference, confidence intervals, hypothesis testing and analysis of variance.</p></section>
+  <section class="course"><h3 class="name">Fundamentals of Probability &amp; Statistics</h3><p class="desc"><b>Learned</b> Distributions, probability models and statistical software.</p></section>
+  <section class="course"><h3 class="name">Discrete Mathematics</h3><p class="desc"><b>Learned</b> Logic, sets, relations and the mathematics behind algorithms.</p></section>
+  <section class="course"><h3 class="name">Physics for Computer Science</h3><p class="desc"><b>Learned</b> Mechanics, circuits, semiconductors, transistors and logic, with a lab.</p></section>
+  <section class="course"><h3 class="name">Learning to Observe, Experiment &amp; Survey</h3><p class="desc"><b>Learned</b> Research design, sampling and experiments.</p></section>
+  <section class="course"><h3 class="name">Introduction to Business Management</h3><p class="desc"><b>Learned</b> Business models, strategy and how firms work.</p></section>
+  <section class="course"><h3 class="name">The Big History of Ideas &amp; Innovation</h3><p class="desc"><b>Learned</b> How computing and technology shaped society.</p></section>
+  <section class="course"><h3 class="name">Humanities</h3><p class="desc"><b>Learned</b> Technology and power from the industrial revolution to the computer age.</p></section>
 
-  <h2 class="term">Year 2 · Semester 1</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/algos-lab/" target="_blank" rel="noopener"><span class="name">Algorithms &amp; Data Structures</span><p class="desc">Sorting, pathfinding, graphs, hashing and backtracking, visualized step by step.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/calc-lab/" target="_blank" rel="noopener"><span class="name">Calculus for Computer Science</span><p class="desc">Tangents, Riemann sums, Taylor series, vector fields and 3D surfaces.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/cloud-lab/" target="_blank" rel="noopener"><span class="name">Cloud Computing</span><p class="desc">Service models, regions and scaling patterns, explained interactively.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/arch-lab/" target="_blank" rel="noopener"><span class="name">Computer Architecture, Networks &amp; OS</span><p class="desc">Interactive companion across architecture, networking and operating systems.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/cp1-lab/" target="_blank" rel="noopener"><span class="name">Computer Programming I</span><p class="desc">Variables to recursion — the full CP1 syllabus with runnable modules.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/tech-lab/" target="_blank" rel="noopener"><span class="name">Technology with Impact</span><p class="desc">Low-code tools and impact technology, hands-on.</p></a>
+  <h2 class="term">Coming next <span>spring 2027</span></h2>
+  <ul class="next"><li>AI: Chatbots &amp; Recommendation Engines</li><li>AI: Computer Vision</li><li>AI: Natural Language Processing &amp; Semantic Analysis</li><li>AI: Reinforcement Learning</li><li>AI: Statistical Learning &amp; Prediction</li><li>Introduction to Robotics Lab</li></ul>
 
-  <h2 class="term">Year 1 · Semester 2</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/data-analysis-lab/" target="_blank" rel="noopener"><span class="name">Fundamentals of Data Analysis</span><p class="desc">Interactive companion for the fundamentals of data analysis.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/humanities-lab/" target="_blank" rel="noopener"><span class="name">Humanities</span><p class="desc">Reasoning companion for technology and the making of the modern world.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/physics-cs-lab/" target="_blank" rel="noopener"><span class="name">Physics for Computer Science</span><p class="desc">Physics demos built for computer scientists.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/programming-principles-lab/" target="_blank" rel="noopener"><span class="name">Principles of Programming</span><p class="desc">Programming principles with live, editable examples.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/modeling-lab/" target="_blank" rel="noopener"><span class="name">Simulating and Modeling to Understand Change</span><p class="desc">Simulation and modeling demos for understanding change.</p></a>
-
-  <h2 class="term">Year 1 · Semester 1</h2>
-  <a class="course" href="https://andreaisabelmontana.github.io/discrete-math-lab/" target="_blank" rel="noopener"><span class="name">Discrete Mathematics</span><p class="desc">Interactive logic, sets, relations and modular arithmetic.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/prob-stats-lab/" target="_blank" rel="noopener"><span class="name">Fundamentals of Probability &amp; Statistics</span><p class="desc">12 self-contained interactive probability and statistics demos.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/business-lab/" target="_blank" rel="noopener"><span class="name">Introduction to Business Management</span><p class="desc">10 interactive strategy, finance and market-structure demos.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/research-methods-lab/" target="_blank" rel="noopener"><span class="name">Learning to Observe, Experiment &amp; Survey</span><p class="desc">Sampling, experiments and surveys, visualized.</p></a>
-  <a class="course" href="https://andreaisabelmontana.github.io/big-history-lab/" target="_blank" rel="noopener"><span class="name">The Big History of Ideas and Innovation</span><p class="desc">Nine interactive timelines, S-curves and acceleration demos.</p></a>
-
-  <a class="back" href="../">&larr; back to theedge</a>
+  <a class="back" href="../experience/#education" data-taxi-ignore>&larr; Education</a>
 </main>
 <link rel="stylesheet" href="../ui/ui.css?v=20261216-art"/><script src="../ui/i18n.js?v=20261002-cv" defer></script>
 <script defer src="../custom/clean-shell.js?v=20260918-polish2"></script></body>

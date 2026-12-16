@@ -96,3 +96,6 @@ html[data-theme] body.projects-page .footer-bg-gradient {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 clamp(90px, 12vw, 170px));
   mask-image: linear-gradient(to bottom, transparent, #000 clamp(90px, 12vw, 170px));
 }
+.project-types { border-bottom: 0; }
+.project-types[hidden] { display: none; }
+.project-types button { font-weight: 650; padding-bottom: 8px; }

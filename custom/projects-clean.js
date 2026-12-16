@@ -1,9 +1,22 @@
 (function () {
   'use strict';
-  var subjects = document.querySelector('.project-subjects');
+  var subjects = document.querySelector('.project-subjects:not(.project-types)');
   if (!subjects) return;
   var cards = Array.from(document.querySelectorAll('.project-card[data-subjects]'));
   var buttons = Array.from(subjects.querySelectorAll('button[data-subject]'));
+  var types = document.querySelector('.project-types');
+  var typeButtons = types ? Array.from(types.querySelectorAll('button[data-type]')) : [];
+  /* Project origin, by slug. A project missing here only shows under "All projects". */
+  var origin = {
+    optitrack:'coursework', isolation:'coursework', arcade:'coursework',
+    globo:'real', 'top-living':'real', robopreneur:'real', djesthesia:'real', 'alma-de-maria':'real',
+    notecrafted:'personal', sona:'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
+  };
+  var typeCopy = {
+    en:{all:'All projects',coursework:'Coursework',real:'Real-world',personal:'Personal'},
+    es:{all:'Todos',coursework:'Universidad',real:'Mundo real',personal:'Personales'},
+    de:{all:'Alle Projekte',coursework:'Studium',real:'Praxis',personal:'Persönlich'}
+  };
   var count = document.querySelector('.project-count');
   var copy = {
     en: {all:'All work',ai:'AI & ML',robotics:'Robotics',software:'Software & Web',spatial:'3D & Games',ux:'UX & Interaction',art:'Design & Art',artType:'Website',artIntro:'My online gallery for paintings, drawings and ceramics.',artCTA:'Visit website',artCount:function(n){return n+(n===1?' artwork':' artworks');},kicker:'PROJECTS / THE LAB',title:'Projects',intro:'Browse software, robotics and interactive 3D projects by subject.',hint:'Start with the demo. Stay for the story.',cta:'Explore the project',course:'Course',count:function(n){return n + (n===1?' project':' projects');}},
@@ -12,11 +25,17 @@
   };
   var active = new URL(location.href).searchParams.get('subject') || 'all';
   if (!buttons.some(function(b){return b.dataset.subject===active;})) active='all';
+  function readType() { var v=new URL(location.href).searchParams.get('type'); return typeButtons.some(function(b){return b.dataset.type===v;}) ? v : 'all'; }
+  var activeType = readType();
   function render() {
     var lang=document.documentElement.lang || 'en', t=copy[lang] || copy.en, shown=0;
     buttons.forEach(function(b){if(b.textContent!==t[b.dataset.subject])b.textContent=t[b.dataset.subject];b.setAttribute('aria-pressed',String(b.dataset.subject===active));});
+    var tt=typeCopy[lang] || typeCopy.en;
+    if(types) types.hidden = active==='art';
+    typeButtons.forEach(function(b){b.textContent=tt[b.dataset.type];b.setAttribute('aria-pressed',String(b.dataset.type===activeType));});
     cards.forEach(function(card){
       var visible=card.hasAttribute('data-artwork') ? active==='art' : active==='all'||card.dataset.subjects.split(' ').includes(active);
+      if(visible && active!=='art' && activeType!=='all') visible=origin[card.dataset.slug]===activeType;
       card.hidden=!visible;
       if(visible && !card.hasAttribute('data-gallery-link')) shown++;
       var project=(window.EDGE_PROJECTS||[]).find(function(p){return p.slug===card.dataset.slug;});
@@ -46,7 +65,15 @@
     history.replaceState(null,'',url.pathname+url.search+url.hash);
     render();
   });
-  window.addEventListener('popstate',function(){active=new URL(location.href).searchParams.get('subject')||'all';if(!buttons.some(function(b){return b.dataset.subject===active;}))active='all';render();});
+  if(types) types.addEventListener('click',function(e){
+    var button=e.target.closest('button[data-type]'); if(!button)return;
+    activeType=button.dataset.type;
+    var url=new URL(location.href);
+    if(activeType==='all') url.searchParams.delete('type'); else url.searchParams.set('type',activeType);
+    history.replaceState(null,'',url.pathname+url.search+url.hash);
+    render();
+  });
+  window.addEventListener('popstate',function(){activeType=readType();active=new URL(location.href).searchParams.get('subject')||'all';if(!buttons.some(function(b){return b.dataset.subject===active;}))active='all';render();});
   document.addEventListener('edge:lang',render);
   render();
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

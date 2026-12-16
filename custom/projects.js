@@ -269,16 +269,16 @@ window.EDGE_PROJECTS = [
     "helm": "02",
     "year": 2025,
     "date": "2025",
-    "tagline": "Song mood predicted from Spotify audio features.",
+    "tagline": "Song mood predicted from audio, with a duplicate-data flaw found and fixed.",
     "label": "MACHINE LEARNING",
-    "track": "Coursework",
+    "track": "Personal",
     "categories": [
       "AI & ML"
     ],
     "techstack": [
       "Python",
       "scikit-learn",
-      "XGBoost",
+      "Streamlit",
       "pandas"
     ],
     "links": {
@@ -290,9 +290,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Machine learning",
     "summary": {
-      "en": "Five moods learned from 232,725 songs, then predicted from audio alone.",
-      "es": "Cinco estados de ánimo aprendidos de 232.725 canciones y predichos solo desde el audio.",
-      "de": "Fünf Stimmungen, gelernt aus 232.725 Songs und allein aus dem Audio vorhergesagt."
+      "en": "Song mood predicted from audio, with a duplicate-data flaw found and fixed.",
+      "es": "Estado de ánimo predicho a partir del audio, con un fallo de datos duplicados hallado y corregido.",
+      "de": "Songstimmung aus Audiodaten, mit gefundenem und behobenem Duplikatfehler."
     },
     "caseStudy": "./sona/",
     "cover": "../custom/project-previews/sona.webp",
@@ -300,8 +300,7 @@ window.EDGE_PROJECTS = [
       "en": "Machine learning",
       "es": "Aprendizaje automático",
       "de": "Maschinelles Lernen"
-    },
-    "course": "Machine Learning"
+    }
   },
   {
     "slug": "ladybug-girl",
