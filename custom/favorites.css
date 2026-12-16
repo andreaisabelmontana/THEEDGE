@@ -50,6 +50,10 @@
 .un-aura--covers > :nth-child(4) { --t: 60%; --l: 47%; }
 .un-aura--covers > :nth-child(5) { --t: 22%; --l: 66%; }
 .un-aura--covers > :nth-child(6) { --t: 44%; --l: 84%; }
+@media (max-width: 700px) {
+  .un-aura--covers > span { top: var(--t); width: 46%; height: 44vw; }
+  .un-aura--covers > span::before { filter: blur(44px); }
+}
 
 /* Three small constellations, one for each view. */
 .fav-views { display: inline-flex; gap: clamp(22px, 3vw, 44px); margin: 18px auto 0; }
