@@ -94,8 +94,13 @@
 @media screen and (min-width: 1100px) {
   /* The part of the window that is space; the sheet takes the rest. */
   body.experience-page { --space: clamp(340px, calc(40vw - 110px), 760px); }
-  /* The language switch and CV stay on the sheet, so only the menu is in space. */
-  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] .btn-layout.is-nav > a.portfolio-cv-link { margin-inline-end: calc(var(--space) - 58px); }
+  /* The language switch and CV stay on the sheet, so only the menu is in space.
+     They are plain words here, because the page already has a lot to look at. */
+  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] .btn-layout.is-nav > a.portfolio-cv-link { margin-inline-end: calc(var(--space) - 58px); background: none; color: #1f4fc0; }
+  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] [data-lang-switch]:not([hidden]) { background: none !important; box-shadow: none !important; }
+  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] [data-lang-switch] button { background: none; color: #5b6886; }
+  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] [data-lang-switch] button:is(:hover, [aria-pressed="true"]) { background: none; color: #1f4fc0; }
+  html[data-theme] body.experience-page.clean-portfolio .nav[data-nav-wrap] [data-lang-switch] button:focus-visible { outline-color: #1f4fc0 !important; }
   .experience-page .am-career-page {
     position: relative;
     isolation: isolate;
