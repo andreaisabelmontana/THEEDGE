@@ -1,4 +1,5 @@
-/* Snap positions are native; enhancement adds rotation, focus pause and dragging. */
+/* Snap positions are native; enhancement adds rotation, focus pause and dragging.
+   A clip on the slide in view plays by itself, without sound, and the slides move on after it. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-media-carousel]').forEach(carousel => {
@@ -20,21 +21,22 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!rotation || hovering || interacting || manual || drag || !visible || document.hidden || videos[index]?.paused === false) return;
-      timer = setTimeout(() => go(index + 1), videos[index] ? 6500 : 2500);
+      videos.forEach((video, i) => {
+        if (!video) return;
+        if (i === index && rotation && visible && !document.hidden) video.play().catch(() => {}); // the poster stays if autoplay is blocked
+        else video.pause();
+      });
+      if (!rotation || hovering || interacting || manual || drag || !visible || document.hidden) return;
+      timer = setTimeout(() => go(index + 1), videos[index] ? (videos[index].duration || 9) * 1000 : 2500);
     }
     function nearest() {
       return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (track.clientWidth || 1))));
-    }
-    function setIndex(target) {
-      if (target !== index && videos[index]?.paused === false) videos[index].pause();
-      index = target;
     }
     function go(i) {
       if (!track.clientWidth) return;
       const target = (i + slides.length) % slides.length;
       const wrap = Math.abs(target - index) > 1;
-      setIndex(target);
+      index = target;
       destination = target;
       track.scrollTo({left:index * track.clientWidth,behavior:(reduce.matches || wrap) ? 'auto' : 'smooth'});
       schedule();
@@ -66,7 +68,7 @@
         if (active !== destination) return;
         destination = null;
       }
-      if (active !== index) { setIndex(active);holdManual(); }
+      if (active !== index) { index = active;holdManual(); }
     }, {passive:true});
 
     track.addEventListener('pointerdown', event => {
@@ -102,7 +104,6 @@
     // Only keyboard focus holds the slides; a clicked arrow keeps focus and would stop them for good.
     carousel.addEventListener('focusin', event => { interacting=event.target.matches(':focus-visible');schedule(); });
     carousel.addEventListener('focusout', event => { if(!carousel.contains(event.relatedTarget)){interacting=false;schedule();} });
-    videos.filter(Boolean).forEach(video => ['play','pause','ended'].forEach(event => video.addEventListener(event,schedule)));
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { visible=entry.intersectionRatio>=.35;schedule(); },{threshold:[0,.35]}).observe(carousel);
     }
