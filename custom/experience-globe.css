@@ -59,12 +59,11 @@
   .experience-page .am-career-opening { grid-column: 1; }
   .experience-page #journey.am-journey-companion {
     grid-row: 1 / 4;
-    margin-top: 132px;
-    padding: 0 2px 12px;
+    padding: 0 2px;
   }
   .experience-page #journey.am-journey-companion .am-exp-globe-w {
-    width: min(100%, max(150px, calc(100svh - 340px)));
-    max-width: 280px;
+    width: min(100%, 260px, max(150px, calc(100svh - 580px)));
+    margin: 0 auto;
   }
 }
 
@@ -97,6 +96,117 @@
   .experience-page .am-journey-current { grid-column: 2; margin: 0; }
   .experience-page .am-journey-current strong { font-size: 15px; }
   .experience-page #journey.am-journey-companion .am-globe-caption { grid-column: 2; margin: 0; text-align: left; }
+}
+
+/* Profile card for the role in view. The banner needs the sticky desktop
+   column, since narrower layouts scroll the card away from the roles. */
+.experience-page .am-profile-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  color: var(--career-ink);
+}
+.experience-page .am-profile-banner { display: none; }
+.experience-page .am-profile-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.experience-page .am-profile-card p { margin: 0; line-height: 1.4; }
+.experience-page .am-profile-card .am-profile-name { font-size: 17px; font-weight: 600; }
+.experience-page .am-profile-card .am-journey-current { margin: 0; }
+.experience-page .am-profile-card [data-journey-current-detail] { color: var(--career-ink); font-size: 13px; }
+.experience-page .am-profile-card .am-profile-place { color: var(--career-muted); font-size: 12px; }
+.experience-page .am-profile-org {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.experience-page .am-profile-org img { width: 26px; height: 26px; object-fit: contain; }
+.experience-page .am-profile-org a {
+  margin-left: auto;
+  color: var(--theme-accent-ink, var(--career-ink));
+  white-space: nowrap;
+}
+.experience-page .am-profile-org a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1100px) {
+  .experience-page #journey.am-journey-companion {
+    top: 104px;
+    margin-top: 104px;
+    max-height: calc(100svh - 112px);
+  }
+  .experience-page #journey.am-journey-companion .am-globe-caption { margin-top: 6px; }
+  .experience-page .am-profile-card {
+    width: min(100%, calc((100svh - 450px) * 16 / 9));
+    margin: 12px auto 0;
+    padding-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--theme-line, var(--career-line));
+    border-radius: 12px;
+    background: var(--theme-bg, #fff);
+  }
+  .experience-page .am-profile-banner {
+    display: block;
+    position: relative;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1f4fc0;
+  }
+  .experience-page .am-profile-banner-media > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #1f4fc0;
+    opacity: 0;
+    transition: opacity .4s ease;
+  }
+  .experience-page .am-profile-banner-media > .is-shown { opacity: 1; }
+  .experience-page .am-profile-banner-media > .is-portrait { object-fit: contain; background: #101828; }
+  .experience-page .am-profile-banner-media > .is-logo { object-fit: contain; padding: 14% 30%; }
+  .experience-page .am-profile-caption {
+    position: absolute;
+    right: 10px;
+    background: rgb(10 18 40 / .72);
+    color: #fff;
+    bottom: 10px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .experience-page .am-profile-caption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .experience-page .am-profile-caption[hidden] { display: none; }
+  .experience-page .am-profile-photo {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: -30px 0 0 14px;
+    border: 3px solid var(--theme-bg, #fff);
+  }
+  .experience-page .am-profile-body { padding: 8px 14px 0 0; }
+  .experience-page .am-profile-org { margin: 8px 14px 0; }
+}
+@media (max-width: 1099px) {
+  .experience-page #journey.am-journey-companion .am-profile-card { grid-column: 2; }
+  .experience-page #journey.am-journey-companion .am-globe-caption { order: 1; margin-inline: 0; text-align: left; }
+}
+@media (max-width: 620px) {
+  .experience-page .am-profile-card { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .experience-page .am-profile-org { flex-wrap: wrap; margin-top: 4px; }
+  .experience-page .am-profile-org span[data-journey-org] { flex: 1; line-height: 1.35; }
+  .experience-page .am-profile-org a { flex-basis: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-page .am-profile-banner-media > * { transition: none; }
 }
 
 @media print {

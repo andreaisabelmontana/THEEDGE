@@ -180,17 +180,10 @@ body.experience-page #journey .am-journey-heading {
   white-space: nowrap;
   clip-path: inset(50%);
 }
-@media screen and (min-width: 1100px) {
-  body.experience-page #journey.am-journey-companion .am-exp-globe-w {
-    width: min(100%, max(185px, calc(100svh - 275px)));
-    max-width: 320px;
-    margin-inline: auto;
-  }
-}
 @media screen and (max-width: 1099px) {
   body.experience-page #journey.am-journey-companion { grid-template-rows: auto auto; }
   body.experience-page #journey.am-journey-companion .am-exp-globe-w { grid-row: 1 / 3; }
-  body.experience-page #journey.am-journey-companion .am-journey-current { grid-row: 1; }
+  body.experience-page #journey.am-journey-companion .am-profile-card { grid-row: 1; }
   body.experience-page #journey.am-journey-companion .am-globe-caption { grid-row: 2; }
 }
 

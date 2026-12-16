@@ -8,8 +8,8 @@
 
   var entries = [
     { id: 'bogota', city: ['Bogotá', 'Bogotá', 'Bogotá'], country: ['Colombia', 'Colombia', 'Kolumbien'],
-      detail: ['Colegio Nueva Granada and Top Living Inmobiliaria', 'Colegio Nueva Granada y Top Living Inmobiliaria', 'Colegio Nueva Granada und Top Living Inmobiliaria'],
-      when: ['2010 to 2024', '2010 a 2024', '2010 bis 2024'], lat: 4.652, lon: -74.055 },
+      detail: ['Alcaldía Mayor de Bogotá, Top Living Inmobiliaria and Colegio Nueva Granada', 'Alcaldía Mayor de Bogotá, Top Living Inmobiliaria y Colegio Nueva Granada', 'Alcaldía Mayor de Bogotá, Top Living Inmobiliaria und Colegio Nueva Granada'],
+      when: ['', '', ''], lat: 4.652, lon: -74.055 },
     { id: 'dublin', city: ['Dublin', 'Dublín', 'Dublin'], country: ['Ireland', 'Irlanda', 'Irland'],
       detail: ['Trinity College Dublin, first year of the degree', 'Trinity College Dublin, primer año del grado', 'Trinity College Dublin, erstes Studienjahr'],
       when: ['2022 to 2023', '2022 a 2023', '2022 bis 2023'], lat: 53.3438, lon: -6.2546 },
@@ -26,7 +26,7 @@
   var textureURL = root + '/custom/journey-assets/earth-blue-marble.webp';
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var caption = document.querySelector('#journey .am-globe-instruction');
-  var active = 3, language = 0, visible = true, ready = false, frameID = 0;
+  var active = 0, language = 0, visible = true, ready = false, frameID = 0;
   var radians = Math.PI / 180;
   var rotation = { x: entries[active].lat * radians, y: -entries[active].lon * radians };
   var target = { x: rotation.x, y: rotation.y };
@@ -39,7 +39,7 @@
   var cityLabel = companion.querySelector('[data-journey-current-city]');
   var detailLabel = companion.querySelector('[data-journey-current-detail]');
   var modeLabel = companion.querySelector('[data-journey-mode]');
-  var currentMarker = null, manualScrollY = null, syncFrame = 0, contextOnly = false;
+  var currentMarker = markers[0] || null, manualScrollY = null, syncFrame = 0, contextOnly = false;
   var journeyCopy = {
     places: ['Places along the way', 'Lugares del recorrido', 'Orte meines Weges'],
     'nav-certificates': ['Certificates', 'Certificados', 'Zertifikate'],
@@ -54,13 +54,10 @@
   function describeSelection() {
     if (!cityLabel) return;
     textIfChanged(modeLabel, (manualScrollY === null ? ['In view', 'En pantalla', 'Im Blick'] : ['Exploring', 'Explorando', 'Erkunden'])[language]);
-    if (contextOnly) {
-      textIfChanged(cityLabel, ['IE University community', 'Comunidad de IE University', 'Gemeinschaft der IE University'][language]);
-      textIfChanged(detailLabel, ['Explore the cities in my journey.', 'Explora las ciudades de mi recorrido.', 'Entdecke die Städte meines Weges.'][language]);
-      return;
-    }
     var entry = entries[active];
-    textIfChanged(cityLabel, entry.city[language] + ', ' + entry.country[language]);
+    // Campus roles span Segovia and Madrid, so they name the country only.
+    textIfChanged(cityLabel, (contextOnly ? '' : entry.city[language] + ', ') +
+      (contextOnly ? ['Spain', 'España', 'Spanien'][language] : entry.country[language]));
     var heading = currentMarker && currentMarker.querySelector('h3, strong, .am-career-lead');
     var campus = currentMarker && currentMarker.querySelector('[data-journey-copy]');
     textIfChanged(detailLabel, manualScrollY === null && heading ?
@@ -88,6 +85,10 @@
       document.documentElement.classList.contains('am-leadership-viewing') ||
       document.querySelector('dialog[open]');
   }
+  // journey-card.js picks the banner and organization for this entry.
+  function announceMarker() {
+    companion.dispatchEvent(new CustomEvent('journey:marker', { detail: currentMarker }));
+  }
   function syncToEntries() {
     syncFrame = 0;
     if (!region || modalOpen()) return;
@@ -107,6 +108,7 @@
     });
     if (!nearest || nearest === currentMarker) return;
     currentMarker = nearest;
+    announceMarker();
     if (nearest.dataset.journeyContext) {
       contextOnly = true;
       reflectSelection();
@@ -521,6 +523,7 @@
     });
   }
 
+  announceMarker();
   select(active);
   bindControls();
   initialize();
