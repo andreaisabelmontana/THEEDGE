@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
     return el;
   };
-  const svg = create('svg', {width:0,height:0,'aria-hidden':'true',style:'position:absolute;pointer-events:none'});
+  const svg = create('svg', {width:0,height:0,'aria-hidden':'true',style:'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none'});
   const defs = create('defs',{});
   svg.append(defs); document.body.append(svg);
   document.querySelectorAll('[data-home-shell] .home-showcase .otot-card, #am-availability-dialog').forEach((card,i) => {

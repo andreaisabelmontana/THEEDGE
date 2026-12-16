@@ -111,6 +111,7 @@ html .case-page :is(.pp-code-links,.pp-video) p a, html .case-page .pp-code-link
 .pp-code.is-list .pp-repo { border:0; }
 .pp-videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px; }
 .pp-videos figure { margin:0; }
+.pp-videos figure:only-child { grid-column:1 / -1; width:min(760px,100%); }
 .pp-videos .case-media img { width:100%; height:100%; object-fit:cover; }
 .pp-videos figcaption { font-size:15px; color:var(--theme-ink); font-weight:600; }
 
