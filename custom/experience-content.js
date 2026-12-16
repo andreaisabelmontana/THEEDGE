@@ -350,10 +350,35 @@
     "es": "Idiomas",
     "de": "Gesprochene Sprachen"
   },
-  "spoken": {
-    "en": "Spanish (native) · English (fluent) · German (beginner)",
-    "es": "Español (nativo) · Inglés (fluido) · Alemán (principiante)",
-    "de": "Spanisch (Muttersprache) · Englisch (fließend) · Deutsch (Anfängerin)"
+  "spoken-es": {
+    "en": "Spanish",
+    "es": "Español",
+    "de": "Spanisch"
+  },
+  "spoken-es-level": {
+    "en": "native",
+    "es": "lengua materna",
+    "de": "Muttersprache"
+  },
+  "spoken-en": {
+    "en": "English",
+    "es": "Inglés",
+    "de": "Englisch"
+  },
+  "spoken-en-level": {
+    "en": "fluent",
+    "es": "fluido",
+    "de": "fließend"
+  },
+  "spoken-de": {
+    "en": "German",
+    "es": "Alemán",
+    "de": "Deutsch"
+  },
+  "spoken-de-level": {
+    "en": "beginner",
+    "es": "principiante",
+    "de": "Grundkenntnisse"
   },
   "skill-hint": {
     "en": "Point at a skill to see where I used it.",
@@ -375,10 +400,20 @@
     "es": "Diseño y redacción",
     "de": "Design & Text"
   },
-  "other": {
-    "en": "UI/UX design · Prototyping · Video editing · Technical writing",
-    "es": "Diseño UI/UX · Prototipado · Edición de video · Escritura técnica",
-    "de": "UI/UX-Design · Prototyping · Videoschnitt · Technisches Schreiben"
+  "skill-design": {
+    "en": "UI/UX design",
+    "es": "Diseño UI/UX",
+    "de": "UI/UX-Design"
+  },
+  "skill-prototyping": {
+    "en": "Prototyping",
+    "es": "Prototipado",
+    "de": "Prototyping"
+  },
+  "skill-also-other": {
+    "en": "video editing, technical writing",
+    "es": "edición de video, escritura técnica",
+    "de": "Videoschnitt, technisches Schreiben"
   },
   "community-heading": {
     "en": "Leadership",

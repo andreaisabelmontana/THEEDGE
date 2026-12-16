@@ -64,10 +64,9 @@
 .experience-page .am-skills-group button:focus-visible { outline: 2px solid var(--theme-accent-ink); outline-offset: 2px; }
 .experience-page .am-skills-also { margin: 8px 0 0; color: var(--theme-muted); font-size: 15px; line-height: 1.5; }
 
-.experience-page .am-skills-rest { margin: 34px 0 0; border-top: 1px solid var(--theme-line); }
-.experience-page .am-skills-rest > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--theme-line); font-size: 15px; line-height: 1.5; }
-.experience-page .am-skills-rest dt { color: var(--theme-ink); font-weight: 560; }
-.experience-page .am-skills-rest dd { margin: 0; color: var(--theme-muted); }
+/* Spoken languages have a level instead of a project. */
+.experience-page .am-skills-group.is-spoken li { color: var(--theme-ink); font-size: clamp(26px, 2.35vw, 40px); font-weight: 560; line-height: 1.38; letter-spacing: -.028em; }
+.experience-page .am-skills-group.is-spoken small { margin-left: .1em; color: var(--theme-muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
 
 /* Without the glass card beside it, a small bar with the project's picture
    follows along the bottom of the screen, like the player in a music app. */
@@ -89,7 +88,6 @@
   .experience-page .am-skills-now a { display: block; margin: 0; }
   .experience-page .am-skills-shot { display: block; flex: none; width: 124px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #0b1020; }
   .experience-page .am-skills-shot > * { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .experience-page .am-skills-rest > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .experience-page .am-skills-group button { transition: none; }

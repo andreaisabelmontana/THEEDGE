@@ -44,9 +44,7 @@
     }] },
     events: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', bannerLogo: logos + 'ie-science-technology.svg' },
     gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', media: [{
-      src: previews + 'gdg-stage.mp4', poster: previews + 'gdg-stage.webp',
-      href: 'https://gdg.community.dev/gdg-on-campus-ie-university-madrid-spain/',
-      label: ['Our Tech Roulette hackathon, in toys', 'Nuestro hackathon Tech Roulette, en juguetes', 'Unser Tech-Roulette-Hackathon als Spielzeug']
+      src: previews + 'gdg-stage.mp4', poster: previews + 'gdg-stage.webp'
     }] },
     credentials: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: certificates.map(function (entry) {
       var title = entry.querySelector('h4').textContent;
@@ -72,8 +70,8 @@
   function media() { return stops[key].media || []; }
   function describe() {
     var item = key && media()[index];
-    caption.hidden = !item;
-    if (!item) return;
+    caption.hidden = !(item && item.label); // a clip that speaks for itself has no caption
+    if (caption.hidden) return;
     var node = document.createElement(item.href ? 'a' : 'span');
     node.textContent = item.label[language()];
     if (item.href) {

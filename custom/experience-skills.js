@@ -14,9 +14,9 @@
       href: /^https/.test(href) ? href : root + href, poster: root + poster, src: clip && root + clip
     };
   }
-  // Only skills that the project's own code proves.
+  // Only skills that the project's own code or screens prove.
   var projects = [
-    project('GLOBO', 'online/globo/', 'react typescript', previews + 'globo-dashboard.webp', previews + 'globo-dashboard.mp4',
+    project('GLOBO', 'online/globo/', 'react typescript prototyping design', previews + 'globo-dashboard.webp', previews + 'globo-dashboard.mp4',
       'A dashboard prototype for Bogotá’s international cooperation, with made-up data.',
       'Un prototipo de tablero para la cooperación internacional de Bogotá, con datos ficticios.',
       'Ein Dashboard-Prototyp für Bogotás internationale Zusammenarbeit, mit erfundenen Daten.'),
@@ -24,7 +24,7 @@
       'Predicts the mood of a song from its Spotify audio features.',
       'Predice el ánimo de una canción a partir de sus características de audio en Spotify.',
       'Sagt die Stimmung eines Songs aus seinen Spotify-Audiomerkmalen voraus.'),
-    project('NoteCrafted', 'online/notecrafted/', 'java javascript rest', previews + 'notecrafted-walkthrough.webp', previews + 'notecrafted-walkthrough.mp4',
+    project('NoteCrafted', 'online/notecrafted/', 'java javascript rest design', previews + 'notecrafted-walkthrough.webp', previews + 'notecrafted-walkthrough.mp4',
       'A study notebook for Android tablets that answers your handwriting.',
       'Un cuaderno de estudio para tabletas Android que responde a tu letra.',
       'Ein Lernnotizbuch für Android-Tablets, das auf deine Handschrift antwortet.'),
@@ -32,7 +32,7 @@
       'Estimates how often most US industries crash on the same day.',
       'Calcula cada cuánto se desploma el mismo día la mayoría de los sectores de EE. UU.',
       'Schätzt, wie oft die meisten US-Branchen am selben Tag abstürzen.'),
-    project('Top Living', 'online/top-living/', 'php javascript rest maps', previews + 'top-living-preview.webp', previews + 'top-living-preview.mp4',
+    project('Top Living', 'online/top-living/', 'php javascript rest maps design', previews + 'top-living-preview.webp', previews + 'top-living-preview.mp4',
       'Website of a Bogotá real estate agency, with search on a map.',
       'Sitio web de una inmobiliaria de Bogotá, con búsqueda en un mapa.',
       'Website einer Immobilienagentur in Bogotá, mit Suche auf der Karte.'),
@@ -52,7 +52,7 @@
       'A catalogue of my artwork, with SQL queries you can open.',
       'Un catálogo de mis obras, con consultas SQL que puedes abrir.',
       'Ein Katalog meiner Kunstwerke, mit SQL-Abfragen zum Öffnen.'),
-    project('Alma de María', 'online/alma-de-maria/', 'javascript docker', previews + 'alma-hand-preview.webp', previews + 'alma-hand-preview.mp4',
+    project('Alma de María', 'online/alma-de-maria/', 'javascript docker design', previews + 'alma-hand-preview.webp', previews + 'alma-hand-preview.mp4',
       'Online store for my family’s handmade jewelry brand in Colombia.',
       'Tienda en línea de la marca de joyería artesanal de mi familia en Colombia.',
       'Onlineshop für die handgefertigte Schmuckmarke meiner Familie in Kolumbien.'),
@@ -69,7 +69,7 @@
       'Noise cancelling for investments.',
       'Cancelación de ruido para inversiones.',
       'Rauschunterdrückung für Geldanlagen.'),
-    project('Polar Club', 'online/polar-club/', 'threejs webgl javascript', previews + 'polar-club.webp', '',
+    project('Polar Club', 'online/polar-club/', 'threejs webgl javascript prototyping', previews + 'polar-club.webp', '',
       'A sign-in page that leads to an iceberg you share with other visitors.',
       'Una página de acceso que lleva a un iceberg compartido con otros visitantes.',
       'Eine Anmeldeseite, die zu einem Eisberg führt, den man mit anderen teilt.')
