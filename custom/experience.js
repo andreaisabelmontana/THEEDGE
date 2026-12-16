@@ -2,6 +2,27 @@
    timeline list. Land outlines come from Natural Earth 110m, pre-decoded into
    custom/land-rings.json. Edit ENTRIES to change the journey. */
 
+/* Draw only while the canvas is on screen and the tab is visible. */
+function amDrawWhileVisible(canvas, draw) {
+  var visible = !('IntersectionObserver' in window), queued = false;
+  function step(ts) {
+    queued = false;
+    if (!visible || document.hidden) return;
+    if (draw(ts) !== false) queue();
+  }
+  function queue() {
+    if (!queued && visible && !document.hidden) { queued = true; requestAnimationFrame(step); }
+  }
+  if (!visible) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      queue();
+    }, { rootMargin: '150px' }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', queue);
+  queue();
+}
+
 /* the coastline data was fetched as './custom/land-rings.json', which only
    resolves from the site root. this section now also runs on /off-track/, where
    that path looks for the file inside the subfolder and the globe comes up
@@ -125,9 +146,8 @@ var AM_LAND_RINGS = (window.__SITE_ROOT || '') + '/custom/land-rings.json';
         ctx.stroke();
       }
     }
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  amDrawWhileVisible(canvas, frame);
 
   function goTo(i) {
     active = i;
@@ -207,7 +227,7 @@ var AM_LAND_RINGS = (window.__SITE_ROOT || '') + '/custom/land-rings.json';
       var y2 = py * Math.cos(t) - pz * Math.sin(t), z2 = py * Math.sin(t) + pz * Math.cos(t);
       return { x: cx + R * px, y: cy - R * y2, vis: z2 > 0.02 };
     }
-    (function frame() {
+    amDrawWhileVisible(c, function () {
       rot += 0.03;
       var w = c.width, h = c.height, cx = w / 2, cy = h * 1.22, R = w * 0.37;
       x.clearRect(0, 0, w, h);
@@ -225,10 +245,11 @@ var AM_LAND_RINGS = (window.__SITE_ROOT || '') + '/custom/land-rings.json';
         }
         x.strokeStyle = 'rgba(179,218,255,0.94)'; x.lineWidth = 0.9; x.stroke();
       }
-      requestAnimationFrame(frame);
-    })();
+    });
   }
 
+  // three.js and the Earth texture load only as this section approaches.
+  function photoreal() {
   if (!window.THREE) return vector();
   try {
     var renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true });
@@ -236,7 +257,7 @@ var AM_LAND_RINGS = (window.__SITE_ROOT || '') + '/custom/land-rings.json';
     var scene = new THREE.Scene();
     var cam = new THREE.PerspectiveCamera(38, 2.5, 0.1, 100);
     var failed = false;
-    var tex = new THREE.TextureLoader().load((window.__SITE_ROOT || '') + '/custom/vendor/earth-atmos.jpg',
+    var tex = new THREE.TextureLoader().load((window.__SITE_ROOT || '') + '/custom/vendor/earth-atmos.webp',
       undefined, undefined, function () { failed = true; });
     if (tex.colorSpace !== undefined && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
     var globe = new THREE.Mesh(new THREE.SphereGeometry(1.55, 96, 96),
@@ -263,13 +284,30 @@ var AM_LAND_RINGS = (window.__SITE_ROOT || '') + '/custom/land-rings.json';
     }
     size();
     window.addEventListener('resize', size);
-    (function tick() {
-      if (failed) return;
+    amDrawWhileVisible(c, function () {
+      if (failed) return false;
       globe.rotation.y += 0.0011;
       renderer.render(scene, cam);
-      requestAnimationFrame(tick);
-    })();
+    });
   } catch (e) { vector(); }
+  }
+
+  var requested = false;
+  function load() {
+    if (requested) return;
+    requested = true;
+    if (window.THREE) { photoreal(); return; }
+    var script = document.createElement('script');
+    script.src = (window.__SITE_ROOT || '') + '/custom/vendor/three.min.js?v=20260911k';
+    script.onload = photoreal;
+    script.onerror = vector;
+    document.head.appendChild(script);
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var near = new IntersectionObserver(function (entries) {
+    if (entries.some(function (entry) { return entry.isIntersecting; })) { near.disconnect(); load(); }
+  }, { rootMargin: '1000px' });
+  near.observe(c);
 })();
 
 /* Keep section links native: the template's smooth-scroll handler discards
