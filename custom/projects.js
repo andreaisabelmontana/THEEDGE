@@ -120,7 +120,7 @@ window.EDGE_PROJECTS = [
     "de": "Android-Tablet · Lernen & KI"
   },
   "caseStudy": "./notecrafted/",
-  "cover": "../custom/plia/plia-thumbnail.webp"
+  "cover": "../custom/project-previews/notecrafted-loop.webp"
 },
   {
     "slug": "top-living",
