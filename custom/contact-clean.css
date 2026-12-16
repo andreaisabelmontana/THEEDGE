@@ -214,17 +214,9 @@ body.contact-page .reach-portrait img {
 }
 
 /* A short personal note below the portrait, alongside the demo. */
-body.contact-page .am-contact > .c.am-exp > .am-contact-bio {
-  grid-column:1;
-  align-self:start;
-  margin:0;
-  max-width:34ch;
-  color:var(--clean-muted,#615569);
-  font-size:16px;
-  line-height:1.65;
-}
-@media (max-width:800px) {
-  body.contact-page .am-contact > .c.am-exp > .am-contact-bio { margin-top:-8px; }
+body.contact-page .am-contact-lego > .am-contact-bio {
+  margin:0;max-width:30ch;padding-inline:8px;color:var(--clean-muted,#615569);
+  font-size:16px;line-height:1.65;text-align:center;text-wrap:pretty;
 }
 
 /* Full-bleed quote scene, using the original UN CascadeEffect media. */
@@ -300,3 +292,57 @@ body.contact-page #stargazing > .am-contact-orbit-toggle::before { content:"";po
 #stargazing .am-contact-orbit-toggle svg { width:14px;height:14px;fill:currentColor; }
 #stargazing .am-contact-orbit-toggle:not(.is-paused) .is-play,
 #stargazing .am-contact-orbit-toggle.is-paused .is-pause { display:none; }
+
+/* The right-hand end of each contact row: copy button, logo or Madrid's time. */
+body.contact-page .am-contact-row { position:relative; }
+body.contact-page .am-contact-row:has(> .am-contact-end) > .am-contact-link { padding-right:clamp(48px,14vw,150px); }
+body.contact-page .am-contact-end {
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--theme-dim,#6b6480);font:500 13px/1.2 "Mona Sans Variable",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;pointer-events:none;transition:color .2s;
+}
+body.contact-page .am-contact-end[hidden] { display:none; }
+body.contact-page .am-contact-end svg { display:block;width:19px;height:19px;fill:currentColor; }
+body.contact-page button.am-contact-end {
+  min-height:32px;padding:0 12px;border:1px solid var(--theme-line,#d5e0fa);border-radius:999px;
+  background:var(--theme-surface,#fff);pointer-events:auto;cursor:pointer;
+}
+body.contact-page button.am-contact-end::after { content:"";position:absolute;inset:-7px -4px; }
+body.contact-page button.am-contact-end svg { width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
+body.contact-page button.am-contact-end:is(:hover,:focus-visible,.is-copied),
+body.contact-page a.am-contact-link:is(:hover,:focus-visible) + .am-contact-end { color:var(--theme-accent,#2456cd); }
+body.contact-page button.am-contact-end:is(:hover,:focus-visible) { border-color:currentColor; }
+body.contact-page button.am-contact-end:not(.is-copied) .is-done,
+body.contact-page button.am-contact-end.is-copied .is-idle { display:none; }
+
+/* The toy figure: one picture for the body and one for the waving hand. */
+body.contact-page .am-contact-lego { grid-column:1;align-self:center;justify-self:center;display:grid;justify-items:center;gap:18px; }
+body.contact-page .lego-me {
+  position:relative;display:block;width:148px;aspect-ratio:362/493;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+body.contact-page .lego-me img { position:absolute;display:block;max-width:none;user-select:none;-webkit-user-drag:none; }
+body.contact-page .lego-body { inset:0;width:100%;height:100%; }
+body.contact-page .lego-hand {
+  left:4.7%;top:6.9%;width:18.78%;height:auto;transform-origin:66.25% 68.56%;
+  animation:lego-wave 4.4s ease-in-out infinite;
+}
+body.contact-page .lego-say {
+  position:absolute;left:84%;top:-2%;width:max-content;max-width:92px;padding:7px 12px;border-radius:14px 14px 14px 3px;
+  color:var(--theme-accent,#2456cd);background:var(--theme-soft,#e3ebff);font:650 14px/1.2 "Mona Sans Variable",Arial,sans-serif;text-align:left;
+}
+body.contact-page .lego-say > span + span,
+body.contact-page .lego-me:focus-visible .lego-say > span:first-child { display:none; }
+body.contact-page .lego-me:focus-visible .lego-say > span + span { display:inline; }
+@media(hover:hover){
+  body.contact-page .lego-me:hover .lego-say > span:first-child { display:none; }
+  body.contact-page .lego-me:hover .lego-say > span + span { display:inline; }
+}
+body.contact-page .lego-me:focus-visible { outline:2px solid var(--theme-accent,#2456cd);outline-offset:6px;border-radius:12px; }
+@keyframes lego-wave {
+  0%,46%,100% { transform:rotate(0); }
+  6%,18%,30% { transform:rotate(-20deg); }
+  12%,24%,36% { transform:rotate(16deg); }
+}
+@media(prefers-reduced-motion:reduce){ body.contact-page .lego-hand { animation:none; } }
