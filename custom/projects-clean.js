@@ -8,9 +8,9 @@
   var typeButtons = types ? Array.from(types.querySelectorAll('button[data-type]')) : [];
   /* Project origin, by slug. A project missing here only shows under "All projects". */
   var origin = {
-    optitrack:'coursework', isolation:'coursework', arcade:'coursework',
+    optitrack:'coursework', isolation:'coursework', arcade:'coursework', sona:'coursework',
     globo:'real', 'top-living':'real', robopreneur:'real', djesthesia:'real', 'alma-de-maria':'real',
-    notecrafted:'personal', sona:'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
+    notecrafted:'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
   };
   var typeCopy = {
     en:{all:'All projects',coursework:'Coursework',real:'Real-world',personal:'Personal'},

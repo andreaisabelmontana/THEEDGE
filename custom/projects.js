@@ -271,7 +271,7 @@ window.EDGE_PROJECTS = [
     "date": "2025",
     "tagline": "Song mood predicted from audio, with a duplicate-data flaw found and fixed.",
     "label": "MACHINE LEARNING",
-    "track": "Personal",
+    "track": "Coursework",
     "categories": [
       "AI & ML"
     ],
