@@ -108,6 +108,8 @@ html .case-page :is(.pp-code-links,.pp-video) p a, html .case-page .pp-code-link
 .pp-flow.is-single .pp-fork::before { inset:3px 5px auto 4px; border:0; border-top:1.5px solid var(--theme-line-strong); border-radius:0; }
 .pp-flow.is-single .pp-fork::after { left:auto; right:6px; top:0; width:7px; height:7px; border:solid var(--theme-line-strong); border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
 .pp-screens.is-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+/* One wide drawing. On phones it keeps its size and slides sideways. */
+.pp-screens.is-board { grid-template-columns:minmax(0,1fr); }
 .pp-screens.is-contain a { aspect-ratio:var(--ratio,4/3); }
 .pp-screens.is-contain img { height:100%; object-fit:contain; }
 .pp-code.is-list { grid-template-columns:minmax(0,1fr); }
@@ -233,3 +235,7 @@ html:not([lang^=es]):not([lang^=de]) .sd-svg[lang=en], html[lang^=es] .sd-svg[la
 .pp-repo li a[data-file]:is(:hover,:focus-visible)::after { opacity:1; }
 .pp-repo li a[aria-current] { background:var(--theme-soft); box-shadow:inset 3px 0 0 var(--theme-accent); }
 @media(prefers-reduced-motion:reduce) { .pp-views .pp-snippet { transition:none; } }
+@media (max-width:760px) {
+  .pp-screens.is-board a { overflow-x:auto; }
+  .pp-screens.is-board img { width:1080px; max-width:none; }
+}
