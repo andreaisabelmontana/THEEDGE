@@ -1,4 +1,4 @@
-/* Books, films and albums on Contact. Sizes are in --u, so one value scales the covers. */
+/* Books, films, games and albums on Contact. Sizes are in --u, so one value scales the covers. */
 #favorites {
   --u: 1.1px;
   position: relative;
@@ -10,9 +10,6 @@
   padding: calc(var(--contact-star-blend) + clamp(0px, 1vw, 16px)) 0 calc(clamp(40px, 5vw, 76px) + var(--contact-star-overlap));
   overflow: hidden;
   background:
-    linear-gradient(transparent 72%, #0c1327 calc(100% - var(--contact-star-overlap))),
-    radial-gradient(ellipse 48% 46% at 3% 66%, #34318699, transparent 92%),
-    radial-gradient(ellipse 46% 50% at 98% 48%, #315e8b80, transparent 92%),
     linear-gradient(transparent, #0c1327 var(--contact-star-blend));
   color: #fff;
   text-align: center;
@@ -44,30 +41,38 @@
 }
 .fav-stars { height: 1200px; } /* fixed, so a change of view never redraws the sky */
 
-.fav-views {
-  display: inline-flex;
-  gap: 4px;
-  margin: 20px auto 0;
-  padding: 4px;
-  border: 1px solid #b9cdf24d;
-  border-radius: 12px;
-  background: #0c1327b3;
-}
+/* The same moving clouds as on Home and Projects (un-aura.css), spread around the covers. */
+.un-aura--covers { z-index: -1; opacity: .55; mix-blend-mode: screen; }
+.un-aura--covers > span::before { filter: blur(70px); }
+.un-aura--covers > :nth-child(1) { --t: 36%; --l: -9%; }
+.un-aura--covers > :nth-child(2) { --t: 58%; --l: 6%; }
+.un-aura--covers > :nth-child(3) { --t: 24%; --l: 17%; }
+.un-aura--covers > :nth-child(4) { --t: 60%; --l: 47%; }
+.un-aura--covers > :nth-child(5) { --t: 22%; --l: 66%; }
+.un-aura--covers > :nth-child(6) { --t: 44%; --l: 84%; }
+
+/* Three small constellations, one for each view. */
+.fav-views { display: inline-flex; gap: clamp(22px, 3vw, 44px); margin: 18px auto 0; }
 .fav-views button {
-  min-width: 78px;
-  height: 36px;
-  padding: 0 14px;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 64px;
+  padding: 6px 4px;
   border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #cfdcf8;
-  font: 600 14px/1 "Mona Sans Variable", system-ui, sans-serif;
+  background: none;
+  color: #b4c5ea;
+  font: 500 13px/1 "Mona Sans Variable", system-ui, sans-serif;
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
+  opacity: .72;
+  transition: opacity .25s ease, color .25s ease;
 }
-.fav-views button:hover { background: #24365f; color: #fff; }
-.fav-views button[aria-pressed="true"] { background: #3369e8; color: #fff; }
-.fav-views button:focus-visible { outline: 2px solid #dde7ff; outline-offset: 2px; }
+.fav-views svg { width: 46px; height: 30px; overflow: visible; fill: currentColor; transition: filter .25s ease, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.fav-views button:hover { opacity: 1; color: #fff; }
+.fav-views button:hover svg { transform: scale(1.1); }
+.fav-views button[aria-pressed="true"] { opacity: 1; color: #fff; }
+.fav-views button[aria-pressed="true"] svg { filter: drop-shadow(0 0 5px #8fb4ff); }
+.fav-views button:focus-visible { outline: 2px solid #dde7ff; outline-offset: 2px; border-radius: 8px; }
 
 .fav-stage {
   position: relative;
@@ -97,13 +102,12 @@
   cursor: pointer;
 }
 .fav-item.is-film { --d: calc(14 * var(--u)); }
+.fav-item.is-game { --h: calc(268 * var(--u)); --d: calc(16 * var(--u)); }
 .fav-item.is-album { --w: calc(230 * var(--u)); --h: calc(230 * var(--u)); --d: calc(6 * var(--u)); }
 .fav-box { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .fav-item.is-front .fav-box { transform: translateZ(50px); }
-.fav-item.is-front:hover .fav-box { transform: translateZ(80px) rotateY(26deg); }
-.fav-item:not(.is-book).is-front:hover .fav-box { transform: translateZ(80px) rotateY(-10deg); }
+.fav-item.is-front:hover .fav-box { transform: translateZ(80px) rotateY(-10deg); }
 .fav-stage[data-view="table"] .fav-item.is-front .fav-box { transform: translateZ(150px) rotateY(-9deg); }
-.fav-stage[data-view="table"] .fav-item.is-book.is-front .fav-box { transform: translateZ(150px) rotateY(20deg); }
 .fav-item:focus-visible { outline: none; }
 .fav-item:focus-visible .fav-front { outline: 3px solid #dde7ff; outline-offset: 5px; }
 
@@ -128,8 +132,54 @@
 .fav-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
 .is-book .fav-edge { background: repeating-linear-gradient(90deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
 .is-book :is(.fav-top, .fav-bottom) { background: repeating-linear-gradient(0deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
-.is-album .fav-spine, .is-film .fav-spine { font-size: 0; }
-/* Slides out of the cover in front: a record from its sleeve, a DVD from its case. */
+.is-album .fav-spine, :is(.is-film, .is-game) .fav-spine { font-size: 0; }
+
+/* Books. The cover and the pages hang on the spine, at the left. Near the visitor the book
+   opens a little: the cover lifts, the pages drop back and the loose ones between flutter. */
+.is-book .fav-box { --open: 0; }
+.is-book.is-open .fav-box { --open: 1; transform: rotateY(-6deg) rotateX(-5deg); }
+.is-book.is-open.is-front .fav-box { transform: translateZ(50px) rotateY(-9deg) rotateX(-6deg); }
+.is-book.is-open.is-front:hover .fav-box { --open: 1.7; transform: translateZ(80px) rotateY(-6deg) rotateX(-6deg); }
+.fav-stage[data-view="table"] .is-book.is-open.is-front .fav-box { transform: translateZ(150px) rotateY(-15deg) rotateX(-6deg); }
+.fav-lid, .fav-pages, .fav-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.fav-lid { transform: rotateY(calc(var(--open) * -15deg)); }
+.fav-pages { transform: rotateY(calc(var(--open) * 9deg)); }
+.fav-inside { inset: 0; background: #efe6d2; transform: translateZ(calc(var(--d) / 2 - .5px)) rotateY(180deg); }
+.fav-pages > :is(.fav-top, .fav-bottom, .fav-edge) { --p: calc(var(--d) * .62); }
+.fav-pages > .fav-edge { left: calc((var(--w) - var(--p)) / 2); top: calc(3 * var(--u)); bottom: calc(3 * var(--u)); width: var(--p); transform: translateZ(calc(var(--d) * -.17)) rotateY(90deg) translateZ(calc(var(--w) / 2 - 4 * var(--u))); }
+.fav-pages > :is(.fav-top, .fav-bottom) { right: calc(4 * var(--u)); top: calc((var(--h) - var(--p)) / 2); height: var(--p); }
+.fav-pages > .fav-top { transform: translateZ(calc(var(--d) * -.17)) rotateX(90deg) translateZ(calc(var(--h) / 2 - 3 * var(--u))); }
+.fav-pages > .fav-bottom { transform: translateZ(calc(var(--d) * -.17)) rotateX(-90deg) translateZ(calc(var(--h) / 2 - 3 * var(--u))); }
+.fav-page { inset: calc(3 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)) 0; background: linear-gradient(90deg, #cfc3a8, #f4ecdb 22%); transform: translateZ(calc(var(--d) * .14)); }
+/* Each loose page is two strips, so it bends while it moves. */
+.fav-leaf { display: none; top: calc(3 * var(--u)); bottom: calc(3 * var(--u)); }
+.is-open .fav-leaf { display: block; transform: translateZ(calc(var(--d) * var(--z))) rotateY(calc(var(--open) * var(--a))); animation: fav-flutter var(--s) ease-in-out var(--s-off) infinite alternate; }
+.fav-leaf::before, .fav-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: linear-gradient(90deg, #d5c9af, #f5eedd 40%);
+  transform-origin: 0 50%;
+}
+.fav-leaf::after { left: calc(50% - .5px); width: calc(50% - 5 * var(--u)); background: linear-gradient(90deg, #f5eedd, #fffaee); animation: fav-curl var(--s) ease-in-out var(--s-off) infinite alternate; }
+.fav-box > :nth-child(3) { --z: .17; --a: 5.5deg; --s: 2.6s; --s-off: -.4s; }
+.fav-box > :nth-child(4) { --z: .22; --a: 1deg; --s: 2.1s; --s-off: -1.3s; }
+.fav-box > :nth-child(5) { --z: .28; --a: -3.5deg; --s: 2.9s; --s-off: -2.2s; }
+.fav-box > :nth-child(6) { --z: .35; --a: -8deg; --s: 2.3s; --s-off: -.9s; }
+.fav-box > :nth-child(7) { --z: .42; --a: -11.5deg; --s: 3.2s; --s-off: -1.8s; }
+@keyframes fav-flutter { from { rotate: y -1.6deg; } to { rotate: y 1.8deg; } }
+@keyframes fav-curl { from { transform: rotateY(-9deg); } to { transform: rotateY(11deg); } }
+@starting-style {
+  .is-open .fav-leaf { transform: rotateY(0); }
+}
+/* Slides out of the cover in front: a record from its sleeve, a disc from its case. */
 .fav-disc {
   position: absolute;
   inset: 3%;
@@ -139,7 +189,7 @@
   transition: transform .7s cubic-bezier(.2, .7, .2, 1);
 }
 .fav-item.is-front .fav-disc { transform: translateX(34%); }
-.is-film .fav-disc {
+:is(.is-film, .is-game) .fav-disc {
   inset: 50% auto auto 5%;
   width: 90%;
   aspect-ratio: 1;
@@ -150,7 +200,7 @@
   -webkit-mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
   mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
 }
-.fav-item.is-film.is-front .fav-disc { transform: translateX(44%) rotate(75deg); }
+.fav-item:is(.is-film, .is-game).is-front .fav-disc { transform: translateX(44%) rotate(75deg); }
 
 .fav-caption { min-height: 60px; margin: 14px 20px 0; color: #b9cdf2; font-size: 15px; }
 .fav-caption a {
@@ -170,5 +220,6 @@
   .fav-stage { perspective: 1000px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fav-box, .fav-disc, .fav-stage, .fav-ring, .fav-views button { transition: none; }
+  .fav-box, .fav-disc, .fav-lid, .fav-pages, .fav-leaf, .fav-stage, .fav-ring, .fav-views :is(button, svg) { transition: none; }
+  .is-open .fav-leaf, .fav-leaf::after { animation: none; }
 }

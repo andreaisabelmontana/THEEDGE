@@ -1,11 +1,11 @@
-/* Books, films and albums on Contact, as 3D objects to drag or click, in three
-   views: a ring, a sphere and a flat table.
+/* Books, films, games and albums on Contact, as 3D objects to drag or click, in
+   three views: a ring, a sphere and a flat table.
    Ring layout, drag inertia and speed-driven spread are adapted from
    On-Scroll 3D Carousel by Codrops (MIT), github.com/codrops/3DCarousel.
    Licence: favorites-license.txt.
 
    To add something, add a line below, in the order it should appear:
-   [kind, title, author / director / artist, year, spine color, cover, link].
+   [kind, title, author / director / studio / artist, year, spine color, cover, link].
    Covers load from Apple and Wikipedia; if one fails, its title is shown on the spine color instead. */
 (function () {
   var root = document.querySelector('#favorites');
@@ -23,30 +23,36 @@
     ['film', 'Spirited Away', 'Hayao Miyazaki', 2001, '#7c3b34', wikiImage + 'd/db/Spirited_Away_Japanese_poster.png', wiki + 'Spirited_Away'],
     ['album', 'OK Computer', 'Radiohead', 1997, '#d1dde5', apple + 'Music116/v4/07/60/ba/0760ba0f-148c-b18f-d0ff-169ee96f3af5/634904078164.png/500x500bb.jpg', album + 'ok-computer/1097861387'],
     ['book', 'Just Kids', 'Patti Smith', 2010, '#3a3631', apple + 'Publication/91/bf/23/mzi.ensiwmrf.jpg/600x600bb.jpg', wiki + 'Just_Kids'],
-    ['film', 'Portrait of a Lady on Fire', 'Céline Sciamma', 2019, '#2c3b36', wikiImage + 'c/cb/Portrait_of_a_Lady_on_Fire.jpg', wiki + 'Portrait_of_a_Lady_on_Fire'],
+    ['game', 'The Last of Us Remastered', 'Naughty Dog', 2014, '#1c4ea1', wikiImage + '4/46/Video_Game_Cover_-_The_Last_of_Us.jpg', wiki + 'The_Last_of_Us'],
     ['album', 'So Tonight That I Might See', 'Mazzy Star', 1993, '#37304a', apple + 'Music116/v4/0f/03/ea/0f03ead1-d1eb-27fd-0734-b257b515692f/13UABIM59278.rgb.jpg/500x500bb.jpg', album + 'so-tonight-that-i-might-see/1440848808'],
-    ['film', 'Spider-Man: Into the Spider-Verse', 'Bob Persichetti, Peter Ramsey and Rodney Rothman', 2018, '#1b2748', wikiImage + 'f/fa/Spider-Man_Into_the_Spider-Verse_poster.png', wiki + 'Spider-Man:_Into_the_Spider-Verse'],
     ['book', 'This Is How You Lose the Time War', 'Amal El-Mohtar and Max Gladstone', 2019, '#8fb4bd', apple + 'Publication123/v4/fc/5d/d5/fc5dd585-bd79-d439-479e-12c4e638d41b/9781534431010.jpg/600x600bb.jpg', wiki + 'This_Is_How_You_Lose_the_Time_War'],
+    ['film', 'Portrait of a Lady on Fire', 'Céline Sciamma', 2019, '#2c3b36', wikiImage + 'c/cb/Portrait_of_a_Lady_on_Fire.jpg', wiki + 'Portrait_of_a_Lady_on_Fire'],
     ['album', 'Un Verano Sin Ti', 'Bad Bunny', 2022, '#d9744f', apple + 'Music112/v4/3e/04/eb/3e04ebf6-370f-f59d-ec84-2c2643db92f1/196626945068.jpg/500x500bb.jpg', album + 'un-verano-sin-ti/1622045624'],
-    ['film', 'WALL-E', 'Andrew Stanton', 2008, '#4a3423', wikiImage + '4/4c/WALL-E_poster.jpg', wiki + 'WALL-E'],
+    ['book', 'How to Speak Machine', 'John Maeda', 2019, '#2c2d3f', apple + 'Publication123/v4/9e/ae/a3/9eaea3e7-b380-1963-a8cc-cdcf6344e61e/9780399564437.d.jpg/600x600bb.jpg', 'https://howtospeakmachine.com/'],
+    ['film', 'Spider-Man: Into the Spider-Verse', 'Bob Persichetti, Peter Ramsey and Rodney Rothman', 2018, '#1b2748', wikiImage + 'f/fa/Spider-Man_Into_the_Spider-Verse_poster.png', wiki + 'Spider-Man:_Into_the_Spider-Verse'],
     ['album', 'Random Access Memories', 'Daft Punk', 2013, '#17191a', apple + 'Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/500x500bb.jpg', album + 'random-access-memories/617154241'],
     ['book', 'The Wild Robot', 'Peter Brown', 2016, '#39543f', apple + 'Publication123/v4/4a/b6/5c/4ab65c7a-613a-2a27-4a80-704e227411ca/9780316382014.jpg/600x600bb.jpg', wiki + 'The_Wild_Robot'],
+    ['film', 'Finding Nemo', 'Andrew Stanton', 2003, '#16507a', wikiImage + '2/29/Finding_Nemo.jpg', wiki + 'Finding_Nemo'],
     ['album', 'songs', 'Adrianne Lenker', 2020, '#b9a183', apple + 'Music125/v4/70/f0/a6/70f0a6a5-cd71-9da2-174b-41927d331cdd/cover.jpg/500x500bb.jpg', album + 'songs/1526437437'],
-    ['film', 'Bend It Like Beckham', 'Gurinder Chadha', 2002, '#a33a2c', wikiImage + '1/1c/Bend_It_Like_Beckham_movie.jpg', wiki + 'Bend_It_Like_Beckham'],
-    ['album', 'The Rise and Fall of a Midwest Princess', 'Chappell Roan', 2023, '#8f2f4d', apple + 'Music126/v4/42/a0/c5/42a0c5e6-6b98-f1f9-7d6b-6d6c61aba562/23UMGIM84225.rgb.jpg/500x500bb.jpg', album + 'the-rise-and-fall-of-a-midwest-princess/1707412988'],
     ['book', 'How Not to Be Wrong', 'Jordan Ellenberg', 2014, '#c9c4b8', apple + 'Publication30/v4/cf/2c/12/cf2c12d2-f82b-4239-32d2-c29df7e1aa42/9780698163843.jpg/600x600bb.jpg', wiki + 'How_Not_to_Be_Wrong'],
     ['film', 'How to Train Your Dragon', 'Dean DeBlois and Chris Sanders', 2010, '#25364d', wikiImage + '9/99/How_to_Train_Your_Dragon_Poster.jpg', wiki + 'How_to_Train_Your_Dragon_(2010_film)'],
-    ['album', 'Currents', 'Tame Impala', 2015, '#5b3b78', apple + 'Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/500x500bb.jpg', album + 'currents/1440838039'],
-    ['film', 'Monsters, Inc.', 'Pete Docter', 2001, '#2f6b86', wikiImage + '6/63/Monsters_Inc.JPG', wiki + 'Monsters,_Inc.'],
+    ['album', 'The Rise and Fall of a Midwest Princess', 'Chappell Roan', 2023, '#8f2f4d', apple + 'Music126/v4/42/a0/c5/42a0c5e6-6b98-f1f9-7d6b-6d6c61aba562/23UMGIM84225.rgb.jpg/500x500bb.jpg', album + 'the-rise-and-fall-of-a-midwest-princess/1707412988'],
     ['book', 'The Seven Husbands of Evelyn Hugo', 'Taylor Jenkins Reid', 2017, '#14534a', apple + 'Publication126/v4/1e/f4/8b/1ef48b3d-5a62-27a5-2853-0ed8dffe46d4/9781501139246.jpg/600x600bb.jpg', wiki + 'The_Seven_Husbands_of_Evelyn_Hugo'],
-    ['album', 'you seem pretty sad for a girl so in love', 'Olivia Rodrigo', 2026, '#84a0ac', apple + 'Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/500x500bb.jpg', album + 'you-seem-pretty-sad-for-a-girl-so-in-love/6779097512'],
-    ['film', 'Black Swan', 'Darren Aronofsky', 2010, '#1d1b1c', wikiImage + '6/68/Black_Swan_poster.jpg', wiki + 'Black_Swan_(film)'],
+    ['film', 'Bend It Like Beckham', 'Gurinder Chadha', 2002, '#a33a2c', wikiImage + '1/1c/Bend_It_Like_Beckham_movie.jpg', wiki + 'Bend_It_Like_Beckham'],
+    ['album', 'Dónde están los ladrones?', 'Shakira', 1998, '#8c3a58', apple + 'Music115/v4/e5/6d/96/e56d9688-0239-7c8f-f907-7614c0f9860b/mzi.uffuznlo.jpg/500x500bb.jpg', album + 'dónde-están-los-ladrones/192682818'],
+    ['book', 'The Lightning Thief', 'Rick Riordan', 2005, '#1d5f61', apple + 'Publication211/v4/1c/7a/e6/1c7ae68e-a0c7-5a15-0250-8ea580fb7dc9/1056002676.jpg/600x600bb.jpg', wiki + 'The_Lightning_Thief'],
+    ['film', 'The Body', 'Quinn Shephard', 2026, '#3b1a20', wikiImage + '0/00/The_Body_Final_Poster.png', wiki + 'The_Body_(TV_series)'],
+    ['album', 'How to Save a Life', 'The Fray', 2005, '#4a2f20', apple + 'Music124/v4/1a/6c/0f/1a6c0f8b-0156-3428-93af-fae481fac7d9/dj.jmgcmbga.jpg/500x500bb.jpg', album + 'how-to-save-a-life/385629502'],
     ['book', 'From the Mixed-Up Files of Mrs. Basil E. Frankweiler', 'E. L. Konigsburg', 1967, '#8d1a1f', apple + 'Publication118/v4/73/4d/fc/734dfc8a-3714-694f-7334-a8c97fd4bedb/9781442431263.jpg/600x600bb.jpg', wiki + 'From_the_Mixed-Up_Files_of_Mrs._Basil_E._Frankweiler'],
-    ['album', 'att.', 'Young Miko', 2024, '#3b3440', wikiImage + 'e/e6/Att._%28album%29.jpg', wiki + 'Att._(album)'],
-    ['film', 'Little Einsteins', 'Disney', 2005, '#d8262c', apple + 'Video111/v4/9f/bf/e7/9fbfe7a7-bf45-0b61-b8c3-d35767c9b527/mzl.koloplcj.lsr/600x600bb.jpg', wiki + 'Little_Einsteins'],
+    ['film', 'Mamma Mia!', 'Phyllida Lloyd', 2008, '#1f6fae', wikiImage + '9/95/Mamma_Mia_%282008%29_US_poster.jpg', wiki + 'Mamma_Mia!_(film)'],
+    ['album', 'you seem pretty sad for a girl so in love', 'Olivia Rodrigo', 2026, '#84a0ac', apple + 'Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/500x500bb.jpg', album + 'you-seem-pretty-sad-for-a-girl-so-in-love/6779097512'],
     ['book', 'Steal Like an Artist', 'Austin Kleon', 2012, '#17171a', apple + 'Publication122/v4/6c/8f/70/6c8f709c-47bc-d570-af3f-cb3eef8a5b1b/9780761171256.jpg/600x600bb.jpg', wiki + 'Steal_Like_an_Artist'],
-    ['film', 'Finding Nemo', 'Andrew Stanton', 2003, '#16507a', wikiImage + '2/29/Finding_Nemo.jpg', wiki + 'Finding_Nemo'],
-    ['album', 'thank u, next', 'Ariana Grande', 2019, '#ab93a0', apple + 'Music115/v4/bb/69/07/bb6907de-8ad4-970b-3311-121320e1bf9c/19UMGIM03691.rgb.jpg/500x500bb.jpg', album + 'thank-u-next/1450333975']
+    ['game', 'Super Mario Galaxy', 'Nintendo', 2007, '#e9edf4', wikiImage + '7/76/SuperMarioGalaxy.jpg', wiki + 'Super_Mario_Galaxy'],
+    ['album', 'Blonde', 'Frank Ocean', 2016, '#e4e2dc', apple + 'Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/500x500bb.jpg', album + 'blonde/1146195596'],
+    ['book', 'Beautiful World, Where Are You', 'Sally Rooney', 2021, '#2f6fb3', apple + 'Publication116/v4/91/81/1e/91811e3a-772e-11d7-2668-4e88774d38d3/9780374602611.jpg/600x600bb.jpg', wiki + 'Beautiful_World,_Where_Are_You'],
+    ['film', 'Legally Blonde', 'Robert Luketic', 2001, '#c9578c', wikiImage + 'b/be/Legally_Blonde_film_poster.png', wiki + 'Legally_Blonde'],
+    ['album', 'Sweetener', 'Ariana Grande', 2018, '#c9b7a6', apple + 'Music125/v4/70/53/76/705376dc-d0dc-6945-7fb2-415038e3aafa/18UMGIM36925.rgb.jpg/500x500bb.jpg', album + 'sweetener/1399202900'],
+    ['film', 'Avatar: The Last Airbender', 'Michael Dante DiMartino and Bryan Konietzko', 2005, '#7a3b1e', wikiImage + '9/9b/Avatar-_The_Last_Airbender_Book_1_DVD.jpg', wiki + 'Avatar:_The_Last_Airbender']
   ];
 
   var stage = root.querySelector('[data-fav-stage]');
@@ -61,7 +67,7 @@
   var pitch = rest, pitchTarget = null; // how far the sphere is tipped
   var size = {}, spots = [], cells = [];
   var shown = [], from = null, morph = 1; // a change of view blends from what was on screen
-  var drag = null, suppressClick = false, hovering = false, onScreen = false, frame = 0, last = 0;
+  var drag = null, suppressClick = false, hovered = null, holdUntil = 0, onScreen = false, frame = 0, last = 0;
 
   function element(className, text) {
     var node = document.createElement('div');
@@ -74,16 +80,26 @@
     node.setAttribute('role', 'button');
     node.setAttribute('aria-label', entry[1] + ', ' + entry[2]);
     node.style.setProperty('--spine', entry[4]);
-    if (entry[0] !== 'book') box.append(element('fav-disc')); // a record, or a film's DVD
-    ['back', 'top', 'bottom', 'edge', 'spine', 'front'].forEach(function (side) {
-      box.append(element('fav-face fav-' + side, side === 'spine' || side === 'front' ? entry[1] : ''));
-    });
+    function face(side) { return element('fav-face fav-' + side, side === 'spine' || side === 'front' ? entry[1] : ''); }
+    var lid = entry[0] === 'book' ? element('fav-lid') : box;
+    if (lid !== box) {
+      // A book stands slightly open: pages on the back cover, loose ones, then the front cover.
+      var pages = element('fav-pages');
+      pages.append.apply(pages, ['back', 'top', 'bottom', 'edge', 'page'].map(face));
+      box.append(face('spine'), pages);
+      for (var leaf = 0; leaf < 5; leaf++) box.append(element('fav-leaf'));
+      lid.append(face('inside'), face('front'));
+      box.append(lid);
+    } else {
+      box.append(element('fav-disc')); // a record, or the disc of a film or game
+      box.append.apply(box, ['back', 'top', 'bottom', 'edge', 'spine', 'front'].map(face));
+    }
     cover.alt = '';
     cover.draggable = false;
     cover.referrerPolicy = 'no-referrer';
     cover.addEventListener('error', function () { cover.remove(); });
     cover.dataset.src = entry[5];
-    box.lastChild.append(cover);
+    lid.lastChild.append(cover);
     node.append(box);
     node.addEventListener('click', function () { if (!suppressClick) turnTo(index); });
     return node;
@@ -104,21 +120,25 @@
       start = end;
     });
   })();
-  // One line each for books, films and albums; two on narrow screens.
+  // One line each for books, films with games, and albums; two on narrow screens.
+  // Every line is as wide as the longest one, so both edges stay straight.
   function layTable(width, unit) {
     var lines = width < 1000 ? 2 : 1, gap = width < 620 ? 8 : 14, rows = [], y = 0;
-    ['book', 'film', 'album'].forEach(function (kind) {
-      var all = favorites.map(function (entry, i) { return i; }).filter(function (i) { return favorites[i][0] === kind; });
-      var length = Math.ceil(all.length / lines);
-      while (all.length) rows.push({ kind: kind, list: all.splice(0, length) });
+    [['book'], ['film', 'game'], ['album']].forEach(function (kinds) {
+      var list = [];
+      kinds.forEach(function (kind) {
+        favorites.forEach(function (entry, i) { if (entry[0] === kind) list.push(i); });
+      });
+      var length = Math.ceil(list.length / lines);
+      while (list.length) rows.push({ square: kinds[0] === 'album', list: list.splice(0, length) });
     });
-    var widest = Math.max.apply(null, rows.map(function (row) { return row.list.length; }));
-    var scale = Math.min(lines === 1 ? .5 : .42, (width - (width < 620 ? 32 : 96) - (widest - 1) * gap) / (widest * 200 * unit));
-    var cell = 200 * unit * scale;
+    var most = Math.max.apply(null, rows.map(function (row) { return row.list.length; }));
+    var full = Math.min(width - (width < 620 ? 32 : 96), most * 200 * unit * (lines === 1 ? .5 : .42) + (most - 1) * gap);
     rows.forEach(function (row) {
-      var height = row.kind === 'album' ? cell : cell * 1.5;
+      var cell = (full - (row.list.length - 1) * gap) / row.list.length, height = row.square ? cell : cell * 1.5;
+      var scale = cell / (200 * unit) / (row.square ? 1.15 : 1);
       row.list.forEach(function (i, place) {
-        cells[i] = { x: (place - (row.list.length - 1) / 2) * (cell + gap), y: y + height / 2, s: row.kind === 'album' ? scale / 1.15 : scale };
+        cells[i] = { x: place * (cell + gap) + (cell - full) / 2, y: y + height / 2, s: scale };
       });
       y += height + gap * 1.6;
     });
@@ -189,6 +209,7 @@
       node.style.transform = 'translate3d(' + pose.x.toFixed(1) + 'px,' + pose.y.toFixed(1) + 'px,' + pose.z.toFixed(1) + 'px) rotateY(' +
         pose.ry.toFixed(2) + 'deg) rotateX(' + pose.rx.toFixed(2) + 'deg) scale3d(' + [pose.s, pose.s, pose.s].map(function (s) { return s.toFixed(4); }) + ')';
       node.style.setProperty('--dim', (.36 * (1 - pose.facing)).toFixed(3));
+      if (favorites[i][0] === 'book') node.classList.toggle('is-open', view === 'table' ? i === front : pose.facing > .7);
     });
     if (front < 0 || (view !== 'table' && morph === 1)) describe(nearest);
   }
@@ -199,13 +220,15 @@
     last = time;
     if (morph < 1) morph = Math.min(1, morph + dt / 1.2);
     if (!drag && view !== 'table') {
-      // After a drag, coast down to a slow turn; hold still under the pointer or focus.
-      var still = hovering || reducedMotion.matches || root.querySelector('.fav-item:focus-visible');
+      // After a drag, coast down to a slow turn. Hold still on keyboard focus, for a few
+      // seconds after a click, and in the ring while the pointer is on the front cover.
+      var still = reducedMotion.matches || time < holdUntil || root.querySelector('.fav-item:focus-visible') ||
+        (view === 'ring' && hovered && hovered === items[front]);
       if (target !== null) {
         speed = (target - spin[view]) * 5;
         if (Math.abs(target - spin[view]) < .02 || reducedMotion.matches) { spin[view] = target; speed = 0; target = null; }
       } else {
-        speed += ((still ? 0 : view === 'ring' ? -2.5 : -7) - speed) * Math.min(1, dt * 2.2);
+        speed += ((still ? 0 : view === 'ring' ? -2.5 : -10) - speed) * Math.min(1, dt * 2.2);
         if (!still) pitchTarget = rest;
       }
       spin[view] += speed * dt;
@@ -216,7 +239,8 @@
   }
   function wake() { if (!frame) frame = requestAnimationFrame(tick); }
   function turnTo(index) {
-    if (view === 'table') { describe(index); return; }
+    if (view === 'table') { describe(index); render(last); return; }
+    holdUntil = performance.now() + 7000;
     target = spin[view] + wrap((view === 'ring' ? -index * step : -spots[index].lon) - spin[view]);
     pitchTarget = -spots[index].lat;
     wake();
@@ -227,7 +251,7 @@
     from.base = shown.base;
     morph = reducedMotion.matches ? 1 : 0;
     view = next;
-    speed = 0;
+    speed = holdUntil = 0;
     target = pitchTarget = null;
     // The cover in front stays in front.
     if (view === 'ring') spin.ring = -front * step;
@@ -273,12 +297,12 @@
   // On window: the stage only captures the pointer once a drag starts.
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  stage.addEventListener('pointerenter', function (event) { hovering = event.pointerType === 'mouse'; });
-  stage.addEventListener('pointerleave', function () { hovering = false; });
-  // The table lies still, so there the cover under the mouse is the one described.
-  scene.addEventListener('pointerover', function (event) {
-    if (view === 'table' && event.pointerType === 'mouse') describe(items.indexOf(event.target.closest('.fav-item')));
+  stage.addEventListener('pointerover', function (event) {
+    hovered = event.pointerType === 'mouse' ? event.target.closest('.fav-item') : null;
+    // The table lies still, so there the cover under the mouse is the one described.
+    if (view === 'table' && hovered) { describe(items.indexOf(hovered)); render(last); }
   });
+  stage.addEventListener('pointerleave', function () { hovered = null; });
   scene.addEventListener('keydown', function (event) {
     var move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     var current = items.indexOf(event.target);
