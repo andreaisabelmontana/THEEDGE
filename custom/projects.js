@@ -454,7 +454,7 @@ window.EDGE_PROJECTS = [
       "de": "Prüft, ob ein besserer Pflegedienstplan Wartezeiten in der Notaufnahme ohne mehr Personal senken kann."
     },
     "caseStudy": "./er-flow/",
-    "cover": "../custom/project-previews/er-flow.svg",
+    "cover": "../custom/project-previews/er-flow.webp",
     "typeLabels": {
       "en": "Simulation",
       "es": "Simulación",
@@ -492,7 +492,7 @@ window.EDGE_PROJECTS = [
       "de": "Findet das Rohr, auf das eine Stadt am wenigsten verzichten kann, auf einer Karte zum Kaputtmachen."
     },
     "caseStudy": "./weak-link/",
-    "cover": "../custom/project-previews/weak-link.svg",
+    "cover": "../custom/project-previews/weak-link.webp",
     "typeLabels": {
       "en": "Graph algorithms",
       "es": "Algoritmos de grafos",
