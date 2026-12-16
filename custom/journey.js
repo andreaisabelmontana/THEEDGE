@@ -28,7 +28,10 @@
   var caption = document.querySelector('#journey .am-globe-instruction');
   var active = 0, language = 0, visible = true, ready = false, frameID = 0;
   var radians = Math.PI / 180;
-  var rotation = { x: entries[active].lat * radians, y: -entries[active].lon * radians };
+  // On wide screens only the top of the globe shows, so places sit above its centre.
+  var horizon = window.matchMedia('(min-width: 1100px)');
+  function tilt(index) { return entries[index].lat * radians - (horizon.matches ? 0.52 : 0); }
+  var rotation = { x: tilt(active), y: -entries[active].lon * radians };
   var target = { x: rotation.x, y: rotation.y };
   var renderer, scene, camera, world, earth, pins = [], raycaster, pointer;
   var fallbackContext, fallbackPixels, fallbackWidth, fallbackHeight, fallbackHeights;
@@ -239,7 +242,7 @@
     active = index;
     contextOnly = false;
     reflectSelection();
-    target.x = entries[index].lat * radians;
+    target.x = tilt(index);
     var longitude = -entries[index].lon * radians;
     target.y = rotation.y + Math.atan2(Math.sin(longitude - rotation.y), Math.cos(longitude - rotation.y));
     if (motion.matches || fallbackContext) {
@@ -386,6 +389,7 @@
     if (visible) invalidate();
   }, { rootMargin: '100px' }).observe(canvas.parentNode);
   document.addEventListener('visibilitychange', invalidate);
+  horizon.addEventListener('change', function () { select(active); });
   motion.addEventListener('change', function () {
     // Settle the current interaction, retaining its city or neutral context.
     if (motion.matches) { rotation.x = target.x; rotation.y = target.y; }

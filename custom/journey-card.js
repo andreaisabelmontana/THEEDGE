@@ -24,7 +24,9 @@
       src: previews + 'djesthesia-preview.mp4', poster: previews + 'djesthesia-preview.webp',
       href: root + 'online/djesthesia/', label: ['DJESTHESIA demo', 'Demo de DJESTHESIA', 'DJESTHESIA-Demo']
     }] },
-    'ai-markets': { org: 'IE AI Global Markets', logo: logos + 'ie-university-symbol.svg', bannerLogo: logos + 'ie-university-white.svg' },
+    'ai-markets': { org: 'IE AI Global Markets', logo: logos + 'ie-university-symbol.svg', media: [{
+      poster: root + 'custom/leadership/ie-mascot.webp', label: ['With the IE mascot, 2024', 'Con la mascota de IE, 2024', 'Mit dem IE-Maskottchen, 2024']
+    }] },
     'top-living': { org: 'Top Living Inmobiliaria', logo: logos + 'top-living-dark.png', media: [{
       src: previews + 'top-living-preview.mp4', poster: previews + 'top-living-preview.webp',
       href: root + 'online/top-living/', label: ['Top Living website', 'Sitio web de Top Living', 'Website von Top Living']
