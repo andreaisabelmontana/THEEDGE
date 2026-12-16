@@ -93,6 +93,15 @@
   .experience-page .am-journey-current strong { font-size: 15px; }
 }
 
+/* Earth in a small night sky. */
+.experience-page #journey.am-journey-companion {
+  --globe-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260' fill='%23e8efff'%3E%3Ccircle cx='242' cy='132' r='0.5' fill-opacity='0.8'/%3E%3Ccircle cx='327' cy='205' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='420' cy='180' r='1.0' fill-opacity='0.8'/%3E%3Ccircle cx='339' cy='160' r='1.2' fill-opacity='1.0'/%3E%3Ccircle cx='33' cy='51' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='229' cy='218' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='344' cy='119' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='436' cy='183' r='0.7' fill-opacity='0.8'/%3E%3Ccircle cx='38' cy='198' r='0.4' fill-opacity='0.5'/%3E%3Ccircle cx='496' cy='219' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='245' cy='253' r='0.9' fill-opacity='1.0'/%3E%3Ccircle cx='404' cy='71' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='393' cy='32' r='1.0' fill-opacity='1.0'/%3E%3Ccircle cx='413' cy='47' r='0.4' fill-opacity='0.4'/%3E%3Ccircle cx='380' cy='36' r='0.5' fill-opacity='0.4'/%3E%3Ccircle cx='112' cy='71' r='0.4' fill-opacity='0.5'/%3E%3Ccircle cx='459' cy='56' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='54' cy='255' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='172' cy='78' r='0.4' fill-opacity='0.7'/%3E%3Ccircle cx='127' cy='156' r='0.9' fill-opacity='0.9'/%3E%3Ccircle cx='252' cy='149' r='0.5' fill-opacity='0.8'/%3E%3Ccircle cx='471' cy='211' r='0.4' fill-opacity='0.4'/%3E%3Ccircle cx='487' cy='52' r='0.4' fill-opacity='0.7'/%3E%3Ccircle cx='219' cy='29' r='0.7' fill-opacity='0.6'/%3E%3Ccircle cx='366' cy='68' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='93' cy='186' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='442' cy='159' r='0.9' fill-opacity='0.9'/%3E%3Ccircle cx='11' cy='71' r='0.7' fill-opacity='0.4'/%3E%3Ccircle cx='192' cy='148' r='0.4' fill-opacity='0.4'/%3E%3Ccircle cx='508' cy='170' r='1.0' fill-opacity='1.0'/%3E%3Ccircle cx='20' cy='7' r='0.6' fill-opacity='0.4'/%3E%3Ccircle cx='13' cy='165' r='0.6' fill-opacity='0.8'/%3E%3Ccircle cx='518' cy='21' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='382' cy='182' r='0.6' fill-opacity='0.8'/%3E%3Ccircle cx='356' cy='233' r='0.7' fill-opacity='0.5'/%3E%3Ccircle cx='448' cy='149' r='0.5' fill-opacity='0.7'/%3E%3Ccircle cx='316' cy='23' r='0.5' fill-opacity='0.6'/%3E%3Ccircle cx='378' cy='101' r='0.7' fill-opacity='0.7'/%3E%3Ccircle cx='435' cy='23' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='250' cy='61' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='477' cy='67' r='0.5' fill-opacity='0.6'/%3E%3Ccircle cx='107' cy='45' r='1.0' fill-opacity='0.9'/%3E%3Ccircle cx='462' cy='86' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='418' cy='236' r='0.4' fill-opacity='0.5'/%3E%3Ccircle cx='165' cy='37' r='0.5' fill-opacity='0.6'/%3E%3Ccircle cx='369' cy='245' r='0.6' fill-opacity='0.7'/%3E%3Ccircle cx='144' cy='57' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='165' cy='217' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='18' cy='225' r='0.5' fill-opacity='0.4'/%3E%3Ccircle cx='161' cy='205' r='1.1' fill-opacity='0.9'/%3E%3Ccircle cx='15' cy='214' r='0.9' fill-opacity='0.9'/%3E%3Ccircle cx='327' cy='116' r='0.4' fill-opacity='0.4'/%3E%3Ccircle cx='497' cy='177' r='0.6' fill-opacity='0.7'/%3E%3Ccircle cx='8' cy='123' r='0.5' fill-opacity='0.4'/%3E%3Ccircle cx='180' cy='181' r='0.4' fill-opacity='0.5'/%3E%3Ccircle cx='205' cy='205' r='0.6' fill-opacity='0.7'/%3E%3Ccircle cx='375' cy='35' r='0.4' fill-opacity='0.8'/%3E%3Ccircle cx='196' cy='148' r='0.6' fill-opacity='0.8'/%3E%3Ccircle cx='241' cy='169' r='0.6' fill-opacity='0.8'/%3E%3Ccircle cx='333' cy='186' r='0.6' fill-opacity='0.7'/%3E%3Ccircle cx='506' cy='139' r='0.7' fill-opacity='0.8'/%3E%3Ccircle cx='444' cy='91' r='0.5' fill-opacity='0.8'/%3E%3Ccircle cx='398' cy='127' r='1.0' fill-opacity='0.9'/%3E%3Ccircle cx='415' cy='46' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='79' cy='134' r='0.6' fill-opacity='0.4'/%3E%3Ccircle cx='490' cy='128' r='0.6' fill-opacity='0.7'/%3E%3Ccircle cx='274' cy='76' r='0.4' fill-opacity='0.4'/%3E%3Ccircle cx='437' cy='145' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='467' cy='55' r='0.5' fill-opacity='0.7'/%3E%3Ccircle cx='298' cy='53' r='0.7' fill-opacity='0.6'/%3E%3Ccircle cx='16' cy='250' r='0.5' fill-opacity='0.6'/%3E%3Ccircle cx='292' cy='128' r='0.5' fill-opacity='0.7'/%3E%3Ccircle cx='216' cy='247' r='0.4' fill-opacity='0.6'/%3E%3Ccircle cx='68' cy='113' r='0.4' fill-opacity='0.6'/%3E%3C/svg%3E") center / 520px 260px,
+    radial-gradient(ellipse 80% 90% at 50% 120%, #1a2f6b, transparent 75%) #080d1f;
+}
+@media (max-width: 1099px) {
+  .experience-page #journey #am-globe { border-radius: 14px; background: var(--globe-sky); }
+}
+
 /* Profile card for the role in view. The banner needs the sticky desktop
    column, since narrower layouts scroll the card away from the roles. */
 .experience-page .am-profile-card {
@@ -159,7 +168,7 @@
     border: 1px solid var(--theme-line, var(--career-line));
     border-top: 0;
     border-radius: 0 0 12px 12px;
-    background: linear-gradient(var(--theme-bg, #fff), #dbe7ff);
+    background: var(--globe-sky);
   }
   .experience-page #journey #am-globe {
     width: auto;
@@ -174,6 +183,7 @@
     margin: 0;
     line-height: 1.2;
   }
+  html[data-theme] .experience-page #journey.am-journey-companion .am-globe-caption a { color: #b9cbf5; }
   .experience-page .am-profile-banner {
     display: block;
     position: relative;

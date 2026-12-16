@@ -6,29 +6,31 @@
   var canvas = document.getElementById('am-globe');
   if (!canvas) return;
 
+  // view: where the globe turns to, so that the route to the next city stays in sight.
   var entries = [
     { id: 'bogota', city: ['Bogotá', 'Bogotá', 'Bogotá'], country: ['Colombia', 'Colombia', 'Kolumbien'],
       detail: ['Alcaldía Mayor de Bogotá, Top Living Inmobiliaria and Colegio Nueva Granada', 'Alcaldía Mayor de Bogotá, Top Living Inmobiliaria y Colegio Nueva Granada', 'Alcaldía Mayor de Bogotá, Top Living Inmobiliaria und Colegio Nueva Granada'],
-      when: ['', '', ''], lat: 4.652, lon: -74.055 },
+      when: ['', '', ''], lat: 4.652, lon: -74.055, view: [13, -50] },
     { id: 'dublin', city: ['Dublin', 'Dublín', 'Dublin'], country: ['Ireland', 'Irlanda', 'Irland'],
       detail: ['Trinity College Dublin, first year of the degree', 'Trinity College Dublin, primer año del grado', 'Trinity College Dublin, erstes Studienjahr'],
-      when: ['2022 to 2023', '2022 a 2023', '2022 bis 2023'], lat: 53.3438, lon: -6.2546 },
+      when: ['2022 to 2023', '2022 a 2023', '2022 bis 2023'], lat: 53.3438, lon: -6.2546, view: [38, -22] },
     // Approximate old-town coordinates: https://whc.unesco.org/en/list/311/.
     // The first-year campus comes from Andrea; no transition date is inferred.
     { id: 'segovia', city: ['Segovia', 'Segovia', 'Segovia'], country: ['Spain', 'España', 'Spanien'],
       detail: ['IE University · first year', 'IE University · primer año', 'IE University · erstes Jahr'],
-      when: ['', '', ''], lat: 40.94847, lon: -4.11675 },
+      when: ['', '', ''], lat: 40.94847, lon: -4.11675, view: [32, -20] },
     { id: 'madrid', city: ['Madrid', 'Madrid', 'Madrid'], country: ['Spain', 'España', 'Spanien'],
       detail: ['IE University, IEX Labs and IE AI Global Markets', 'IE University, IEX Labs e IE AI Global Markets', 'IE University, IEX Labs und IE AI Global Markets'],
-      when: ['', '', ''], lat: 40.4168, lon: -3.7038 }
+      when: ['', '', ''], lat: 40.4168, lon: -3.7038, view: [32, -20] }
   ];
   var root = window.__SITE_ROOT || '';
   var textureURL = root + '/custom/journey-assets/earth-blue-marble.webp';
+  var cloudsURL = root + '/custom/journey-assets/clouds.webp';
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var caption = document.querySelector('#journey .am-globe-instruction');
   var active = 0, language = 0, visible = true, ready = false, frameID = 0;
   var radians = Math.PI / 180;
-  var rotation = { x: entries[active].lat * radians, y: -entries[active].lon * radians };
+  var rotation = { x: entries[active].view[0] * radians, y: -entries[active].view[1] * radians };
   var target = { x: rotation.x, y: rotation.y };
   var renderer, scene, camera, world, earth, pins = [], raycaster, pointer;
   var fallbackContext, fallbackPixels, fallbackWidth, fallbackHeight, fallbackHeights;
@@ -147,10 +149,11 @@
   Array.from(companion.children).forEach(function (child) { companionResize.observe(child); });
 
 
-  // Land keeps the colours of the NASA photo; the sea, almost black there, gets a clear blue.
+  // Land keeps the colours of the NASA photo; the sea, almost black there, gets a deep blue.
   // Relief below is derived from image luminance, not an elevation measurement.
   var surfaceLuma = [0.2126, 0.7152, 0.0722];
-  var surfaceLighting = { ambient: 0.7, directional: 0.65 };
+  var sunDirection = [-0.62, 0.46, 0.64];
+  var surfacePalette = { ocean: [0.008, 0.034, 0.098], shallows: [0.016, 0.105, 0.175] };
   function srgbToLinear(value) {
     return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
   }
@@ -158,13 +161,6 @@
     value = Math.max(0, Math.min(1, value));
     return value <= 0.0031308 ? value * 12.92 : 1.055 * Math.pow(value, 1 / 2.4) - 0.055;
   }
-  var surfacePalette = { ocean: 0x1b4a8c, oceanLight: 0x3f86cf };
-  Object.keys(surfacePalette).forEach(function (key) {
-    var hex = surfacePalette[key];
-    surfacePalette[key] = [hex >> 16 & 255, hex >> 8 & 255, hex & 255].map(function (channel) {
-      return srgbToLinear(channel / 255);
-    });
-  });
   var surfaceLinearLookup = Array.from({ length: 256 }, function (_, channel) {
     return srgbToLinear(channel / 255);
   });
@@ -172,30 +168,42 @@
     var amount = Math.max(0, Math.min(1, (value - low) / (high - low)));
     return amount * amount * (3 - 2 * amount);
   }
+  var earthVertexShader = 'varying vec2 at; varying vec3 n; varying vec3 v; void main(){at=uv;vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=-p.xyz;gl_Position=projectionMatrix*p;}';
   function earthSurfaceShader() {
-    function number(value) { return value.toFixed(9); }
-    function color(key) { return 'vec3(' + surfacePalette[key].map(number).join(',') + ')'; }
-    return 'uniform vec2 journeyTexelStep;\n' +
-      'float journeyHeight(vec3 texel) { return sqrt(clamp(dot(texel, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0)); }\n' +
-      'vec3 journeySurface(vec3 texel, vec3 litSurface, vec4 neighbors) {\n' +
-      'float luminance = clamp(dot(texel, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);\n' +
-      'float warm = (max(texel.r, texel.g) - texel.b) / max(max(max(texel.r, texel.g), texel.b), 0.0001);\n' +
-      // Neutral snow/ice is land; saturated cyan shallows must stay ocean.
-      'float neutral = min(min(texel.r, texel.g), texel.b) / max(max(max(texel.r, texel.g), texel.b), 0.0001);\n' +
-      'float ice = smoothstep(0.08, 0.30, luminance) * smoothstep(0.25, 0.60, neutral);\n' +
-      'float land = max(smoothstep(0.10, 0.35, warm), ice);\n' +
-      'float light = clamp((dot(litSurface, vec3(0.2126, 0.7152, 0.0722)) - ' + number(surfaceLighting.ambient) +
-        ') / ' + number(surfaceLighting.directional) + ', 0.0, 1.0);\n' +
-      'vec3 ocean = mix(' + color('ocean') + ', ' + color('oceanLight') + ', light);\n' +
-      // Four neighboring texels give restrained northwest-lit surface relief;
-      // oceans remain smooth, and no procedural noise is added.
-      'float height = sqrt(luminance);\n' +
-      'float relief = clamp(1.2 * (neighbors.x - neighbors.y + neighbors.z - neighbors.w) + 1.6 * (height - dot(neighbors, vec4(0.25))), -0.16, 0.16);\n' +
-      // The photo is dark at this size, so lift it and keep its greens and browns clear.
-      'vec3 terrain = 1.05 * pow(texel, vec3(0.66));\n' +
-      'terrain = mix(vec3(dot(terrain, vec3(0.2126, 0.7152, 0.0722))), terrain, 1.15);\n' +
-      'terrain = clamp(terrain * (0.62 + 0.5 * light) * (1.0 + 2.2 * relief), 0.0, 1.0);\n' +
-      'return mix(ocean, terrain, land);\n}\n';
+    function color(key) { return 'vec3(' + surfacePalette[key].map(function (value) { return value.toFixed(5); }).join(',') + ')'; }
+    return `
+uniform sampler2D photo, clouds; uniform vec3 sun; uniform vec2 texel;
+varying vec2 at; varying vec3 n; varying vec3 v;
+float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+float height(vec2 uv) { return sqrt(luma(texture2D(photo, uv).rgb)); }
+void main() {
+  vec3 N = normalize(n), V = normalize(v);
+  float facing = max(dot(N, V), 0.0), sunlight = dot(N, sun);
+  float day = smoothstep(-0.16, 0.42, sunlight), light = day * (0.42 + 0.78 * max(sunlight, 0.0));
+  vec3 c = texture2D(photo, at).rgb;
+  float most = max(max(max(c.r, c.g), c.b), 0.0001);
+  // Neutral snow and ice are land; saturated cyan shallows stay sea.
+  float ice = smoothstep(0.08, 0.30, luma(c)) * smoothstep(0.25, 0.60, min(min(c.r, c.g), c.b) / most);
+  float land = max(smoothstep(0.10, 0.35, (max(c.r, c.g) - c.b) / most), ice);
+  float h = sqrt(luma(c)), w = height(at - vec2(texel.x, 0.0)), e = height(at + vec2(texel.x, 0.0)),
+    u = height(at + vec2(0.0, texel.y)), d = height(at - vec2(0.0, texel.y));
+  float relief = clamp(1.2 * (w - e + u - d) + 1.6 * (h - 0.25 * (w + e + u + d)), -0.16, 0.16);
+  vec3 ground = pow(c, vec3(0.74)) * 0.98 * (1.0 + 2.2 * relief);
+  // A blurred copy of the photo tells the sea how close the coast is.
+  vec3 sea = mix(${color('ocean')}, ${color('shallows')}, smoothstep(0.0, 0.12, luma(texture2D(photo, at, 5.0).rgb)) * 0.7);
+  vec3 halfway = normalize(sun + V);
+  sea += vec3(0.50, 0.60, 0.72) * pow(max(dot(N, halfway), 0.0), 34.0) * 0.07;
+  float cloud = texture2D(clouds, at).r;
+  float shade = texture2D(clouds, at + vec2(-0.0035, 0.005)).r;
+  vec3 color = mix(sea, ground, land) * (1.0 - 0.45 * shade) * light;
+  color = mix(color, vec3(0.94, 0.96, 1.0) * light, cloud * 0.92);
+  // Air: thin overhead, bright and blue towards the edge.
+  float air = pow(1.0 - facing, 2.4);
+  color = mix(color, vec3(0.30, 0.56, 1.0) * (0.25 + 0.85 * day), air * 0.78 * day);
+  color += vec3(0.004, 0.009, 0.022) * (1.0 - day);
+  gl_FragColor = vec4(color, 1.0);
+  #include <encodings_fragment>
+}`;
   }
   function fallbackSurface(source, index, light, output, pixel) {
     var red = surfaceLinearLookup[source[index]], green = surfaceLinearLookup[source[index + 1]];
@@ -205,7 +213,6 @@
     var neutral = Math.min(red, green, blue) / Math.max(red, green, blue, 0.0001);
     var ice = surfaceSmoothstep(0.08, 0.30, luminance) * surfaceSmoothstep(0.25, 0.60, neutral);
     var land = Math.max(surfaceSmoothstep(0.10, 0.35, warm), ice);
-    light = Math.max(0, Math.min(1, (light - surfaceLighting.ambient) / surfaceLighting.directional));
     var sample = index / 4, row = Math.floor(sample / fallbackWidth), column = sample % fallbackWidth;
     var west = fallbackHeights[row * fallbackWidth + (column - 2 + fallbackWidth) % fallbackWidth];
     var east = fallbackHeights[row * fallbackWidth + (column + 2) % fallbackWidth];
@@ -217,10 +224,9 @@
     var photo = [red, green, blue].map(function (value) { return 1.05 * Math.pow(value, 0.66); });
     var gray = photo[0] * surfaceLuma[0] + photo[1] * surfaceLuma[1] + photo[2] * surfaceLuma[2];
     for (var channel = 0; channel < 3; channel++) {
-      var ocean = surfacePalette.ocean[channel] + (surfacePalette.oceanLight[channel] - surfacePalette.ocean[channel]) * light;
-      var terrain = Math.max(0, Math.min(1,
-        (gray + (photo[channel] - gray) * 1.15) * (0.62 + 0.5 * light) * (1 + 2.2 * relief)));
-      output[pixel + channel] = Math.round(linearToSrgb(ocean + (terrain - ocean) * land) * 255);
+      var ocean = surfacePalette.ocean[channel] * 1.5;
+      var terrain = (gray + (photo[channel] - gray) * 1.15) * (1 + 2.2 * relief);
+      output[pixel + channel] = Math.round(linearToSrgb((ocean + (terrain - ocean) * land) * light) * 255);
     }
   }
 
@@ -249,8 +255,8 @@
     active = index;
     contextOnly = false;
     reflectSelection();
-    target.x = entries[index].lat * radians;
-    var longitude = -entries[index].lon * radians;
+    target.x = entries[index].view[0] * radians;
+    var longitude = -entries[index].view[1] * radians;
     target.y = rotation.y + Math.atan2(Math.sin(longitude - rotation.y), Math.cos(longitude - rotation.y));
     if (motion.matches || fallbackContext) {
       rotation.x = target.x;
@@ -302,42 +308,22 @@
       // Rotate the standard SphereGeometry UV seam to match geographic lon/lat.
       var geometry = new THREE.SphereGeometry(1, 80, 48);
       geometry.rotateY(-Math.PI / 2);
-      // Diffuse-only illumination keeps specular highlights out of both palettes.
-      earth = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: 0xffffff }));
-      earth.material.onBeforeCompile = function (shader) {
-        // Three r149 decodes the sRGB map before map_fragment. Save the unlit
-        // texel for geography, and shade white to measure illumination separately.
-        var image = earth.material.map && earth.material.map.image;
-        shader.uniforms.journeyTexelStep = { value: new THREE.Vector2(
-          2 / (image && image.width || 2048), 2 / (image && image.height || 1024)) };
-        shader.fragmentShader = earthSurfaceShader() + shader.fragmentShader.replace(
-          '#include <map_fragment>',
-          '#include <map_fragment>\nvec3 journeyTexel = diffuseColor.rgb;\ndiffuseColor.rgb = vec3(1.0);'
-        ).replace(
-          '#include <output_fragment>',
-          'vec4 journeyNeighbors = vec4(\n' +
-          'journeyHeight(texture2D(map, vec2(fract(vUv.x - journeyTexelStep.x), vUv.y)).rgb),\n' +
-          'journeyHeight(texture2D(map, vec2(fract(vUv.x + journeyTexelStep.x), vUv.y)).rgb),\n' +
-          'journeyHeight(texture2D(map, vec2(vUv.x, clamp(vUv.y + journeyTexelStep.y, 0.0, 1.0))).rgb),\n' +
-          'journeyHeight(texture2D(map, vec2(vUv.x, clamp(vUv.y - journeyTexelStep.y, 0.0, 1.0))).rgb));\n' +
-          'outgoingLight = journeySurface(journeyTexel, outgoingLight, journeyNeighbors);\n#include <output_fragment>'
-        );
-      };
-      earth.material.customProgramCacheKey = function () { return 'journey-natural-surface-v1'; };
+      var sun = new THREE.Vector3().fromArray(sunDirection).normalize();
+      earth = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
+        uniforms: { photo: { value: null }, clouds: { value: null }, sun: { value: sun }, texel: { value: new THREE.Vector2(2 / 2048, 2 / 1024) } },
+        vertexShader: earthVertexShader, fragmentShader: earthSurfaceShader()
+      }));
+      earth.visible = false;
       world.add(earth);
-      scene.add(new THREE.AmbientLight(0xffffff, surfaceLighting.ambient));
-      var sun = new THREE.DirectionalLight(0xffffff, surfaceLighting.directional);
-      sun.position.set(-3, 4, 5);
-      scene.add(sun);
-      // A thin blue atmospheric edge, lit with the surface rather than a glow halo.
-      var atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.006, 64, 40),
-        new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false,
-          uniforms: { tint: { value: new THREE.Color(0xc5ddfe) } },
-          vertexShader: 'varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
-          fragmentShader: 'uniform vec3 tint; varying vec3 n; varying vec3 v; void main(){float rim=pow(1.0-max(dot(normalize(n),normalize(v)),0.0),4.0);gl_FragColor=vec4(tint,rim*0.32);}'
-        }));
-      world.add(atmosphere);
+      // The glow of the air just outside the edge, strongest on the sunlit side.
+      var edge = 1 / Math.sqrt(1 - 1 / (camera.position.z * camera.position.z));
+      var halo = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        uniforms: { sun: { value: sun }, edge: { value: edge } },
+        vertexShader: 'varying vec2 p; void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+        fragmentShader: 'uniform vec3 sun; uniform float edge; varying vec2 p; void main(){float r=length(p);float side=smoothstep(-0.75,0.8,dot(p/r,normalize(sun.xy)));float a=exp(-max(r-edge,0.0)*26.0)*mix(0.10,0.85,side);gl_FragColor=vec4(mix(vec3(0.30,0.55,1.0),vec3(0.72,0.87,1.0),a),a);}'
+      }));
+      scene.add(halo);
       entries.forEach(function (entry, index) {
         var pin = new THREE.Mesh(new THREE.SphereGeometry(0.009, 16, 12),
           new THREE.MeshBasicMaterial({ color: 0xf4f0e9 }));
@@ -351,6 +337,11 @@
         ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ring.position.clone().normalize());
         world.add(ring);
       });
+      var route = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        vertexShader: 'varying float facing; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);facing=dot(normalize(normalMatrix*normalize(position)),normalize(-p.xyz));gl_Position=projectionMatrix*p;}',
+        fragmentShader: 'varying float facing; void main(){gl_FragColor=vec4(1.0,0.80,0.32,smoothstep(-0.02,0.20,facing));}'
+      });
       for (var i = 0; i < entries.length - 1; i++) {
         var from = point(entries[i].lat, entries[i].lon), to = point(entries[i + 1].lat, entries[i + 1].lon);
         var angle = from.angleTo(to), path = [];
@@ -358,10 +349,9 @@
           var t = step / 80;
           var position = from.clone().multiplyScalar(Math.sin((1 - t) * angle))
             .add(to.clone().multiplyScalar(Math.sin(t * angle))).divideScalar(Math.sin(angle));
-          path.push(position.multiplyScalar(1.004 + 0.065 * Math.sin(t * Math.PI)));
+          path.push(position.multiplyScalar(1.004 + 0.12 * angle * Math.sin(t * Math.PI)));
         }
-        world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(path),
-          new THREE.LineBasicMaterial({ color: 0xfbbc05, transparent: true, opacity: 0.95 })));
+        world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 96, 0.0062, 6), route));
       }
       raycaster = new THREE.Raycaster();
       pointer = new THREE.Vector2();
@@ -369,13 +359,19 @@
         if (usingFallback) { texture.dispose(); return; }
         texture.encoding = THREE.sRGBEncoding;
         texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-        earth.material.map = texture;
-        earth.material.needsUpdate = true;
+        earth.material.uniforms.photo.value = texture;
+        earth.material.uniforms.texel.value.set(2 / texture.image.width, 2 / texture.image.height);
+        earth.visible = true;
         ready = true;
         canvas.dataset.renderer = 'webgl';
         resize();
         reflectSelection();
       }, undefined, fallback);
+      new THREE.TextureLoader().load(cloudsURL, function (texture) {
+        texture.wrapS = THREE.RepeatWrapping;
+        earth.material.uniforms.clouds.value = texture;
+        invalidate();
+      });
       canvas.addEventListener('webglcontextlost', function (event) {
         event.preventDefault();
         fallback();
@@ -516,7 +512,8 @@
       var v = 0.5 - Math.asin(Math.max(-1, Math.min(1, ly))) / Math.PI;
       var source = (Math.min(fallbackHeight - 1, Math.floor(v * fallbackHeight)) * fallbackWidth + Math.floor(u * fallbackWidth)) * 4;
       var pixel = (y * size + x) * 4;
-      var light = surfaceLighting.ambient + surfaceLighting.directional * Math.max(0, (-3 * nx + 4 * ny + 5 * nz) / Math.sqrt(50));
+      var sunlight = sunDirection[0] * nx + sunDirection[1] * ny + sunDirection[2] * nz;
+      var light = surfaceSmoothstep(-0.16, 0.42, sunlight) * (0.42 + 0.78 * Math.max(0, sunlight)) + 0.03;
       fallbackSurface(fallbackPixels, source, light, output.data, pixel);
       output.data[pixel + 3] = 255;
     }
