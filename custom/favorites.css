@@ -1,12 +1,19 @@
-/* Books, films and albums on Contact. Sizes are in --u, so one value scales the ring. */
+/* Books, films and albums on Contact. Sizes are in --u, so one value scales the covers. */
 #favorites {
   --u: 1.1px;
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   width: 100%;
-  padding: clamp(56px, 8vw, 110px) 0 calc(clamp(48px, 6vw, 90px) + var(--contact-star-overlap));
+  /* Starts inside the star scene above, so one sky fades into the other. */
+  margin-top: calc(-1 * var(--contact-star-blend));
+  padding: calc(var(--contact-star-blend) + clamp(0px, 1vw, 16px)) 0 calc(clamp(40px, 5vw, 76px) + var(--contact-star-overlap));
   overflow: hidden;
-  background: #0c1327 url("home-sky-near.svg") center top / 760px auto;
+  background:
+    linear-gradient(transparent 72%, #0c1327 calc(100% - var(--contact-star-overlap))),
+    radial-gradient(ellipse 48% 46% at 3% 66%, #34318699, transparent 92%),
+    radial-gradient(ellipse 46% 50% at 98% 48%, #315e8b80, transparent 92%),
+    linear-gradient(transparent, #0c1327 var(--contact-star-blend));
   color: #fff;
   text-align: center;
 }
@@ -19,10 +26,47 @@
   text-wrap: balance;
 }
 
+.fav-stars {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 1200px; /* fixed, so a change of view never redraws the sky */
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
+  mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
+}
+
+.fav-views {
+  display: inline-flex;
+  gap: 4px;
+  margin: 20px auto 0;
+  padding: 4px;
+  border: 1px solid #b9cdf24d;
+  border-radius: 12px;
+  background: #0c1327b3;
+}
+.fav-views button {
+  min-width: 78px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #cfdcf8;
+  font: 600 14px/1 "Mona Sans Variable", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.fav-views button:hover { background: #24365f; color: #fff; }
+.fav-views button[aria-pressed="true"] { background: #3369e8; color: #fff; }
+.fav-views button:focus-visible { outline: 2px solid #dde7ff; outline-offset: 2px; }
+
 .fav-stage {
   position: relative;
   height: calc(440 * var(--u));
-  margin-top: 16px;
+  margin-top: 8px;
+  transition: height 1s cubic-bezier(.4, 0, .2, 1);
   perspective: 1300px;
   perspective-origin: 50% 50%;
   cursor: grab;
@@ -30,7 +74,9 @@
   user-select: none;
 }
 .fav-stage.is-dragging { cursor: grabbing; }
-.fav-ring { position: absolute; left: 50%; top: 53%; width: 0; height: 0; transform-style: preserve-3d; }
+.fav-stage[data-view="table"] { cursor: auto; }
+.fav-ring { position: absolute; left: 50%; top: 53%; width: 0; height: 0; transform-style: preserve-3d; transition: top 1s cubic-bezier(.4, 0, .2, 1); }
+.fav-stage:is([data-view="sphere"], [data-view="table"]) .fav-ring { top: 50%; }
 .fav-item {
   --w: calc(200 * var(--u));
   --h: calc(300 * var(--u));
@@ -48,7 +94,9 @@
 .fav-box { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .fav-item.is-front .fav-box { transform: translateZ(50px); }
 .fav-item.is-front:hover .fav-box { transform: translateZ(80px) rotateY(26deg); }
-.fav-item.is-album.is-front:hover .fav-box { transform: translateZ(80px) rotateY(-10deg); }
+.fav-item:not(.is-book).is-front:hover .fav-box { transform: translateZ(80px) rotateY(-10deg); }
+.fav-stage[data-view="table"] .fav-item.is-front .fav-box { transform: translateZ(150px) rotateY(-9deg); }
+.fav-stage[data-view="table"] .fav-item.is-book.is-front .fav-box { transform: translateZ(150px) rotateY(20deg); }
 .fav-item:focus-visible { outline: none; }
 .fav-item:focus-visible .fav-front { outline: 3px solid #dde7ff; outline-offset: 5px; }
 
@@ -74,15 +122,28 @@
 .is-book .fav-edge { background: repeating-linear-gradient(90deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
 .is-book :is(.fav-top, .fav-bottom) { background: repeating-linear-gradient(0deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
 .is-album .fav-spine, .is-film .fav-spine { font-size: 0; }
-.fav-record {
+/* Slides out of the cover in front: a record from its sleeve, a DVD from its case. */
+.fav-disc {
   position: absolute;
   inset: 3%;
   border-radius: 50%;
   background: radial-gradient(circle, #0c1327 0 2%, var(--spine) 2.5% 17%, transparent 17.5%),
     repeating-radial-gradient(circle, #17171a 0 2px, #29292e 2px 4px);
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
 }
-.fav-item.is-front .fav-record { transform: translateX(34%); }
+.fav-item.is-front .fav-disc { transform: translateX(34%); }
+.is-film .fav-disc {
+  inset: 50% auto auto 5%;
+  width: 90%;
+  aspect-ratio: 1;
+  margin-top: -45%;
+  background:
+    radial-gradient(circle closest-side, #eef3fd 14%, #aeb9d0 15% 30%, #f6f9ff 31% 32%, #8e9ab2 33% 37%, transparent 38% 96%, #e4ebf9 97%),
+    conic-gradient(from 35deg, #dfe6f2, #fff 4%, #b7c3da 9%, #cbb8ea 14%, #f0b7cf 18%, #f7e0a8 22%, #b9ecc9 26%, #a8d3f7 30%, #c3cde0 36%, #eef3fb 44%, #fff 52%, #c9d3e4 57%, #c5b4ea 64%, #f3b9cc 68%, #f6e3ad 72%, #b6ecd0 76%, #a9cdf5 80%, #cfd8e8 88%, #dfe6f2);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
+  mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
+}
+.fav-item.is-film.is-front .fav-disc { transform: translateX(44%) rotate(75deg); }
 
 .fav-caption { min-height: 60px; margin: 14px 20px 0; color: #b9cdf2; font-size: 15px; }
 .fav-caption a {
@@ -102,5 +163,5 @@
   .fav-stage { perspective: 1000px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fav-box, .fav-record { transition: none; }
+  .fav-box, .fav-disc, .fav-stage, .fav-ring, .fav-views button { transition: none; }
 }

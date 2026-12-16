@@ -241,6 +241,8 @@ body.contact-page .s.am-contact > #stargazing {
 }
 #stargazing > .am-contact-velocity {
   position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - var(--contact-star-blend)),transparent);
+  mask-image:linear-gradient(#000 calc(100% - var(--contact-star-blend)),transparent);
 }
 #stargazing::after {
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -262,7 +264,8 @@ body.contact-page .s.am-contact > #stargazing {
 
 
 /* Keep the favorites section behind the raised top of the Contact footer card. */
-body.contact-page { --contact-star-overlap:clamp(70px,8vw,140px); }
+/* The star scene fades into the favorites over the blend height. */
+body.contact-page { --contact-star-overlap:clamp(70px,8vw,140px);--contact-star-blend:clamp(120px,15vw,230px); }
 body.contact-page #stargazing > .am-contact-orbit-credit {
   bottom:calc(clamp(14px,3vw,35px) + var(--contact-star-overlap));
 }
@@ -273,7 +276,7 @@ html[data-theme] body.contact-page #contact.is-footer {
 }
 html[data-theme] body.contact-page #contact.is-footer .footer-bg-gradient {
   background:
-    linear-gradient(180deg,transparent 0,#0c1327 calc(var(--contact-star-overlap) + 8px),#253e82 60%,var(--theme-accent,#3369e8) 100%),
+    linear-gradient(180deg,transparent 0,#0c1327 calc(var(--contact-star-overlap) - 12px),#253e82 60%,var(--theme-accent,#3369e8) 100%),
     url("home-sky-near.svg") center top / auto 760px repeat;
 }
 @media(max-width:600px) {
@@ -287,10 +290,9 @@ body.contact-page .am-contact-about .am-contact-bio {
 body.contact-page .am-contact-about .am-contact-link { align-items:start; }
 body.contact-page .am-contact-about .am-contact-label { padding-top:.26em; }
 
-/* Small pause control, centered under the stargazing quote. */
+/* Small pause control under the stargazing quote. */
 body.contact-page #stargazing > .am-contact-orbit-toggle:not([hidden]) {
-  position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
-  display:grid;place-items:center;width:36px;height:36px;padding:0;
+  display:grid;flex:none;place-items:center;width:36px;height:36px;padding:0;
   color:#d5e4ff;background:#111b32b3;border:1px solid #b9cdf259;border-radius:50%;cursor:pointer;
 }
 body.contact-page #stargazing > .am-contact-orbit-toggle::before { content:"";position:absolute;inset:-5px; }
