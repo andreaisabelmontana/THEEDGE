@@ -43,7 +43,11 @@
       poster: root + 'custom/leadership/basketball.webp', label: ['IE Basketball', 'Baloncesto en IE', 'IE-Basketball']
     }] },
     events: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', bannerLogo: logos + 'ie-science-technology.svg' },
-    gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', bannerLogo: logos + 'gdg-symbol.svg' },
+    gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', media: [{
+      src: previews + 'gdg-stage.mp4', poster: previews + 'gdg-stage.webp',
+      href: 'https://gdg.community.dev/gdg-on-campus-ie-university-madrid-spain/',
+      label: ['Our Tech Roulette hackathon, in toys', 'Nuestro hackathon Tech Roulette, en juguetes', 'Unser Tech-Roulette-Hackathon als Spielzeug']
+    }] },
     credentials: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: certificates.map(function (entry) {
       var title = entry.querySelector('h4').textContent;
       return {
@@ -74,7 +78,7 @@
     node.textContent = item.label[language()];
     if (item.href) {
       node.href = item.href;
-      if (item.paper) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+      if (item.paper || item.href.indexOf('https:') === 0) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
       node.setAttribute('data-taxi-ignore', '');
     }
     caption.replaceChildren(node);
