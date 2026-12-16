@@ -51,8 +51,8 @@
 .restored-footer .footer-marquee-logo-w { display: flex; align-items: center; flex: none; }
 .restored-footer .footer-marquee-svg { display: flex; height: 2.625em; }
 .restored-footer .footer-marquee-svg img { max-width: none; }
-.restored-footer .footer-legal-links-w { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; }
-.restored-footer .text-title-small-label { font-size: .75em; font-weight: 600; line-height: 1.25; }
+.restored-footer .footer-legal-links-w { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; gap: 10px; }
+.restored-footer .text-title-small-label { font-size: max(.75em, 10px); font-weight: 600; line-height: 1.25; }
 @keyframes original-footer-marquee { to { transform: translateX(-50%); } }
 @media (max-width: 991px) {
   .restored-footer { --footer-unit: calc(clamp(768px, 100vw, 991px) / 86.4); }

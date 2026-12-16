@@ -433,3 +433,12 @@ a[href*="arte-de-la-montana"]:not(.project-card) {
 @media (max-width: 1023px) {
   .s.home-helmets { margin-top: -6vh !important; }
 }
+
+/* portrait artworks kept their natural height in the grid, so they covered
+   their own titles. */
+#project-grid[data-layout="grid"] .project-card-visual > :is(img, picture) { min-height: 0; }
+
+/* the fluid type scale shrinks this below readable size on small screens. */
+@media (max-width: 1023px) {
+  body .footer-legal-links-w .text-title-small-label { font-size: 11px; }
+}

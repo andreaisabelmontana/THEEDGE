@@ -61,6 +61,13 @@ html.w-mod-js body[data-home-shell]:not(.edge-ready) .gl-wrap {
       mask-composite: intersect;
     }
   }
+  /* Phones and tablets show the whole canvas, so feather both cut sides. */
+  @media (max-width: 1023px) {
+    body.edge-ready[data-home-shell] .gl-clip .gl-wrap {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+    }
+  }
   /* Original Stars film from UN / Elkanodata, scoped to this panel. */
   body.edge-ready[data-home-shell] .home-showcase {
     background:#0d1327;
@@ -221,7 +228,7 @@ html[data-theme] body.clean-portfolio.edge-ready[data-home-shell] .home-showcase
 }
 html[data-theme] body.clean-portfolio.edge-ready[data-home-shell] .home-showcase .otot-card .text-body-reg-mona {
   color: #1c293a;
-  font-size: clamp(.875rem, 1.05vw, 1rem);
+  font-size: max(14px, clamp(.875rem, 1.05vw, 1rem));
   line-height: 1.4;
   margin: 0 0 1rem;
 }
