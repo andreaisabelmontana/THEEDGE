@@ -217,7 +217,7 @@ html[data-theme] body.clean-portfolio.edge-ready[data-home-shell] .home-showcase
   font-size: var(--home-card-title-size);
   letter-spacing: -.045em;
   line-height: .92;
-  margin: 0 0 .7rem;
+  margin: 0 0 calc(.7rem - .2em);
 }
 html[data-theme] body.clean-portfolio.edge-ready[data-home-shell] .home-showcase .otot-card .text-body-reg-mona {
   color: #1c293a;
@@ -407,6 +407,8 @@ document.addEventListener('DOMContentLoaded', function () {
       [data-home-shell] .home-showcase .otot-card h2 {
         width: fit-content;
         max-width: 100%;
+        /* The fill only paints inside the box; make room for the j in Projects. */
+        padding-bottom: .2em;
         background-image: linear-gradient(90deg, #2458cd 49.5%, currentColor 50.5%);
         background-size: 200% 100%;
         background-position: 100% center;
