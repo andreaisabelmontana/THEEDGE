@@ -58,8 +58,6 @@
 .project-card-visual { border-color: #241a3014; background: #e6dfea; }
 .project-card-cta { color: #70418b; }
 .project-card:hover .project-card-cta { color: #471560; }
-.project-card.motion-ready { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.project-card.motion-ready.is-visible { opacity: 1; transform: none; }
 @media (max-width: 900px) {
   .projects-page .taxi-w.on-track .s.is-on-track-home { height: 360px !important; }
   .projects-page .project-intro { left: 32px; width: 58%; }
@@ -89,7 +87,6 @@
 @media (prefers-reduced-motion: reduce) {
   .project-card-visual img { transition: none; }
   .project-card:hover .project-card-visual img { transform: none; }
-  .project-card.motion-ready { opacity: 1; transform: none; transition: none; }
 }
 /* Bring the blue in below the gallery without a visible horizontal seam. */
 html[data-theme] body.projects-page .footer-bg-gradient {

@@ -311,7 +311,7 @@ window.EDGE_PROJECTS = [
     "helm": "02",
     "year": 2025,
     "date": "2025",
-    "tagline": "Song mood predicted from Spotify audio features, with a duplicate-data flaw found and fixed.",
+    "tagline": "Search for a song and see its mood, from calm to energetic, predicted from Spotify’s audio features.",
     "label": "MACHINE LEARNING",
     "track": "Coursework",
     "categories": [
@@ -332,9 +332,9 @@ window.EDGE_PROJECTS = [
     ],
     "typeLabel": "Machine learning",
     "summary": {
-      "en": "Song mood predicted from Spotify audio features, with a duplicate-data flaw found and fixed.",
-      "es": "Ánimo de una canción predicho con las características de audio de Spotify, con un fallo de datos duplicados hallado y corregido.",
-      "de": "Songstimmung aus Spotify-Audiomerkmalen, mit gefundenem und behobenem Duplikatfehler."
+      "en": "Search for a song and see its mood, from calm to energetic, predicted from Spotify’s audio features.",
+      "es": "Buscas una canción y ves su ánimo, de tranquilo a enérgico, predicho con las características de audio de Spotify.",
+      "de": "Man sucht einen Song und sieht seine Stimmung, von ruhig bis energiegeladen, vorhergesagt aus den Audiomerkmalen von Spotify."
     },
     "caseStudy": "./sona/",
     "cover": "../custom/project-previews/sona.webp",
@@ -577,7 +577,7 @@ window.EDGE_PROJECTS = [
       "de": "Ein mehrseitiger Shop für die kolumbianische Schmuckmarke meiner Familie, mit dauerhaftem Warenkorb und Bestellung über WhatsApp."
     },
     "caseStudy": "./alma-de-maria/",
-    "cover": "../custom/project-previews/alma-hand-preview.webp?v=20260922-handmotion",
+    "cover": "../custom/project-previews/alma-hand-preview.webp?v=20261217-crop",
     "typeLabels": {
       "en": "Web & interaction",
       "es": "Diseño y comercio",

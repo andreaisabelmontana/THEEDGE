@@ -77,8 +77,4 @@
   window.addEventListener('popstate',function(){activeType=readType();active=new URL(location.href).searchParams.get('subject')||'all';if(!buttons.some(function(b){return b.dataset.subject===active;}))active='all';render();});
   document.addEventListener('edge:lang',render);
   render();
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.06});
-    cards.forEach(function(card){card.classList.add('motion-ready');observer.observe(card);});
-  }
 })();
