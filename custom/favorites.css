@@ -31,19 +31,19 @@
   z-index: -1;
   width: 100%;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
-  mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
 }
 #favorites::before {
   content: "";
   height: 100%;
   background: url("stars-near.svg") 31% 0, url("stars-far.svg") 64% 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
+  mask-image: linear-gradient(transparent, #000 var(--contact-star-blend));
 }
 .fav-stars { height: 1200px; } /* fixed, so a change of view never redraws the sky */
 
 /* The same moving clouds as on Home and Projects (un-aura.css), spread around the covers. */
-.un-aura--covers { z-index: -1; opacity: .55; mix-blend-mode: screen; }
-.un-aura--covers > span::before { filter: blur(70px); }
+.un-aura--covers { z-index: -2; opacity: .6; }
+.un-aura--covers > span { --soft: 140px; }
 .un-aura--covers > :nth-child(1) { --t: 36%; --l: -9%; }
 .un-aura--covers > :nth-child(2) { --t: 58%; --l: 6%; }
 .un-aura--covers > :nth-child(3) { --t: 24%; --l: 17%; }
@@ -51,8 +51,7 @@
 .un-aura--covers > :nth-child(5) { --t: 22%; --l: 66%; }
 .un-aura--covers > :nth-child(6) { --t: 44%; --l: 84%; }
 @media (max-width: 700px) {
-  .un-aura--covers > span { top: var(--t); width: 46%; height: 44vw; }
-  .un-aura--covers > span::before { filter: blur(44px); }
+  .un-aura--covers > span { --s: 22vw; --soft: 88px; top: var(--t); width: 46%; height: 44vw; }
 }
 
 /* Three small constellations, one for each view. */
@@ -83,127 +82,24 @@
   height: calc(440 * var(--u));
   margin-top: 8px;
   transition: height 1s cubic-bezier(.4, 0, .2, 1);
-  perspective: 1300px;
-  perspective-origin: 50% 50%;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
 }
-.fav-stage.is-dragging { cursor: grabbing; }
 .fav-stage[data-view="table"] { cursor: auto; }
-.fav-ring { position: absolute; left: 50%; top: 53%; width: 0; height: 0; transform-style: preserve-3d; transition: top 1s cubic-bezier(.4, 0, .2, 1); }
-.fav-stage:is([data-view="sphere"], [data-view="table"]) .fav-ring { top: 50%; }
-.fav-item {
-  --w: calc(200 * var(--u));
-  --h: calc(300 * var(--u));
-  --d: calc(30 * var(--u));
-  position: absolute;
-  left: calc(var(--w) / -2);
-  top: calc(var(--h) / -2);
-  width: var(--w);
-  height: var(--h);
-  transform-style: preserve-3d;
-  cursor: pointer;
-}
-.fav-item.is-film { --d: calc(14 * var(--u)); }
-.fav-item.is-game { --h: calc(268 * var(--u)); --d: calc(16 * var(--u)); }
-.fav-item.is-album { --w: calc(230 * var(--u)); --h: calc(230 * var(--u)); --d: calc(6 * var(--u)); }
-.fav-box { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
-.fav-item.is-front .fav-box { transform: translateZ(50px); }
-.fav-item.is-front:hover .fav-box { transform: translateZ(80px) rotateY(-10deg); }
-.fav-stage[data-view="table"] .fav-item.is-front .fav-box { transform: translateZ(150px) rotateY(-9deg); }
-.fav-item:focus-visible { outline: none; }
-.fav-item:focus-visible .fav-front { outline: 3px solid #dde7ff; outline-offset: 5px; }
-
-.fav-face {
-  position: absolute;
-  overflow: hidden;
-  background: var(--spine);
-  color: #fff;
-  font: 700 calc(12 * var(--u))/1 system-ui, sans-serif;
-  backface-visibility: hidden;
-}
-.fav-face::after { content: ""; position: absolute; inset: 0; background: #0c1327; opacity: var(--dim, 0); }
-.fav-front, .fav-back { inset: 0; }
-.fav-front { display: grid; place-items: center; padding: 10%; font-size: calc(20 * var(--u)); line-height: 1.15; transform: translateZ(calc(var(--d) / 2)); }
-.fav-front img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
-.fav-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
-.fav-spine, .fav-edge { top: 0; bottom: 0; left: calc((var(--w) - var(--d)) / 2); width: var(--d); }
-.fav-spine { display: grid; place-items: center; writing-mode: vertical-rl; white-space: nowrap; transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
-.fav-edge { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
-.fav-top, .fav-bottom { left: 0; right: 0; top: calc((var(--h) - var(--d)) / 2); height: var(--d); }
-.fav-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
-.fav-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
-.is-book .fav-edge { background: repeating-linear-gradient(90deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
-.is-book :is(.fav-top, .fav-bottom) { background: repeating-linear-gradient(0deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
-.is-album .fav-spine, :is(.is-film, .is-game) .fav-spine { font-size: 0; }
-
-/* Books. The cover and the pages hang on the spine, at the left. A book stays shut until it
-   is pointed at: then the cover lifts, the pages drop back and the loose ones between flutter. */
-.is-book .fav-box { --open: 0; }
-.is-book:is(:hover, :focus-visible) .fav-box { --open: 1.2; transform: rotateY(-6deg) rotateX(-5deg); }
-.is-book.is-front:is(:hover, :focus-visible) .fav-box { transform: translateZ(80px) rotateY(-8deg) rotateX(-6deg); }
-.fav-stage[data-view="table"] .is-book.is-front:is(:hover, :focus-visible) .fav-box { transform: translateZ(150px) rotateY(-15deg) rotateX(-6deg); }
-.fav-lid, .fav-pages, .fav-leaf {
-  position: absolute;
-  inset: 0;
-  transform-origin: 0 50%;
-  transform-style: preserve-3d;
-  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
-}
-.fav-lid { transform: rotateY(calc(var(--open) * -15deg)); }
-.fav-pages { transform: rotateY(calc(var(--open) * 9deg)); }
-.fav-inside { inset: 0; background: #efe6d2; transform: translateZ(calc(var(--d) / 2 - .5px)) rotateY(180deg); }
-.fav-pages > :is(.fav-top, .fav-bottom, .fav-edge) { --p: calc(var(--d) * .62); }
-.fav-pages > .fav-edge { left: calc((var(--w) - var(--p)) / 2); top: calc(3 * var(--u)); bottom: calc(3 * var(--u)); width: var(--p); transform: translateZ(calc(var(--d) * -.17)) rotateY(90deg) translateZ(calc(var(--w) / 2 - 4 * var(--u))); }
-.fav-pages > :is(.fav-top, .fav-bottom) { right: calc(4 * var(--u)); top: calc((var(--h) - var(--p)) / 2); height: var(--p); }
-.fav-pages > .fav-top { transform: translateZ(calc(var(--d) * -.17)) rotateX(90deg) translateZ(calc(var(--h) / 2 - 3 * var(--u))); }
-.fav-pages > .fav-bottom { transform: translateZ(calc(var(--d) * -.17)) rotateX(-90deg) translateZ(calc(var(--h) / 2 - 3 * var(--u))); }
-.fav-page { inset: calc(3 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)) 0; background: linear-gradient(90deg, #cfc3a8, #f4ecdb 22%); transform: translateZ(calc(var(--d) * .14)); }
-/* Each loose page is two strips, so it bends while it moves. */
-.fav-leaf { display: none; top: calc(3 * var(--u)); bottom: calc(3 * var(--u)); }
-.fav-item:is(:hover, :focus-visible) .fav-leaf { display: block; transform: translateZ(calc(var(--d) * var(--z))) rotateY(calc(var(--open) * var(--a))); animation: fav-flutter var(--s) ease-in-out var(--s-off) infinite alternate; }
-.fav-leaf::before, .fav-leaf::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 50%;
-  background: linear-gradient(90deg, #d5c9af, #f5eedd 40%);
-  transform-origin: 0 50%;
-}
-.fav-leaf::after { left: calc(50% - .5px); width: calc(50% - 5 * var(--u)); background: linear-gradient(90deg, #f5eedd, #fffaee); animation: fav-curl var(--s) ease-in-out var(--s-off) infinite alternate; }
-.fav-box > :nth-child(3) { --z: .17; --a: 5.5deg; --s: 2.6s; --s-off: -.4s; }
-.fav-box > :nth-child(4) { --z: .22; --a: 1deg; --s: 2.1s; --s-off: -1.3s; }
-.fav-box > :nth-child(5) { --z: .28; --a: -3.5deg; --s: 2.9s; --s-off: -2.2s; }
-.fav-box > :nth-child(6) { --z: .35; --a: -8deg; --s: 2.3s; --s-off: -.9s; }
-.fav-box > :nth-child(7) { --z: .42; --a: -11.5deg; --s: 3.2s; --s-off: -1.8s; }
-@keyframes fav-flutter { from { rotate: y -1.6deg; } to { rotate: y 1.8deg; } }
-@keyframes fav-curl { from { transform: rotateY(-9deg); } to { transform: rotateY(11deg); } }
-@starting-style {
-  .fav-item:is(:hover, :focus-visible) .fav-leaf { transform: rotateY(0); }
-}
-/* Slides out of the cover in front: a record from its sleeve, a disc from its case. */
-.fav-disc {
-  position: absolute;
-  inset: 3%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0c1327 0 2%, var(--spine) 2.5% 17%, transparent 17.5%),
-    repeating-radial-gradient(circle, #17171a 0 2px, #29292e 2px 4px);
-  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
-}
-.fav-item.is-front .fav-disc { transform: translateX(34%); }
-:is(.is-film, .is-game) .fav-disc {
-  inset: 50% auto auto 5%;
-  width: 90%;
-  aspect-ratio: 1;
-  margin-top: -45%;
-  background:
-    radial-gradient(circle closest-side, #eef3fd 14%, #aeb9d0 15% 30%, #f6f9ff 31% 32%, #8e9ab2 33% 37%, transparent 38% 96%, #e4ebf9 97%),
-    conic-gradient(from 35deg, #dfe6f2, #fff 4%, #b7c3da 9%, #cbb8ea 14%, #f0b7cf 18%, #f7e0a8 22%, #b9ecc9 26%, #a8d3f7 30%, #c3cde0 36%, #eef3fb 44%, #fff 52%, #c9d3e4 57%, #c5b4ea 64%, #f3b9cc 68%, #f6e3ad 72%, #b6ecd0 76%, #a9cdf5 80%, #cfd8e8 88%, #dfe6f2);
-  -webkit-mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
-  mask-image: radial-gradient(circle closest-side, transparent 12%, #000 13%);
-}
-.fav-item:is(.is-film, .is-game).is-front .fav-disc { transform: translateX(44%) rotate(75deg); }
+.fav-stage.is-pointing { cursor: pointer; }
+.fav-stage.is-dragging { cursor: grabbing; }
+/* Centered on the stage and taller than it, so covers may reach past its edges. */
+.fav-canvas { position: absolute; top: 50%; left: 0; width: 100%; transform: translateY(-50%); pointer-events: none; }
+/* One button per cover for the keyboard; the focused one frames its cover. */
+.fav-list button { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; background: none; opacity: 0; pointer-events: none; }
+.fav-list button:focus-visible { opacity: 1; outline: 3px solid #dde7ff; outline-offset: 5px; }
+/* Browsers without WebGL get a plain list of covers. */
+.fav-stage.is-plain { height: auto !important; cursor: auto; }
+.fav-stage.is-plain .fav-canvas { display: none; }
+.fav-stage.is-plain .fav-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding: 20px; }
+.fav-stage.is-plain button { position: static; width: 96px; height: auto; opacity: 1; pointer-events: auto; cursor: pointer; }
+.fav-stage.is-plain img { display: block; width: 100%; height: auto; }
 
 .fav-caption { min-height: 60px; margin: 14px 20px 0; color: #b9cdf2; font-size: 15px; }
 .fav-caption a {
@@ -220,9 +116,7 @@
 
 @media (max-width: 800px) {
   #favorites { --u: .82px; }
-  .fav-stage { perspective: 1000px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fav-box, .fav-disc, .fav-lid, .fav-pages, .fav-leaf, .fav-stage, .fav-ring, .fav-views :is(button, svg) { transition: none; }
-  .fav-leaf, .fav-leaf::after { animation: none !important; }
+  .fav-stage, .fav-views :is(button, svg) { transition: none; }
 }

@@ -25,16 +25,13 @@
       src: previews + 'djesthesia-preview.mp4', poster: previews + 'djesthesia-preview.webp',
       href: root + 'online/djesthesia/', label: ['DJESTHESIA demo', 'Demo de DJESTHESIA', 'DJESTHESIA-Demo']
     }] },
-    'ai-markets': { org: 'IE AI Global Markets', logo: logos + 'ie-university-symbol.svg', media: [{
-      poster: root + 'custom/leadership/ie-mascot.webp', label: ['With the IE mascot, 2024', 'Con la mascota de IE, 2024', 'Mit dem IE-Maskottchen, 2024']
-    }] },
+    'ai-markets': { org: 'IE AI Global Markets', logo: logos + 'ie-university-symbol.svg', bannerLogo: logos + 'ie-university-symbol.svg' },
     'top-living': { org: 'Top Living Inmobiliaria', logo: logos + 'top-living-dark.png', media: [{
       src: previews + 'top-living-preview.mp4', poster: previews + 'top-living-preview.webp',
       href: root + 'online/top-living/', label: ['Top Living website', 'Sitio web de Top Living', 'Website von Top Living']
     }] },
     ie: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
-      src: previews + 'notecrafted-walkthrough.mp4', poster: previews + 'notecrafted-walkthrough.webp',
-      href: root + 'online/notecrafted/', label: ['NoteCrafted, begun at the IE Challenge', 'NoteCrafted, nacido en el IE Challenge', 'NoteCrafted, begonnen bei der IE Challenge']
+      poster: root + 'custom/leadership/ie-mascot.webp', label: ['With the IE mascot, 2024', 'Con la mascota de IE, 2024', 'Mit dem IE-Maskottchen, 2024']
     }] },
     trinity: { org: 'Trinity College Dublin', logo: logos + 'trinity-cutout.webp', bannerLogo: logos + 'trinity-cutout.webp' },
     cng: { org: 'Colegio Nueva Granada', logo: logos + 'cng-seal-hd.webp', media: [{
