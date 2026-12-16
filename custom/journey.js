@@ -28,10 +28,7 @@
   var caption = document.querySelector('#journey .am-globe-instruction');
   var active = 0, language = 0, visible = true, ready = false, frameID = 0;
   var radians = Math.PI / 180;
-  // On wide screens only the top of the globe shows, so places sit above its centre.
-  var horizon = window.matchMedia('(min-width: 1100px)');
-  function tilt(index) { return entries[index].lat * radians - (horizon.matches ? 0.52 : 0); }
-  var rotation = { x: tilt(active), y: -entries[active].lon * radians };
+  var rotation = { x: entries[active].lat * radians, y: -entries[active].lon * radians };
   var target = { x: rotation.x, y: rotation.y };
   var renderer, scene, camera, world, earth, pins = [], raycaster, pointer;
   var fallbackContext, fallbackPixels, fallbackWidth, fallbackHeight, fallbackHeights;
@@ -140,7 +137,7 @@
   Array.from(companion.children).forEach(function (child) { companionResize.observe(child); });
 
 
-  // Keep the satellite geography, with neighboring blue bands for a soft surface.
+  // Land keeps the colours of the NASA photo; the sea, almost black there, gets a clear blue.
   // Relief below is derived from image luminance, not an elevation measurement.
   var surfaceLuma = [0.2126, 0.7152, 0.0722];
   var surfaceLighting = { ambient: 0.7, directional: 0.65 };
@@ -151,10 +148,7 @@
     value = Math.max(0, Math.min(1, value));
     return value <= 0.0031308 ? value * 12.92 : 1.055 * Math.pow(value, 1 / 2.4) - 0.055;
   }
-  var surfacePalette = {
-    ocean: 0x2456cb, oceanLight: 0x4285f4,
-    land: 0x9bc8fa, landLight: 0xe2f3ff
-  };
+  var surfacePalette = { ocean: 0x1b4a8c, oceanLight: 0x3f86cf };
   Object.keys(surfacePalette).forEach(function (key) {
     var hex = surfacePalette[key];
     surfacePalette[key] = [hex >> 16 & 255, hex >> 8 & 255, hex & 255].map(function (channel) {
@@ -168,12 +162,12 @@
     var amount = Math.max(0, Math.min(1, (value - low) / (high - low)));
     return amount * amount * (3 - 2 * amount);
   }
-  function blueSurfaceShader() {
+  function earthSurfaceShader() {
     function number(value) { return value.toFixed(9); }
     function color(key) { return 'vec3(' + surfacePalette[key].map(number).join(',') + ')'; }
     return 'uniform vec2 journeyTexelStep;\n' +
       'float journeyHeight(vec3 texel) { return sqrt(clamp(dot(texel, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0)); }\n' +
-      'vec3 journeyBlueSurface(vec3 texel, vec3 litSurface, vec4 neighbors) {\n' +
+      'vec3 journeySurface(vec3 texel, vec3 litSurface, vec4 neighbors) {\n' +
       'float luminance = clamp(dot(texel, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);\n' +
       'float warm = (max(texel.r, texel.g) - texel.b) / max(max(max(texel.r, texel.g), texel.b), 0.0001);\n' +
       // Neutral snow/ice is land; saturated cyan shallows must stay ocean.
@@ -183,16 +177,17 @@
       'float light = clamp((dot(litSurface, vec3(0.2126, 0.7152, 0.0722)) - ' + number(surfaceLighting.ambient) +
         ') / ' + number(surfaceLighting.directional) + ', 0.0, 1.0);\n' +
       'vec3 ocean = mix(' + color('ocean') + ', ' + color('oceanLight') + ', light);\n' +
-      // Preserve regional tones and fine detail from the actual NASA image.
       // Four neighboring texels give restrained northwest-lit surface relief;
       // oceans remain smooth, and no procedural noise is added.
       'float height = sqrt(luminance);\n' +
       'float relief = clamp(1.2 * (neighbors.x - neighbors.y + neighbors.z - neighbors.w) + 1.6 * (height - dot(neighbors, vec4(0.25))), -0.16, 0.16);\n' +
-      'float detail = clamp(0.16 + 0.22 * light + 0.62 * height + relief, 0.0, 1.0);\n' +
-      'vec3 terrain = mix(' + color('land') + ', ' + color('landLight') + ', detail);\n' +
+      // The photo is dark at this size, so lift it and keep its greens and browns clear.
+      'vec3 terrain = 1.05 * pow(texel, vec3(0.66));\n' +
+      'terrain = mix(vec3(dot(terrain, vec3(0.2126, 0.7152, 0.0722))), terrain, 1.15);\n' +
+      'terrain = clamp(terrain * (0.62 + 0.5 * light) * (1.0 + 2.2 * relief), 0.0, 1.0);\n' +
       'return mix(ocean, terrain, land);\n}\n';
   }
-  function fallbackBlueSurface(source, index, light, output, pixel) {
+  function fallbackSurface(source, index, light, output, pixel) {
     var red = surfaceLinearLookup[source[index]], green = surfaceLinearLookup[source[index + 1]];
     var blue = surfaceLinearLookup[source[index + 2]];
     var luminance = red * surfaceLuma[0] + green * surfaceLuma[1] + blue * surfaceLuma[2];
@@ -209,10 +204,12 @@
     var height = Math.sqrt(luminance);
     var relief = Math.max(-0.16, Math.min(0.16,
       1.2 * (west - east + north - south) + 1.6 * (height - (west + east + north + south) * 0.25)));
-    var detail = Math.max(0, Math.min(1, 0.16 + 0.22 * light + 0.62 * height + relief));
+    var photo = [red, green, blue].map(function (value) { return 1.05 * Math.pow(value, 0.66); });
+    var gray = photo[0] * surfaceLuma[0] + photo[1] * surfaceLuma[1] + photo[2] * surfaceLuma[2];
     for (var channel = 0; channel < 3; channel++) {
       var ocean = surfacePalette.ocean[channel] + (surfacePalette.oceanLight[channel] - surfacePalette.ocean[channel]) * light;
-      var terrain = surfacePalette.land[channel] + (surfacePalette.landLight[channel] - surfacePalette.land[channel]) * detail;
+      var terrain = Math.max(0, Math.min(1,
+        (gray + (photo[channel] - gray) * 1.15) * (0.62 + 0.5 * light) * (1 + 2.2 * relief)));
       output[pixel + channel] = Math.round(linearToSrgb(ocean + (terrain - ocean) * land) * 255);
     }
   }
@@ -242,7 +239,7 @@
     active = index;
     contextOnly = false;
     reflectSelection();
-    target.x = tilt(index);
+    target.x = entries[index].lat * radians;
     var longitude = -entries[index].lon * radians;
     target.y = rotation.y + Math.atan2(Math.sin(longitude - rotation.y), Math.cos(longitude - rotation.y));
     if (motion.matches || fallbackContext) {
@@ -303,7 +300,7 @@
         var image = earth.material.map && earth.material.map.image;
         shader.uniforms.journeyTexelStep = { value: new THREE.Vector2(
           2 / (image && image.width || 2048), 2 / (image && image.height || 1024)) };
-        shader.fragmentShader = blueSurfaceShader() + shader.fragmentShader.replace(
+        shader.fragmentShader = earthSurfaceShader() + shader.fragmentShader.replace(
           '#include <map_fragment>',
           '#include <map_fragment>\nvec3 journeyTexel = diffuseColor.rgb;\ndiffuseColor.rgb = vec3(1.0);'
         ).replace(
@@ -313,10 +310,10 @@
           'journeyHeight(texture2D(map, vec2(fract(vUv.x + journeyTexelStep.x), vUv.y)).rgb),\n' +
           'journeyHeight(texture2D(map, vec2(vUv.x, clamp(vUv.y + journeyTexelStep.y, 0.0, 1.0))).rgb),\n' +
           'journeyHeight(texture2D(map, vec2(vUv.x, clamp(vUv.y - journeyTexelStep.y, 0.0, 1.0))).rgb));\n' +
-          'outgoingLight = journeyBlueSurface(journeyTexel, outgoingLight, journeyNeighbors);\n#include <output_fragment>'
+          'outgoingLight = journeySurface(journeyTexel, outgoingLight, journeyNeighbors);\n#include <output_fragment>'
         );
       };
-      earth.material.customProgramCacheKey = function () { return 'journey-ocean-land-surface-v5'; };
+      earth.material.customProgramCacheKey = function () { return 'journey-natural-surface-v1'; };
       world.add(earth);
       scene.add(new THREE.AmbientLight(0xffffff, surfaceLighting.ambient));
       var sun = new THREE.DirectionalLight(0xffffff, surfaceLighting.directional);
@@ -389,7 +386,6 @@
     if (visible) invalidate();
   }, { rootMargin: '100px' }).observe(canvas.parentNode);
   document.addEventListener('visibilitychange', invalidate);
-  horizon.addEventListener('change', function () { select(active); });
   motion.addEventListener('change', function () {
     // Settle the current interaction, retaining its city or neutral context.
     if (motion.matches) { rotation.x = target.x; rotation.y = target.y; }
@@ -511,7 +507,7 @@
       var source = (Math.min(fallbackHeight - 1, Math.floor(v * fallbackHeight)) * fallbackWidth + Math.floor(u * fallbackWidth)) * 4;
       var pixel = (y * size + x) * 4;
       var light = surfaceLighting.ambient + surfaceLighting.directional * Math.max(0, (-3 * nx + 4 * ny + 5 * nz) / Math.sqrt(50));
-      fallbackBlueSurface(fallbackPixels, source, light, output.data, pixel);
+      fallbackSurface(fallbackPixels, source, light, output.data, pixel);
       output.data[pixel + 3] = 255;
     }
     fallbackContext.putImageData(output, 0, 0);

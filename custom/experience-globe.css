@@ -149,7 +149,7 @@
     border-radius: 12px 12px 0 0;
     background: var(--theme-bg, #fff);
   }
-  /* The globe closes the card as a planet on the horizon. */
+  /* The globe closes the card. */
   .experience-page #journey.am-journey-companion .am-exp-globe-w {
     width: var(--card-width);
     max-width: none;
@@ -162,11 +162,10 @@
     background: linear-gradient(var(--theme-bg, #fff), #dbe7ff);
   }
   .experience-page #journey #am-globe {
-    position: absolute;
-    top: -11px;
-    left: 5.5%;
-    width: 89%;
+    width: auto;
+    height: 100%;
     max-width: none;
+    margin: 0 auto;
   }
   .experience-page #journey.am-journey-companion .am-globe-caption {
     position: absolute;
