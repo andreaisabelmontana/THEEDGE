@@ -138,13 +138,12 @@
 .is-book :is(.fav-top, .fav-bottom) { background: repeating-linear-gradient(0deg, #f3ead7 0 2px, #d9cdb4 2px 3px); }
 .is-album .fav-spine, :is(.is-film, .is-game) .fav-spine { font-size: 0; }
 
-/* Books. The cover and the pages hang on the spine, at the left. Near the visitor the book
-   opens a little: the cover lifts, the pages drop back and the loose ones between flutter. */
+/* Books. The cover and the pages hang on the spine, at the left. A book stays shut until it
+   is pointed at: then the cover lifts, the pages drop back and the loose ones between flutter. */
 .is-book .fav-box { --open: 0; }
-.is-book.is-open .fav-box { --open: 1; transform: rotateY(-6deg) rotateX(-5deg); }
-.is-book.is-open.is-front .fav-box { transform: translateZ(50px) rotateY(-9deg) rotateX(-6deg); }
-.is-book.is-open.is-front:hover .fav-box { --open: 1.7; transform: translateZ(80px) rotateY(-6deg) rotateX(-6deg); }
-.fav-stage[data-view="table"] .is-book.is-open.is-front .fav-box { transform: translateZ(150px) rotateY(-15deg) rotateX(-6deg); }
+.is-book:is(:hover, :focus-visible) .fav-box { --open: 1.2; transform: rotateY(-6deg) rotateX(-5deg); }
+.is-book.is-front:is(:hover, :focus-visible) .fav-box { transform: translateZ(80px) rotateY(-8deg) rotateX(-6deg); }
+.fav-stage[data-view="table"] .is-book.is-front:is(:hover, :focus-visible) .fav-box { transform: translateZ(150px) rotateY(-15deg) rotateX(-6deg); }
 .fav-lid, .fav-pages, .fav-leaf {
   position: absolute;
   inset: 0;
@@ -163,7 +162,7 @@
 .fav-page { inset: calc(3 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)) 0; background: linear-gradient(90deg, #cfc3a8, #f4ecdb 22%); transform: translateZ(calc(var(--d) * .14)); }
 /* Each loose page is two strips, so it bends while it moves. */
 .fav-leaf { display: none; top: calc(3 * var(--u)); bottom: calc(3 * var(--u)); }
-.is-open .fav-leaf { display: block; transform: translateZ(calc(var(--d) * var(--z))) rotateY(calc(var(--open) * var(--a))); animation: fav-flutter var(--s) ease-in-out var(--s-off) infinite alternate; }
+.fav-item:is(:hover, :focus-visible) .fav-leaf { display: block; transform: translateZ(calc(var(--d) * var(--z))) rotateY(calc(var(--open) * var(--a))); animation: fav-flutter var(--s) ease-in-out var(--s-off) infinite alternate; }
 .fav-leaf::before, .fav-leaf::after {
   content: "";
   position: absolute;
@@ -181,7 +180,7 @@
 @keyframes fav-flutter { from { rotate: y -1.6deg; } to { rotate: y 1.8deg; } }
 @keyframes fav-curl { from { transform: rotateY(-9deg); } to { transform: rotateY(11deg); } }
 @starting-style {
-  .is-open .fav-leaf { transform: rotateY(0); }
+  .fav-item:is(:hover, :focus-visible) .fav-leaf { transform: rotateY(0); }
 }
 /* Slides out of the cover in front: a record from its sleeve, a disc from its case. */
 .fav-disc {
@@ -225,5 +224,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fav-box, .fav-disc, .fav-lid, .fav-pages, .fav-leaf, .fav-stage, .fav-ring, .fav-views :is(button, svg) { transition: none; }
-  .is-open .fav-leaf, .fav-leaf::after { animation: none; }
+  .fav-leaf, .fav-leaf::after { animation: none !important; }
 }

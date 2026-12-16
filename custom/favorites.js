@@ -38,11 +38,11 @@
     ['film', 'How to Train Your Dragon', 'Dean DeBlois and Chris Sanders', 2010, '#25364d', wikiImage + '9/99/How_to_Train_Your_Dragon_Poster.jpg', wiki + 'How_to_Train_Your_Dragon_(2010_film)'],
     ['album', 'The Rise and Fall of a Midwest Princess', 'Chappell Roan', 2023, '#8f2f4d', apple + 'Music126/v4/42/a0/c5/42a0c5e6-6b98-f1f9-7d6b-6d6c61aba562/23UMGIM84225.rgb.jpg/500x500bb.jpg', album + 'the-rise-and-fall-of-a-midwest-princess/1707412988'],
     ['book', 'The Seven Husbands of Evelyn Hugo', 'Taylor Jenkins Reid', 2017, '#14534a', apple + 'Publication126/v4/1e/f4/8b/1ef48b3d-5a62-27a5-2853-0ed8dffe46d4/9781501139246.jpg/600x600bb.jpg', wiki + 'The_Seven_Husbands_of_Evelyn_Hugo'],
-    ['film', 'Bend It Like Beckham', 'Gurinder Chadha', 2002, '#a33a2c', wikiImage + '1/1c/Bend_It_Like_Beckham_movie.jpg', wiki + 'Bend_It_Like_Beckham'],
+    ['film', "She's the Man", 'Andy Fickman', 2006, '#3d7f4b', wikiImage + '6/60/She%27s_the_man_poster.jpg', wiki + 'She%27s_the_Man'],
     ['album', 'Dónde están los ladrones?', 'Shakira', 1998, '#8c3a58', apple + 'Music115/v4/e5/6d/96/e56d9688-0239-7c8f-f907-7614c0f9860b/mzi.uffuznlo.jpg/500x500bb.jpg', album + 'dónde-están-los-ladrones/192682818'],
     ['book', 'The Lightning Thief', 'Rick Riordan', 2005, '#1d5f61', apple + 'Publication211/v4/1c/7a/e6/1c7ae68e-a0c7-5a15-0250-8ea580fb7dc9/1056002676.jpg/600x600bb.jpg', wiki + 'The_Lightning_Thief'],
     ['film', 'The Body', 'Quinn Shephard', 2026, '#3b1a20', wikiImage + '0/00/The_Body_Final_Poster.png', wiki + 'The_Body_(TV_series)'],
-    ['album', 'How to Save a Life', 'The Fray', 2005, '#4a2f20', apple + 'Music124/v4/1a/6c/0f/1a6c0f8b-0156-3428-93af-fae481fac7d9/dj.jmgcmbga.jpg/500x500bb.jpg', album + 'how-to-save-a-life/385629502'],
+    ['album', 'Moon Music', 'Coldplay', 2024, '#2b3550', apple + 'Music211/v4/af/3c/0f/af3c0fe2-1c4f-8499-67a8-14a8e41fdbf8/5021732410535.jpg/500x500bb.jpg', album + 'moon-music/1751728791'],
     ['book', 'From the Mixed-Up Files of Mrs. Basil E. Frankweiler', 'E. L. Konigsburg', 1967, '#8d1a1f', apple + 'Publication118/v4/73/4d/fc/734dfc8a-3714-694f-7334-a8c97fd4bedb/9781442431263.jpg/600x600bb.jpg', wiki + 'From_the_Mixed-Up_Files_of_Mrs._Basil_E._Frankweiler'],
     ['film', 'Mamma Mia!', 'Phyllida Lloyd', 2008, '#1f6fae', wikiImage + '9/95/Mamma_Mia_%282008%29_US_poster.jpg', wiki + 'Mamma_Mia!_(film)'],
     ['album', 'you seem pretty sad for a girl so in love', 'Olivia Rodrigo', 2026, '#84a0ac', apple + 'Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/500x500bb.jpg', album + 'you-seem-pretty-sad-for-a-girl-so-in-love/6779097512'],
@@ -215,7 +215,6 @@
       node.style.transform = 'translate3d(' + pose.x.toFixed(1) + 'px,' + pose.y.toFixed(1) + 'px,' + pose.z.toFixed(1) + 'px) rotateY(' +
         pose.ry.toFixed(2) + 'deg) rotateX(' + pose.rx.toFixed(2) + 'deg) scale3d(' + [pose.s, pose.s, pose.s].map(function (s) { return s.toFixed(4); }) + ')';
       node.style.setProperty('--dim', (.36 * (1 - pose.facing)).toFixed(3));
-      if (favorites[i][0] === 'book') node.classList.toggle('is-open', view === 'table' ? i === front : pose.facing > .7);
     });
     if (front < 0 || (view !== 'table' && morph === 1)) describe(nearest);
   }
