@@ -11,13 +11,23 @@
   const base='https://projects.elkanodata.com/WIP/unhq-space/audio/';
   const buffers=new Map(),pending=new Map(),failed=new Set();
   let engine,last=-Infinity,playing,timelineFallback;
+  let hovered=null,mouse=null,recheck=0,late=0;
+  // The recordings open with about a tenth of a second of silence. Skipping it lets the
+  // tick land with the hover, before a quick move to the next card could cut it off.
+  function skipSilence(data){
+    const samples=data.getChannelData(0);
+    let peak=0;
+    for(const value of samples)peak=Math.max(peak,Math.abs(value));
+    const first=samples.findIndex(value=>Math.abs(value)>peak*.05);
+    return {data,from:Math.max(0,first/data.sampleRate-.004)};
+  }
   function load(name){
     if(buffers.has(name))return Promise.resolve(buffers.get(name));
     if(pending.has(name))return pending.get(name);
     const request=fetch(base+name+'.mp3',{credentials:'omit',referrerPolicy:'no-referrer'})
       .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();})
       .then(bytes=>engine.decodeAudioData(bytes))
-      .then(data=>{buffers.set(name,data);return data;})
+      .then(data=>{const sound=skipSilence(data);buffers.set(name,sound);return sound;})
       .catch(()=>{failed.add(name);return null;}).finally(()=>pending.delete(name));
     pending.set(name,request);
     return request;
@@ -28,32 +38,65 @@
     if(engine.state!=='running')engine.resume().catch(()=>{});
     return true;
   }
-  function play(buffer){
-    if(!buffer||document.hidden||engine?.state!=='running')return;
+  function play(sound,volume=.15){
+    if(!sound||document.hidden||engine?.state!=='running')return;
     const now=engine.currentTime;
     if(now-last<.1)return;
     last=now;
     if(playing){try{playing.stop();}catch{}}
     const cue=engine.createBufferSource(),gain=engine.createGain();
-    cue.buffer=buffer;
-    gain.gain.value=.15;
+    cue.buffer=sound.data;
+    gain.gain.value=volume;
     cue.connect(gain);gain.connect(engine.destination);
     cue.onended=()=>{cue.disconnect();gain.disconnect();if(playing===cue)playing=null;};
-    playing=cue;cue.start();
+    playing=cue;cue.start(0,sound.from);
   }
   function fallbackTimelineTick() {
     if (timelineFallback) return timelineFallback;
     const rate = engine.sampleRate;
     const length = Math.ceil(rate * .065);
-    timelineFallback = engine.createBuffer(1, length, rate);
-    const samples = timelineFallback.getChannelData(0);
+    const data = engine.createBuffer(1, length, rate);
+    const samples = data.getChannelData(0);
     for (let i = 0; i < length; i++) {
       const time = i / rate;
       const envelope = Math.min(1, time / .002) * Math.exp(-time * 90);
       const phase = 2 * Math.PI * (1350 * time - 4500 * time * time);
       samples[i] = envelope * (.65 * Math.sin(phase) + .23 * Math.sin(phase * 2.04));
     }
-    return timelineFallback;
+    return timelineFallback = { data, from: 0 };
+  }
+  function soundTarget(node){
+    const button=node instanceof Element?node.closest(buttons):null;
+    return button&&!button.closest('[data-no-hover-sound], [inert], [aria-disabled="true"]')?button:null;
+  }
+  function tick(){
+    if(!hovered||engine?.state!=='running')return;
+    const wait=last+.1-engine.currentTime;
+    if(wait>0){late=setTimeout(tick,wait*1000);return;}
+    if(!buffers.has('mouse')&&!failed.has('mouse')){
+      const target=hovered,asked=performance.now();
+      load('mouse').then(()=>{if(hovered===target&&performance.now()-asked<400)tick();});
+      return;
+    }
+    // The recording is much quieter than the backup tone.
+    const sound=buffers.get('mouse');
+    play(sound||fallbackTimelineTick(),sound?.3:.15);
+  }
+  function enter(target){
+    if(target===hovered)return;
+    const from=hovered;
+    hovered=target;
+    clearTimeout(late);
+    // Going from a button back to the card around it is not a new hover.
+    if(!target||(from&&target.contains(from)))return;
+    if(target.matches(languages)){if(engine?.state==='running')load('numbers');return;}
+    tick();
+  }
+  // Smooth scrolling moves the cards by script, and the browser is slow to report which
+  // card is now under a resting mouse. Look there directly while the page moves.
+  function lookUnderMouse(){
+    recheck=0;
+    if(mouse&&!document.hidden)enter(soundTarget(document.elementFromPoint(mouse.x,mouse.y)));
   }
   function prepare(e){
     if(!e.isTrusted||!unlock())return;
@@ -75,12 +118,18 @@
     }
     if(performance.now()-time<300)play(buffers.get('numbers')||fallbackTimelineTick());
   },true);
-  document.addEventListener('pointerover',e=>{
-    if(e.pointerType!=='mouse'||document.hidden||!engine||engine.state!=='running')return;
-    const button=e.target instanceof Element?e.target.closest(buttons):null;
-    if(!button||button.closest('[data-no-hover-sound], [inert], [aria-disabled="true"]'))return;
-    if(e.relatedTarget instanceof Node&&button.contains(e.relatedTarget))return;
-    if(button.matches(languages)){load('numbers');return;}
-    play(buffers.get('mouse')||(failed.has('mouse')?fallbackTimelineTick():null));
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse')mouse={x:e.clientX,y:e.clientY};
   },{passive:true});
+  document.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse')return;
+    mouse={x:e.clientX,y:e.clientY};
+    enter(soundTarget(e.target));
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{
+    if(e.pointerType==='mouse'&&!e.relatedTarget){mouse=null;enter(null);}
+  },{passive:true});
+  addEventListener('scroll',()=>{
+    if(mouse&&!recheck)recheck=setTimeout(lookUnderMouse,80);
+  },{passive:true,capture:true});
 })();
