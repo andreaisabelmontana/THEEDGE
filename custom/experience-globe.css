@@ -162,7 +162,7 @@
   .experience-page #journey.am-journey-companion .am-exp-globe-w {
     width: var(--card-width);
     max-width: none;
-    height: clamp(100px, calc(100svh - 17vw - 298px), min(14.5vw, 230px));
+    height: clamp(120px, calc(100svh - 17vw - 235px), min(20vw, 340px));
     margin: 0 auto;
     overflow: hidden;
     border: 1px solid var(--theme-line, var(--career-line));

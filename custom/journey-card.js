@@ -47,7 +47,7 @@
       poster: root + 'custom/leadership/ryanair-datathon.webp', label: ['Ryanair datathon', 'Datathon de Ryanair', 'Ryanair-Datathon']
     }] },
     gdg: { org: 'Google Developer Groups', logo: logos + 'gdg-symbol.svg', media: [{
-      poster: root + 'custom/contact-photo-assets/google-developers-summit.webp', label: ['Community Leads Summit', 'Community Leads Summit', 'Community Leads Summit']
+      poster: root + 'custom/leadership/gdg-hackathon.webp', label: ['GDG hackathon', 'Hackathon de GDG', 'GDG-Hackathon']
     }] }
   };
 
