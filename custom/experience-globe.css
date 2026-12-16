@@ -162,6 +162,9 @@
       url("stars-near.svg") 12% 8%,
       url("stars-far.svg") 64% 0,
       radial-gradient(ellipse 80% 46% at 54% 26%, #2450a34d, transparent 72%),
+      radial-gradient(ellipse 62% 30% at 12% 74%, #2f6fe066, transparent 74%),
+      radial-gradient(ellipse 56% 28% at 96% 62%, #7a55e84d, transparent 74%),
+      radial-gradient(ellipse 60% 24% at 78% 96%, #1f9fc04d, transparent 74%),
       linear-gradient(transparent 60%, #101e4a),
       #070b1b;
   }
@@ -212,7 +215,7 @@
     width: min(100cqw, 106cqh);
     max-width: none;
     height: auto;
-    margin: 0 0 -19cqh;
+    margin: 0 0 -25cqh; /* the Earth glows through the top of the glass */
   }
   .experience-page #journey.am-journey-companion .am-globe-caption {
     position: absolute;
@@ -223,8 +226,7 @@
   }
   html[data-theme] .experience-page #journey.am-journey-companion .am-globe-caption a { color: #9db2e4; }
 
-  /* The card: photo and name first, then the work. The photo pops out at the top
-     and the glass swells around it; journey-card.js draws that outline. */
+  /* The card: photo and name first, then the work. The round photo sticks out at the top. */
   .experience-page .am-profile-card {
     position: relative;
     flex: none;
@@ -233,32 +235,47 @@
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
-    padding: 12px;
-    border-radius: 26px;
-    box-shadow: 0 24px 44px -12px rgb(2 7 22 / .75);
+    padding: 14px;
+    border-radius: 28px;
+    box-shadow: 0 30px 56px -16px rgb(1 5 18 / .8), 0 3px 12px rgb(1 5 18 / .3);
     transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform .45s cubic-bezier(.2, .75, .25, 1);
     animation: am-card-float 8s ease-in-out infinite;
   }
-  /* Clear glass: space shows through, and the edge bends what is behind it
-     (journey-card.js adds the bending where the browser can do it). */
+  /* Frosted glass: the Earth and the sky glow through it. The grain is the frost. */
   .experience-page .am-profile-glass {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.36'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E");
     display: block;
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: 26px;
-    background: rgb(38 58 112 / .94);
+    border-radius: inherit;
+    background: var(--grain), rgb(52 74 130 / .94);
   }
-  .experience-page .am-profile-glass.is-shaped { top: -47px; border-radius: 0; }
-  .experience-page .am-profile-glass svg { display: block; width: 100%; height: 100%; fill: none; }
-  .experience-page .am-profile-glass .is-soft { filter: blur(5px); }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .experience-page .am-profile-glass {
-      background: linear-gradient(158deg, rgb(206 226 255 / .26) 0%, rgb(120 158 236 / .12) 34%, rgb(96 136 224 / .1) 66%, rgb(184 210 255 / .2) 100%);
-      -webkit-backdrop-filter: blur(5px) saturate(1.5) brightness(.92);
-      backdrop-filter: blur(5px) saturate(1.5) brightness(.92);
+      background: var(--grain), linear-gradient(168deg, rgb(226 237 255 / .3), rgb(190 211 255 / .15) 34%, rgb(176 200 255 / .12) 70%, rgb(206 222 255 / .2));
+      -webkit-backdrop-filter: blur(11px) saturate(1.6) brightness(1.08);
+      backdrop-filter: blur(11px) saturate(1.6) brightness(1.08);
     }
+  }
+  /* Its polished edge: a hairline of light that turns with the pointer, and a faint glow inside. */
+  .experience-page .am-profile-glass::before,
+  .experience-page .am-profile-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .experience-page .am-profile-glass::before {
+    padding: 1.3px;
+    background: linear-gradient(calc(140deg + var(--light, 0deg)), #fff, rgb(255 255 255 / .5) 16%, rgb(214 228 255 / .16) 42%, rgb(214 228 255 / .14) 62%, rgb(255 255 255 / .45) 84%, rgb(255 255 255 / .95));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .experience-page .am-profile-glass::after {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 18px 26px -20px rgb(255 255 255 / .6), inset 0 -14px 24px -18px rgb(190 213 255 / .5);
   }
   .experience-page .am-profile-banner {
     display: block;
@@ -270,7 +287,7 @@
     overflow: hidden;
     border-radius: 16px;
     background: #0a1430;
-    box-shadow: 0 0 0 1px rgb(222 236 255 / .3), 0 8px 22px rgb(3 8 26 / .45);
+    box-shadow: 0 0 0 1px rgb(222 236 255 / .22), 0 8px 20px -6px rgb(1 5 18 / .5);
   }
   .experience-page .am-profile-banner-media > * {
     position: absolute;
@@ -284,6 +301,7 @@
   }
   .experience-page .am-profile-banner-media > .is-shown { opacity: 1; }
   .experience-page .am-profile-banner-media > .is-portrait { object-fit: contain; background: #101828; }
+  .experience-page .am-profile-banner-media > .is-paper { box-sizing: border-box; object-fit: contain; padding: 10px 10px 34px; background: #e9efff; }
   .experience-page .am-profile-banner-media > .is-logo { object-fit: contain; padding: 15% 30%; background: #f2f6ff; }
   .experience-page .am-profile-caption {
     position: absolute;
@@ -301,11 +319,10 @@
   .experience-page .am-profile-caption[hidden] { display: none; }
   .experience-page .am-profile-photo {
     position: relative;
-    width: 92px;
-    height: 92px;
-    margin: -50px 0 0 -3px;
-    border: 2px solid rgb(255 255 255 / .92);
-    box-shadow: 0 4px 14px rgb(3 8 26 / .45);
+    width: 108px;
+    height: 108px;
+    margin: -62px 0 0 4px;
+    box-shadow: 0 10px 22px -4px rgb(1 5 18 / .6);
   }
   .experience-page .am-profile-card :is(.am-profile-body, .am-profile-org) { text-shadow: 0 1px 3px rgb(6 12 34 / .55); }
   .experience-page .am-profile-card .am-profile-name { color: #fff; font-size: 18px; font-weight: 650; }
