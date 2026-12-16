@@ -1,0 +1,74 @@
+/* The small record player in the margin of Contact (right) and Projects (left).
+   Wide windows: it travels down the margin with the page. Narrower ones: a short strip in the page. */
+.record { --ink: #1b1425; --soft: #615569; --key: #164cc9; --deck: 150px;
+  box-sizing: border-box; font-family: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif; color: var(--ink); }
+.record[hidden], .record [hidden], .record-chip[hidden] { display: none !important; }
+.record p { margin: 0; }
+.projects-page .record { --ink: #f3f6ff; --soft: #b4c1e2; --key: #a9cfff; }
+
+.record-deck { position: relative; isolation: isolate; display: block; width: var(--deck); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.record-deck > img { display: block; width: 100%; height: auto; }
+.record-label { position: absolute; left: 41.44%; top: 38.02%; width: 18.3%; aspect-ratio: 1; transform: translate(-50%, -50%) scaleY(.7956); mix-blend-mode: multiply; pointer-events: none; }
+.record-label svg { display: block; width: 100%; height: 100%; }
+.record-arm { position: absolute; inset: 0; background: 0 0 / 400% 400% no-repeat; pointer-events: none; }
+.record-deck:focus-visible, .record-keys button:focus-visible, .record-chip:focus-visible { outline: 2px solid var(--key, #a9cfff); outline-offset: 4px; border-radius: 12px; }
+
+.record-song { display: grid; gap: 1px; line-height: 1.25; }
+.record-title { font-size: 15px; font-weight: 650; text-wrap: balance; }
+.record-artist { font-size: 13px; color: var(--soft); }
+.record-fact, .record-note { font-size: 12.5px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
+.record-note a { color: var(--key); }
+.record-keys { display: flex; align-items: center; gap: 2px; }
+.record-keys button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--soft); cursor: pointer; transition: color .2s; }
+.record-keys button:hover { color: var(--key); }
+.record-keys svg { width: 15px; height: 15px; fill: currentColor; }
+.record-keys .record-play { color: var(--ink); }
+.record-play svg { width: 20px; height: 20px; }
+.record-play svg + svg, .record.is-playing .record-play svg:first-child { display: none; }
+.record.is-playing .record-play svg + svg { display: block; }
+
+/* YouTube's player needs 200 × 200 px and nothing on top of it: it is the record's sleeve */
+.record-sleeve { width: 200px; height: 200px; overflow: hidden; border-radius: 6px; background: #05070f; box-shadow: 0 10px 26px #0b163840; opacity: 0; transition: opacity .35s; }
+.record.is-open .record-sleeve { opacity: 1; }
+.record-sleeve iframe { display: block; width: 200px; height: 200px; border: 0; }
+
+.record-chip { position: fixed; left: 14px; bottom: 14px; z-index: 60; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; box-shadow: 0 4px 16px #0b163866; }
+.record-chip svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.record-chip::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(125deg, #fff3, transparent 38% 62%, #fff2); pointer-events: none; }
+
+/* ---- strip ---- */
+.record { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; gap: 4px 20px; --deck: 112px; }
+.record-sleeve { margin-left: 12px; }
+.record-text { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 2px 14px; }
+.record-fact, .record-note { grid-column: 1 / -1; }
+.projects-page .record { margin: 0 0 18px; }
+.contact-page .record { grid-column: 1 / -1; width: fit-content; max-width: 100%; margin-inline: auto; }
+@media (max-width: 620px) {
+  .record { grid-template-columns: auto minmax(0, 1fr); gap: 14px; --deck: 104px; }
+  .record-text { grid-template-columns: minmax(0, 1fr) auto; }
+  .record-sleeve { grid-column: 1 / -1; justify-self: center; margin-left: 0; }
+}
+.projects-page .project-browser:has(> #art-gallery:not([hidden])) > .record:not(.is-open) { display: none; }
+
+/* ---- margin ---- */
+@media (min-width: 1480px) {
+  .contact-page .record, .projects-page .project-browser:has(> #project-grid[data-layout="horizontal"]:not([hidden])) > .record {
+    position: sticky; top: clamp(96px, 26vh, 250px); z-index: 2; display: grid; grid-template-columns: 200px; justify-items: center; justify-content: center; gap: 6px; text-align: center; --deck: 168px;
+  }
+  .contact-page .record .record-text, .projects-page .project-browser:has(> #project-grid[data-layout="horizontal"]:not([hidden])) > .record .record-text { grid-template-columns: 1fr; justify-items: center; gap: 2px; }
+  .record .record-fact { max-width: 23ch; margin-top: 4px; }
+  .record .record-sleeve { margin: 12px 0 0; }
+
+  /* Contact: a third column beside the rows, as tall as they are */
+  body.contact-page .am-contact > .c.am-exp { --side: calc((100vw - 1135px) / 2); --rail: max(226px, var(--side)); width: auto; margin: 0 0 0 var(--side); grid-template-columns: 300px minmax(0, 1fr) calc(var(--rail) - 60px); }
+  .contact-page .record { --deck: 124px; grid-column: 3; grid-row: 1 / span 2; align-self: start; width: var(--rail); max-width: none; margin: 0 0 0 -60px; }
+
+  /* Projects: a float without width, so the list keeps its place; the list moves over a little where the margin is short */
+  .projects-page .project-browser { --shift: max(0px, calc((1546px - 100vw) / 2)); }
+  .projects-page #project-grid[data-layout="horizontal"] { margin-left: calc(60px + var(--shift)); margin-right: 0; }
+  .projects-page .project-browser:has(> #project-grid[data-layout="horizontal"]:not([hidden])) > .record {
+    --x: calc(var(--shift) / 2 - (100vw - 1095px) / 4 - 40px);
+    float: left; width: 200px; margin: 28px calc(-200px - var(--x)) 0 var(--x);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .record-sleeve { transition: none; } }
