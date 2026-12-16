@@ -1,4 +1,4 @@
-/* Contact: copy the email, Madrid's current time, and the toy figure's outfits. */
+/* Contact: copy the email, Madrid's current time, and the waving toy pilot. */
 (() => {
   'use strict';
   const copy = document.querySelector('[data-copy-email]');
@@ -25,24 +25,19 @@
     clock.parentElement.hidden = false;
   }
 
-  const figure = document.querySelector('[data-lego]');
-  if (!figure) return;
-  const body = figure.querySelector('.lego-body'), hand = figure.querySelector('.lego-hand');
-  const folder = body.getAttribute('src').replace(/[^/]+$/, '');
-  const outfits = ['vest', 'fleece', 'cap', 'headset', 'astronaut'];
-  const src = (name) => folder + name + '.webp';
-  const load = (name) => { const image = new Image(); image.src = src(name); return image.decode().catch(() => {}); };
-  const handFor = (name) => (name === 'astronaut' ? 'glove' : 'hand');
-  let index = 0;
-  const preload = () => ['glove', ...outfits].forEach(load);
-  figure.addEventListener('pointerenter', preload, { once: true });
-  figure.addEventListener('focus', preload, { once: true });
-  figure.addEventListener('click', async () => {
-    index = (index + 1) % outfits.length;
-    const name = outfits[index];
-    await Promise.all([load(name), load(handFor(name))]);
-    if (outfits[index] !== name) return; // a newer click won
-    body.src = src(name);
-    hand.src = src(handFor(name));
-  });
+  // The toy pilot's hand turns in its socket: 17 pictures side by side, moved one frame at a time.
+  const hand = document.querySelector('[data-toy-hand]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (hand && hand.animate) {
+    const frames = 17, steps = 252, swings = 3, waving = .45; // share of the loop spent waving
+    const wave = hand.animate(Array.from({ length: steps }, (_, i) => {
+      const t = Math.min(1, i / steps / waving);
+      const ease = Math.min(1, t * 6, (1 - t) * 6);
+      const frame = Math.round((frames - 1) / 2 * (1 - ease * Math.sin(t * swings * 2 * Math.PI)));
+      return { transform: `translateX(${-100 * frame / frames}%)`, easing: 'step-end' };
+    }), { duration: 4200, iterations: Infinity });
+    const sync = () => (calm.matches ? wave.cancel() : wave.play());
+    calm.addEventListener('change', sync);
+    sync();
+  }
 })();
