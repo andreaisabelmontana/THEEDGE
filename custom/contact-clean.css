@@ -261,12 +261,8 @@ body.contact-page .s.am-contact > #stargazing {
 @media(max-width:600px){body.contact-page .s.am-contact > #stargazing{min-height:68svh;}#stargazing > .am-contact-orbit-credit{max-width:50%;text-align:left;}}
 
 
-/* Keep the star scene behind the raised top of the Contact footer card. */
+/* Keep the favorites section behind the raised top of the Contact footer card. */
 body.contact-page { --contact-star-overlap:clamp(70px,8vw,140px); }
-body.contact-page .s.am-contact > #stargazing {
-  min-height:calc(min(92svh,960px) + var(--contact-star-overlap));
-  padding-bottom:calc(clamp(75px,13vw,155px) + var(--contact-star-overlap));
-}
 body.contact-page #stargazing > .am-contact-orbit-credit {
   bottom:calc(clamp(14px,3vw,35px) + var(--contact-star-overlap));
 }
@@ -282,7 +278,6 @@ html[data-theme] body.contact-page #contact.is-footer .footer-bg-gradient {
 }
 @media(max-width:600px) {
   body.contact-page { --contact-star-overlap:80px; }
-  body.contact-page .s.am-contact > #stargazing { min-height:calc(68svh + var(--contact-star-overlap)); }
 }
 
 /* Give the biography the same type, baseline and divider as the contact details. */
