@@ -11,7 +11,7 @@ IE University (expected July 2028). Static site, deployed to GitHub Pages.
 | --- | --- |
 | `/` | Landing page with the WebGL portrait |
 | `/online/` | Project index, filterable by subject |
-| `/online/<project>/` | Case studies: GLOBO, NoteCrafted, Top Living, 3D Anatomy, Robopreneur, DJESTHESIA, Sona, Ladybug Girl, Alma de María, OptiTrack, Isolation, Arcade, Polar Club |
+| `/online/<project>/` | Case studies: GLOBO, Boletín, NoteCrafted, Top Living, 3D Anatomy, Robopreneur, DJESTHESIA, Sona, Ladybug Girl, Alma de María, OptiTrack, Isolation, Arcade, Polar Club |
 | `/experience/` | Work, research, education, leadership, certificates, skills |
 | `/contact/` | Contact details and internship availability |
 | `/coursework/` | University coursework |

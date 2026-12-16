@@ -1,0 +1,24 @@
+.dd-totals { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1px; margin:0 0 22px; background:var(--theme-line); border:1px solid var(--theme-line); border-radius:12px; overflow:hidden; }
+.dd-totals div { display:flex; flex-direction:column-reverse; justify-content:flex-end; background:#fff; padding:16px 18px; }
+.dd-totals dt { font-size:13.5px; line-height:1.35; color:var(--theme-muted); }
+.dd-totals dd { margin:0 0 2px; font-size:30px; font-weight:650; line-height:1.1; color:var(--theme-ink); }
+.dd-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.dd-tools button { font:inherit; font-size:14px; padding:9px 15px; border:1px solid var(--theme-line-strong); border-radius:100px; background:#fff; color:var(--theme-ink); cursor:pointer; }
+.dd-tools button[aria-pressed=true] { background:var(--theme-accent); border-color:var(--theme-accent); color:#fff; }
+.dd-tools input { font:inherit; font-size:16px; flex:1 1 200px; min-width:0; padding:8px 15px; border:1px solid var(--theme-line-strong); border-radius:100px; background:#fff; color:var(--theme-ink); }
+.dd-table { max-height:430px; overflow:auto; border:1px solid var(--theme-line); border-radius:12px; background:#fff; }
+.dd-table table { width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.4; text-align:left; color:var(--theme-ink); }
+.dd-table th { position:sticky; top:0; background:#f7f9fe; font-size:13px; font-weight:650; }
+.dd-table :is(th,td) { padding:11px 16px; border-bottom:1px solid var(--theme-line); vertical-align:top; }
+.dd-table b { display:block; font-weight:600; }
+.dd-table small { display:block; font-size:12.5px; color:var(--theme-muted); overflow-wrap:anywhere; }
+.dd-tag { display:inline-block; white-space:nowrap; font-size:13px; font-weight:600; padding:2px 10px; border-radius:100px; background:#e3f3e8; color:#14592c; }
+.dd-tag.is-duplicate { background:#fbe3e1; color:#8c1d18; }
+.dd-tag.is-review { background:#fdf0cf; color:#6b4700; }
+.dd-empty { padding:18px; margin:0; }
+@media(max-width:620px) {
+  .dd-totals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dd-totals div:first-child { grid-column:1 / -1; }
+  .dd-table table { font-size:13.5px; }
+  .dd-table :is(th,td) { padding:10px 11px; }
+}

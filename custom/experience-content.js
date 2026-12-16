@@ -18,15 +18,13 @@
     "es": "Gobierno de Bogotá",
     "de": "Stadtverwaltung Bogotá"
   },
-  "alcaldia-copy-start": {"en": "Designed dashboard prototypes for", "es": "Diseñé prototipos de tableros para", "de": "Entwarf Dashboard-Prototypen für"},
-  "alcaldia-copy-end": {"en": "with interactive maps, filters and 17 proposed indicators for Bogotá’s international cooperation reporting.", "es": "con mapas interactivos, filtros y 17 indicadores propuestos para los reportes de cooperación internacional de Bogotá.", "de": "mit interaktiven Karten, Filtern und 17 vorgeschlagenen Kennzahlen für die Berichterstattung zur internationalen Zusammenarbeit Bogotás."},
-  "alcaldia-analysis": {
-    "en": "Standardized 60+ cooperation records using Python and Excel and helped turn the analysis into two briefs for policy and partnership planning.",
-    "es": "Estandaricé más de 60 registros de cooperación con Python y Excel y contribuí a convertir el análisis en dos informes para orientar la planificación de políticas y alianzas.",
-    "de": "Standardisierte über 60 Kooperationsdatensätze mit Python und Excel und wirkte an zwei Kurzberichten für die Politik- und Partnerschaftsplanung mit."
-  },
-  "alcaldia-bulletin-start": {"en": "Prototyped a back-office workflow for the", "es": "Desarrollé un prototipo del flujo interno del", "de": "Entwickelte einen internen Workflow-Prototyp für den"},
-  "alcaldia-bulletin-end": {"en": "to collect, deduplicate and review opportunities before publication.", "es": "para recopilar, depurar y revisar convocatorias antes de publicarlas.", "de": ", um Ausschreibungen zu sammeln, Duplikate zu entfernen und sie vor der Veröffentlichung zu prüfen."},
+  "alcaldia-copy-start": {"en": "Built a", "es": "Desarrollé un", "de": "Entwickelte einen"},
+  "alcaldia-globo-link": {"en": "dashboard prototype for GLOBO", "es": "prototipo de tablero para GLOBO", "de": "Dashboard-Prototyp für GLOBO"},
+  "alcaldia-copy-end": {"en": "with a map, filters and definitions for 17 proposed indicators, using made-up data.", "es": "con mapa, filtros y definiciones de 17 indicadores propuestos, usando datos ficticios.", "de": "mit Karte, Filtern und Definitionen für 17 vorgeschlagene Kennzahlen, mit erfundenen Daten."},
+  "alcaldia-testing": {"en": "Tested GLOBO 2.0 and wrote a report comparing it with the current version.", "es": "Probé GLOBO 2.0 y escribí un informe que lo compara con la versión actual.", "de": "Testete GLOBO 2.0 und schrieb einen Bericht, der es mit der aktuellen Version vergleicht."},
+  "alcaldia-bulletin-start": {"en": "Prototyped", "es": "Desarrollé", "de": "Entwickelte"},
+  "alcaldia-bulletin-link": {"en": "a review workflow for the Boletín", "es": "un prototipo de revisión para el Boletín", "de": "einen Prüfablauf für den Boletín"},
+  "alcaldia-bulletin-end": {"en": "that removes repeated funding calls and flags unclear ones for a person.", "es": "que quita convocatorias repetidas y marca las dudosas para que alguien las revise.", "de": "als Prototyp, der doppelte Ausschreibungen entfernt und unklare zur Prüfung markiert."},
   "ie-campus-first": {
     "en": "Segovia · first year",
     "es": "Segovia · primer año",

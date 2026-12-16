@@ -1,0 +1,377 @@
+{
+ "note": "Invented sample data. No real organizations or calls.",
+ "listings": [
+  {
+   "id": "S01",
+   "title": "Andes Research Fellowship",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-1.example/andes-research-fellowship",
+   "deadline": "2027-01-01"
+  },
+  {
+   "id": "S02",
+   "title": "Blue River Community Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-2.example/blue-river-community-fund",
+   "deadline": "2027-02-08"
+  },
+  {
+   "id": "S03",
+   "title": "Young Filmmakers Prize",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-3.example/young-filmmakers-prize",
+   "deadline": "2027-03-15"
+  },
+  {
+   "id": "S04",
+   "title": "Green Roof Pilot Grants",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-4.example/green-roof-pilot-grants",
+   "deadline": "2027-04-22"
+  },
+  {
+   "id": "S05",
+   "title": "Open Data Summer School",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-5.example/open-data-summer-school",
+   "deadline": "2027-05-01"
+  },
+  {
+   "id": "S06",
+   "title": "Museum Exchange Residency",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-6.example/museum-exchange-residency",
+   "deadline": "2027-06-08"
+  },
+  {
+   "id": "S07",
+   "title": "Women in Robotics Scholarship",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-7.example/women-in-robotics-scholarship",
+   "deadline": "2027-07-15"
+  },
+  {
+   "id": "S08",
+   "title": "Urban Cycling Award",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-8.example/urban-cycling-award",
+   "deadline": "2027-08-22"
+  },
+  {
+   "id": "S09",
+   "title": "Public Health Seed Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-9.example/public-health-seed-fund",
+   "deadline": "2027-09-01"
+  },
+  {
+   "id": "S10",
+   "title": "Night Photography Contest",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-10.example/night-photography-contest",
+   "deadline": "2027-01-08"
+  },
+  {
+   "id": "S11",
+   "title": "Coastal Cities Forum",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-11.example/coastal-cities-forum",
+   "deadline": "2027-02-15"
+  },
+  {
+   "id": "S12",
+   "title": "Rural Teachers Programme",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-12.example/rural-teachers-programme",
+   "deadline": ""
+  },
+  {
+   "id": "S13",
+   "title": "Circular Fashion Challenge",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-13.example/circular-fashion-challenge",
+   "deadline": "2027-04-01"
+  },
+  {
+   "id": "S14",
+   "title": "Library Innovation Grants",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-14.example/library-innovation-grants",
+   "deadline": "2027-05-08"
+  },
+  {
+   "id": "S15",
+   "title": "Peacebuilding Short Course",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-15.example/peacebuilding-short-course",
+   "deadline": "2027-06-15"
+  },
+  {
+   "id": "S16",
+   "title": "Street Music Residency",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-16.example/street-music-residency",
+   "deadline": "2027-07-22"
+  },
+  {
+   "id": "S17",
+   "title": "Clean Air Data Prize",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-17.example/clean-air-data-prize",
+   "deadline": "2027-08-01"
+  },
+  {
+   "id": "S18",
+   "title": "Social Enterprise Accelerator",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-18.example/social-enterprise-accelerator",
+   "deadline": "2027-09-08"
+  },
+  {
+   "id": "S19",
+   "title": "Food Waste Grants",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-19.example/food-waste-grants",
+   "deadline": "2027-01-15"
+  },
+  {
+   "id": "S20",
+   "title": "Translation Fellowship",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-20.example/translation-fellowship",
+   "deadline": "2027-02-22"
+  },
+  {
+   "id": "S21",
+   "title": "Accessible Design Award",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-21.example/accessible-design-award",
+   "deadline": ""
+  },
+  {
+   "id": "S22",
+   "title": "Community Radio Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-22.example/community-radio-fund",
+   "deadline": "2027-04-08"
+  },
+  {
+   "id": "S23",
+   "title": "Climate Reporting Course",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-23.example/climate-reporting-course",
+   "deadline": "2027-05-15"
+  },
+  {
+   "id": "S24",
+   "title": "Mural Artists Open Call",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-24.example/mural-artists-open-call",
+   "deadline": "2027-06-22"
+  },
+  {
+   "id": "S25",
+   "title": "Water Labs Grant",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-25.example/water-labs-grant",
+   "deadline": "2027-07-01"
+  },
+  {
+   "id": "S26",
+   "title": "Youth Delegates Programme",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-26.example/youth-delegates-programme",
+   "deadline": "2027-08-08"
+  },
+  {
+   "id": "S27",
+   "title": "Children’s Book Prize",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-27.example/children-s-book-prize",
+   "deadline": "2027-09-15"
+  },
+  {
+   "id": "S28",
+   "title": "Heritage Crafts Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-28.example/heritage-crafts-fund",
+   "deadline": "2027-01-22"
+  },
+  {
+   "id": "S29",
+   "title": "Civic Tech Bootcamp",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-29.example/civic-tech-bootcamp",
+   "deadline": "2027-02-01"
+  },
+  {
+   "id": "S30",
+   "title": "Sports for Inclusion Grant",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-30.example/sports-for-inclusion-grant",
+   "deadline": "2027-03-08"
+  },
+  {
+   "id": "S31",
+   "title": "Young Filmmakers Prize",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://org-3.example/young-filmmakers-prize?utm_source=newsletter",
+   "deadline": "2027-03-15",
+   "duplicateOf": "S03"
+  },
+  {
+   "id": "S32",
+   "title": "Women in Robotics Scholarship",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://org-7.example/women-in-robotics-scholarship/",
+   "deadline": "2027-07-15",
+   "duplicateOf": "S07"
+  },
+  {
+   "id": "S33",
+   "title": "Public Health Seed Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-9.example/public-health-seed-fund#apply",
+   "deadline": "2027-09-01",
+   "duplicateOf": "S09"
+  },
+  {
+   "id": "S34",
+   "title": "Library Innovation Grants",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-14.example/library-innovation-grants?fbclid=abc123",
+   "deadline": "2027-05-08",
+   "duplicateOf": "S14"
+  },
+  {
+   "id": "S35",
+   "title": "Social Enterprise Accelerator",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://org-18.example/social-enterprise-accelerator/?utm_campaign=spring",
+   "deadline": "2027-09-08",
+   "duplicateOf": "S18"
+  },
+  {
+   "id": "S36",
+   "title": "Water Labs Grant",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://org-25.example/water-labs-grant?gclid=xyz",
+   "deadline": "2027-07-01",
+   "duplicateOf": "S25"
+  },
+  {
+   "id": "S37",
+   "title": "Blue River Community Fund",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://reposts.example/item/2",
+   "deadline": "2027-02-08",
+   "duplicateOf": "S02"
+  },
+  {
+   "id": "S38",
+   "title": "Night Photography Contest",
+   "type": "awards",
+   "edition": "2027",
+   "url": "https://reposts.example/item/10",
+   "deadline": "2027-01-08",
+   "duplicateOf": "S10"
+  },
+  {
+   "id": "S39",
+   "title": "Street Music Residency",
+   "type": "calls",
+   "edition": "2027",
+   "url": "https://reposts.example/item/16",
+   "deadline": "2027-07-22",
+   "duplicateOf": "S16"
+  },
+  {
+   "id": "S40",
+   "title": "Climate Reporting Course",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://reposts.example/item/23",
+   "deadline": "2027-05-15",
+   "duplicateOf": "S23"
+  },
+  {
+   "id": "S41",
+   "title": "Summer School on Open Data",
+   "type": "education",
+   "edition": "2027",
+   "url": "https://noticeboard.example/5",
+   "deadline": "2027-05-01",
+   "duplicateOf": "S05"
+  },
+  {
+   "id": "S42",
+   "title": "Funding for Local Radio Stations",
+   "type": "grants",
+   "edition": "2027",
+   "url": "https://noticeboard.example/22",
+   "deadline": "2027-04-08",
+   "duplicateOf": "S22"
+  },
+  {
+   "id": "S43",
+   "title": "Andes Research Fellowship",
+   "type": "education",
+   "edition": "2028",
+   "url": "https://org-1.example/andes-research-fellowship",
+   "deadline": "2028-02-08"
+  },
+  {
+   "id": "S44",
+   "title": "Circular Fashion Challenge",
+   "type": "awards",
+   "edition": "2028",
+   "url": "https://org-13.example/circular-fashion-challenge",
+   "deadline": "2028-05-08"
+  },
+  {
+   "id": "S45",
+   "title": "Children’s Book Prize",
+   "type": "awards",
+   "edition": "2028",
+   "url": "https://org-27.example/children-s-book-prize",
+   "deadline": "2028-01-22"
+  }
+ ]
+}

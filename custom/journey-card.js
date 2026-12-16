@@ -14,8 +14,8 @@
      in turn and a single video loops. Stops without media show bannerLogo. */
   var stops = {
     alcaldia: { org: 'Alcaldía Mayor de Bogotá', logo: logos + 'alcaldia-bogota.jpg', media: [{
-      src: previews + 'globo-walkthrough-loop.mp4', poster: previews + 'globo-walkthrough-loop.webp',
-      href: root + 'online/globo/', label: ['GLOBO walkthrough', 'Recorrido por GLOBO', 'GLOBO im Überblick']
+      src: previews + 'globo-dashboard.mp4', poster: previews + 'globo-dashboard.webp',
+      href: root + 'online/globo/', label: ['My GLOBO prototype', 'Mi prototipo para GLOBO', 'Mein GLOBO-Prototyp']
     }] },
     iex: { org: 'IEX Labs, CyPhy Life', logo: logos + 'cyphy-life.svg', media: [{
       src: previews + 'robopreneur-preview.mp4', poster: previews + 'robopreneur-preview.webp',

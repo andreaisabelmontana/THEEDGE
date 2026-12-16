@@ -6,15 +6,21 @@ window.EDGE_PROJECTS = [
   "helm": "20",
   "year": 2026,
   "date": "2026 · Ongoing",
-  "tagline": "Dashboard prototypes with interactive maps, filters and 17 proposed indicators for Bogotá City Government’s international cooperation reporting.",
+  "tagline": "A dashboard prototype for exploring Bogotá’s international cooperation, built with made-up data.",
   "label": "PROFESSIONAL CONTRIBUTION",
   "track": "Professional",
   "categories": [
     "Data & information"
   ],
-  "techstack": [],
+  "techstack": [
+    "React",
+    "TypeScript",
+    "Recharts",
+    "d3-geo"
+  ],
   "links": {
-    "live": "https://www.alcaldiabogota.gov.co/globo/",
+    "live": "https://andreaisabelmontana.github.io/globo-observatorio/",
+    "github": "https://github.com/andreaisabelmontana/globo-observatorio",
     "overview": "https://secretariageneral.gov.co/sites/default/files/2025-12/BP_Sistema%20de%20informaci%C3%B3n%20GLOBO.pdf"
   },
   "featured": true,
@@ -23,9 +29,9 @@ window.EDGE_PROJECTS = [
   ],
   "typeLabel": "Professional contribution",
   "summary": {
-    "en": "Dashboard prototypes with interactive maps, filters and 17 proposed indicators for Bogotá City Government’s international cooperation reporting.",
-    "es": "Prototipos de tableros con mapas interactivos, filtros y 17 indicadores propuestos para los reportes de cooperación internacional de la Alcaldía de Bogotá.",
-    "de": "Dashboard-Prototypen mit interaktiven Karten, Filtern und 17 vorgeschlagenen Indikatoren für die Berichterstattung der Stadt Bogotá zur internationalen Zusammenarbeit."
+    "en": "A dashboard prototype for exploring Bogotá’s international cooperation, built with made-up data.",
+    "es": "Un prototipo de tablero para explorar la cooperación internacional de Bogotá, hecho con datos ficticios.",
+    "de": "Ein Dashboard-Prototyp zu Bogotás internationaler Zusammenarbeit, gebaut mit erfundenen Daten."
   },
   "typeLabels": {
     "en": "Professional contribution",
@@ -34,6 +40,42 @@ window.EDGE_PROJECTS = [
   },
   "caseStudy": "./globo/",
   "cover": "../custom/organizations/alcaldia-bogota.jpg"
+},
+{
+  "slug": "boletin",
+  "title": "Boletín",
+  "year": 2026,
+  "date": "2026 · Ongoing",
+  "tagline": "A prototype that gathers international funding calls, removes repeats and sends unclear ones to a person.",
+  "label": "PROFESSIONAL CONTRIBUTION",
+  "track": "Professional",
+  "categories": [
+    "Data & information"
+  ],
+  "techstack": [
+    "JavaScript",
+    "Node.js"
+  ],
+  "links": {
+    "github": "https://github.com/andreaisabelmontana/THEEDGE/tree/main/online/boletin/demo"
+  },
+  "featured": true,
+  "subjects": [
+    "software"
+  ],
+  "typeLabel": "Professional contribution",
+  "summary": {
+    "en": "A prototype that gathers international funding calls, removes repeats and sends unclear ones to a person.",
+    "es": "Un prototipo que reúne convocatorias internacionales, quita las repetidas y deja las dudosas para que alguien las revise.",
+    "de": "Ein Prototyp, der internationale Ausschreibungen sammelt, Duplikate entfernt und unklare Fälle an einen Menschen gibt."
+  },
+  "typeLabels": {
+    "en": "Professional contribution",
+    "es": "Contribución profesional",
+    "de": "Beruflicher Beitrag"
+  },
+  "caseStudy": "./boletin/",
+  "cover": "../custom/project-screens/boletin-demo.webp"
 },
 {
   "slug": "notecrafted",

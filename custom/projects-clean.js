@@ -9,7 +9,7 @@
   /* Project origin, by slug. A project missing here only shows under "All projects". */
   var origin = {
     optitrack:'coursework', isolation:'coursework', arcade:'coursework', sona:'coursework',
-    globo:'real', 'top-living':'real', robopreneur:'real', djesthesia:'real', 'alma-de-maria':'real',
+    globo:'real', boletin:'real', 'top-living':'real', robopreneur:'real', djesthesia:'real', 'alma-de-maria':'real',
     notecrafted:'personal', '3d-anatomy':'personal', 'ladybug-girl':'personal', 'andreamontana-portfolio':'personal'
   };
   var typeCopy = {
@@ -47,8 +47,6 @@
       if(type && typeLabel && type.textContent!==typeLabel) type.textContent=typeLabel;
       var visualNote=card.querySelector('[data-project-visual-note]');
       if(visualNote) visualNote.textContent=({en:'AI-generated concept illustration',es:'Ilustración conceptual generada con IA',de:'KI-generierte Konzeptillustration'})[lang] || 'AI-generated concept illustration';
-      var sitePreviewNote=card.querySelector('[data-project-site-preview="globo"]');
-      if(sitePreviewNote) sitePreviewNote.textContent=({en:'Public site preview · 6 Nov 2026',es:'Vista del sitio público · 6 nov 2026',de:'Öffentliche Website · 6. Nov. 2026'})[lang] || 'Public site preview · 6 Nov 2026';
       var cta=card.querySelector('.project-card-cta-label');
       var ctaLabel=card.dataset.slug==='arte-de-la-montana' ? t.artCTA : (project && project.ctaLabels && project.ctaLabels[lang] || t.cta);
       if(cta && cta.textContent!==ctaLabel) cta.textContent=ctaLabel;
