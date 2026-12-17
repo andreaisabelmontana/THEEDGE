@@ -39,7 +39,7 @@ window.EDGE_PROJECTS = [
     "de": "Beruflicher Beitrag"
   },
   "caseStudy": "./globo/",
-  "cover": "../custom/organizations/alcaldia-bogota.jpg"
+  "cover": "../custom/project-previews/globo-site.webp"
 },
 {
   "slug": "boletin",
@@ -75,7 +75,7 @@ window.EDGE_PROJECTS = [
     "de": "Beruflicher Beitrag"
   },
   "caseStudy": "./boletin/",
-  "cover": "../custom/project-screens/boletin-demo.webp"
+  "cover": "../custom/project-previews/boletin-site.webp"
 },
 {
   "slug": "notecrafted",
