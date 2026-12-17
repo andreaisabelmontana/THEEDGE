@@ -615,7 +615,7 @@ window.EDGE_PROJECTS = [
       "de": "Eine aufgezeichnete Motion-Capture-Demonstration mit optischen OptiTrack-Kameras und Motive."
     },
     "caseStudy": "./optitrack/",
-    "cover": "../custom/project-previews/optitrack.webp",
+    "cover": "../custom/project-previews/optitrack-wand.webp",
     "typeLabels": {
       "en": "Motion capture",
       "es": "Captura de movimiento",
@@ -701,7 +701,7 @@ window.EDGE_PROJECTS = [
       "de": "Ein Strategiespiel mit Springerzügen, drei Schwierigkeitsstufen und sichtbarer KI-Suche."
     },
     "caseStudy": "./isolation/",
-    "cover": "../custom/project-previews/isolation.svg",
+    "cover": "../custom/project-previews/isolation-match.webp",
     "typeLabels": {
       "en": "Algorithms & games",
       "es": "Algoritmos y juegos",
