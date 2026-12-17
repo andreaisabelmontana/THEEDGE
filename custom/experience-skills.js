@@ -61,7 +61,7 @@
       'Los DJ moldean con las manos la música y las imágenes proyectadas.',
       'DJs formen Musik und projizierte Bilder mit den Händen.'),
     // The rest appear only when someone points at one of their skills.
-    project('3D Anatomy', 'online/3d-anatomy/', 'react typescript', previews + '3d-anatomy-preview.webp', previews + '3d-anatomy-preview.mp4',
+    project('3D Anatomy', 'online/3d-anatomy/', 'react typescript', previews + '3d-anatomy-explode.webp', previews + '3d-anatomy-explode.mp4',
       'Explore 2,234 parts of the human body.',
       'Explora 2.234 partes del cuerpo humano.',
       '2.234 Teile des menschlichen Körpers erkunden.'),

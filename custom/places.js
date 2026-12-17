@@ -227,7 +227,7 @@
     travel(close(item), stand);
   }
   function frame(list) { active = null; home = false; tell(); travel(around(list), stand); }
-  function whole() { active = null; home = true; tell(); travel(world(), stand); }
+  function whole() { if (note.contains(document.activeElement)) key.all.focus({ preventScroll: true }); active = null; home = true; tell(); travel(world(), stand); }
   key.all.addEventListener('click', whole);
   key.close.addEventListener('click', whole);
   key.out.addEventListener('click', function () {
@@ -235,7 +235,7 @@
     if (view.span * 1.9 > all.span) return whole();
     active = null; tell(); travel({ lon: view.lon, my: view.my, span: view.span * 1.9 }, stand);
   });
-  note.addEventListener('keydown', function (e) { if (e.key === 'Escape') whole(); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !home) whole(); });
 
   /* drag to look around; up and down still scrolls the page on a phone */
   let grab = null;

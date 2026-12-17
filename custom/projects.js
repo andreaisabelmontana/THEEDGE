@@ -217,7 +217,7 @@ window.EDGE_PROJECTS = [
       "de": "Ein Open-Source-Anatomieexplorer mit 2.234 BodyParts3D-Strukturen, Systemfiltern, Kamerasteuerung und Explosionsansicht, erweitert um Lernlisten."
     },
     "caseStudy": "./3d-anatomy/",
-    "cover": "../custom/project-previews/3d-anatomy-preview.webp",
+    "cover": "../custom/project-previews/3d-anatomy-explode.webp",
     "typeLabels": {
       "en": "3D & data visualization",
       "es": "3D y visualización de datos",
