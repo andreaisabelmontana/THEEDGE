@@ -376,7 +376,7 @@ window.EDGE_PROJECTS = [
       "de": "Du verteilst dein Geld auf viele Branchen, und die meisten stürzen am selben Tag ab. Das hier schätzt, wie oft das passiert."
     },
     "caseStudy": "./crash-risk/",
-    "cover": "../custom/project-previews/crash-risk.webp",
+    "cover": "../custom/project-previews/crash-risk-days.webp",
     "typeLabels": {
       "en": "High-performance computing",
       "es": "Computación de alto rendimiento",
@@ -415,7 +415,7 @@ window.EDGE_PROJECTS = [
       "de": "Die Mischung von Anlagen, die auf dem Papier am sichersten aussieht, kann reines Glück sein. Hier wird zuerst das Rauschen aus den Daten entfernt."
     },
     "caseStudy": "./portfolio-denoising/",
-    "cover": "../custom/project-previews/portfolio-denoising.webp",
+    "cover": "../custom/project-previews/portfolio-denoising-days.webp",
     "typeLabels": {
       "en": "Linear algebra",
       "es": "Álgebra lineal",
