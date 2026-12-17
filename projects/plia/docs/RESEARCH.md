@@ -12,13 +12,13 @@ Roediger and Karpicke (2006) compared restudy and free recall of prose. Restudy 
 
 ## Spacing: the retention horizon matters
 
-Cepeda and colleagues (2008) taught facts to more than 1,350 participants, varied review gaps up to 3.5 months and tested retention up to a year later. Increasing the gap initially helped and later hurt; the best gap depended on when the final test occurred. This supports review over time, not a universally optimal interval. Fact retention is also not equivalent to mastery of every complex skill. [Authors' paper](https://laplab.ucsd.edu/articles/Cepeda%20et%20al%202008_psychsci.pdf), [institutional record](https://escholarship.org/uc/item/0kp5q19x).
+Cepeda and colleagues (2008) taught facts to more than 1,350 participants, varied review gaps up to 3.5 months and tested retention up to a year later. Increasing the gap initially helped and later hurt; the best gap depended on when the final test occurred. This supports review over time, not a universally optimal interval. Fact retention is also not equivalent to mastery of every complex skill. [Primary paper](https://doi.org/10.1111/j.1467-9280.2008.02209.x), [institutional record](https://escholarship.org/uc/item/0kp5q19x).
 
 **Plia implication:** a future scheduler should use a learner's retrieval history and intended retention horizon. Spaced repetition is not implemented in 0.1.23.
 
 ## Adaptive review: use observed learning history
 
-Lindsey and colleagues (2014) embedded personalized retrieval review in a semester-long middle-school foreign-language course. With review time matched, later cumulative retention improved by 16.5% relative to massed study and 10.0% relative to generic spaced review. These are relative improvements, not percentage-point gains. The result concerns a specific population, course and scheduler. [Primary paper](https://doi.org/10.1177/0956797613504302), [authors' PDF](https://laplab.ucsd.edu/articles/LindseyShroyerPashlerMozer2014.pdf).
+Lindsey and colleagues (2014) embedded personalized retrieval review in a semester-long middle-school foreign-language course. With review time matched, later cumulative retention improved by 16.5% relative to massed study and 10.0% relative to generic spaced review. These are relative improvements, not percentage-point gains. The result concerns a specific population, course and scheduler. [Primary paper](https://doi.org/10.1177/0956797613504302).
 
 **Plia implication:** adapt at the item or concept level using observed answers and review history. These study percentages must never become Plia performance claims.
 
