@@ -25,7 +25,7 @@
     "About me": {"es":"Sobre mí","de":"Über mich"},
     "“If people sat outside and looked at the stars each night, I'll bet they'd live a lot differently.”": {"es":"«Si la gente se sentara afuera a mirar las estrellas cada noche, apuesto a que viviría de otra manera».","de":"„Wenn die Leute jeden Abend draußen säßen und die Sterne anschauten, würden sie bestimmt ganz anders leben.“"},
     es: {
-      "contact.copy": "Copiar", "contact.copied": "Copiado", "contact.time": "hora local", "contact.hi": "¡Hola!", "contact.bio": "Crecí construyendo con LEGO, siempre preguntándome qué más podía hacer con las mismas piezas. Todavía siento eso cuando programo o hago arte. La creatividad es mi forma de seguir mi curiosidad: hago algo y veo adónde me lleva.",
+      "contact.copy": "Copiar", "contact.copied": "Copiado", "contact.time": "hora local", "contact.languages": "Idiomas", "contact.hi": "¡Hola!", "contact.bio": "Crecí construyendo con LEGO, siempre preguntándome qué más podía hacer con las mismas piezas. Todavía siento eso cuando programo o hago arte. La creatividad es mi forma de seguir mi curiosidad: hago algo y veo adónde me lleva.",
       "footer.credits": "Créditos",
       "favorites.title": "Favoritos", "places.title": "Lugares",
       "favorites.ring": "Anillo", "favorites.sphere": "Esfera", "favorites.table": "Tabla",
@@ -57,7 +57,7 @@
       'cta.view': 'Ver',
     },
     de: {
-      "contact.copy": "Kopieren", "contact.copied": "Kopiert", "contact.time": "Uhr Ortszeit", "contact.hi": "Hallo!", "contact.bio": "Ich bin mit LEGO aufgewachsen und habe mich immer gefragt, was ich aus denselben Steinen noch bauen könnte. Beim Programmieren und beim Kunstmachen geht es mir heute genauso. Kreativität ist für mich eine Art, meiner Neugier zu folgen: Ich baue etwas und schaue, wohin es mich führt.",
+      "contact.copy": "Kopieren", "contact.copied": "Kopiert", "contact.time": "Uhr Ortszeit", "contact.languages": "Sprachen", "contact.hi": "Hallo!", "contact.bio": "Ich bin mit LEGO aufgewachsen und habe mich immer gefragt, was ich aus denselben Steinen noch bauen könnte. Beim Programmieren und beim Kunstmachen geht es mir heute genauso. Kreativität ist für mich eine Art, meiner Neugier zu folgen: Ich baue etwas und schaue, wohin es mich führt.",
       "footer.credits": "Quellen",
       "favorites.title": "Favoriten", "places.title": "Orte",
       "favorites.ring": "Ring", "favorites.sphere": "Kugel", "favorites.table": "Tabelle",
@@ -96,6 +96,8 @@
   const PHRASES = {
     "Spanish (native) \u00b7 English (fluent) \u00b7 German (beginner)": {"es": "Español (nativo) · Inglés (fluido) · Alemán (principiante)", "de": "Spanisch (Muttersprache) · Englisch (fließend) · Deutsch (Anfänger)"},
     "Internship agreement": {"es": "Convenio de prácticas", "de": "Praktikums\u00advereinbarung"},
+    "Based in": {"es": "Ubicación", "de": "Standort"},
+    "Madrid, Spain": {"es": "Madrid, España", "de": "Madrid, Spanien"},
     "Eligible through IE University": {"es": "Elegible a través de IE University", "de": "Über die IE University möglich"},
     "Contributed to DJthesia’s failure-free live demonstration at SIGGRAPH Real-Time Live! 2025 by testing the TouchDesigner–OptiTrack interface and calibrating cameras with a short-throw projector.": {"es": "Contribuí a la demostración en directo sin fallos de DJthesia en SIGGRAPH Real-Time Live! 2025 probando la interfaz TouchDesigner–OptiTrack y calibrando cámaras con un proyector de tiro corto.", "de": "Zur fehlerfreien Live-Demonstration von DJthesia bei SIGGRAPH Real-Time Live! 2025 beigetragen: die TouchDesigner–OptiTrack-Schnittstelle getestet und Kameras mit einem Kurzdistanzprojektor kalibriert."},
     "Prototyped interactive educational rewards with Intel RealSense projection mapping, and established a motion-capture-to-Blender workflow for character animation in Unity.": {"es": "Creé prototipos de recompensas educativas interactivas con proyección mapeada e Intel RealSense y establecí un flujo de captura de movimiento a Blender para animación de personajes en Unity.", "de": "Interaktive Lernbelohnungen mit Intel-RealSense-Projection-Mapping prototypisiert und einen Motion-Capture-zu-Blender-Workflow für Charakteranimation in Unity aufgebaut."},
