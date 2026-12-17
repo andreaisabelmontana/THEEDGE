@@ -36,7 +36,7 @@
       'Website of a Bogotá real estate agency, with search on a map.',
       'Sitio web de una inmobiliaria de Bogotá, con búsqueda en un mapa.',
       'Website einer Immobilienagentur in Bogotá, mit Suche auf der Karte.'),
-    project('Ladybug Girl', 'online/ladybug-girl/', 'threejs webgl blender javascript', previews + 'ladybug-girl.webp', '',
+    project('Ladybug Girl', 'online/ladybug-girl/', 'threejs webgl blender javascript', previews + 'ladybug-girl.webp', previews + 'ladybug-girl.mp4',
       'A small 3D world you explore as a ladybug girl.',
       'Un pequeño mundo 3D para explorar como una niña mariquita.',
       'Eine kleine 3D-Welt, die man als Marienkäfermädchen erkundet.'),

@@ -660,7 +660,7 @@ window.EDGE_PROJECTS = [
       "de": "Sechs Spieleklassiker, jeweils mit visualisiertem Löser: Wahrscheinlichkeit, Entropie, Constraint Solving, Negamax, IDA* und BFS."
     },
     "caseStudy": "./arcade/",
-    "cover": "../custom/project-previews/arcade.webp",
+    "cover": "../custom/project-previews/arcade-play.webp",
     "typeLabels": {
       "en": "Algorithms & games",
       "es": "Algoritmos y juegos",
