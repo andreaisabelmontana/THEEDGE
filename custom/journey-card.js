@@ -33,7 +33,9 @@
     ie: { org: 'IE University', logo: logos + 'ie-university-symbol.svg', media: [{
       poster: root + 'custom/leadership/ie-mascot.webp', label: ['With the IE mascot, 2024', 'Con la mascota de IE, 2024', 'Mit dem IE-Maskottchen, 2024']
     }] },
-    trinity: { org: 'Trinity College Dublin', logo: logos + 'trinity-cutout.webp', bannerLogo: logos + 'trinity-cutout.webp' },
+    trinity: { org: 'Trinity College Dublin', logo: logos + 'trinity-cutout.webp', media: [{
+      poster: root + 'custom/leadership/trinity-long-room.webp', label: ['The Long Room, 2022', 'La Long Room, 2022', 'Long Room, 2022']
+    }] },
     cng: { org: 'Colegio Nueva Granada', logo: logos + 'cng-seal-hd.webp', media: [{
       src: root + 'custom/experience-basketball/basketball-gameplay.mp4',
       poster: root + 'custom/experience-basketball/basketball-gameplay-poster.webp', portrait: true,
