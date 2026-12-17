@@ -337,7 +337,7 @@ window.EDGE_PROJECTS = [
       "de": "Man sucht einen Song und sieht seine Stimmung, von ruhig bis energiegeladen, vorhergesagt aus den Audiomerkmalen von Spotify."
     },
     "caseStudy": "./sona/",
-    "cover": "../custom/project-previews/sona.webp",
+    "cover": "../custom/project-previews/sona-app.webp",
     "typeLabels": {
       "en": "Machine learning",
       "es": "Aprendizaje automático",

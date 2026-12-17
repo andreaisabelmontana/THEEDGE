@@ -20,7 +20,7 @@
       'A dashboard prototype for Bogotá’s international cooperation, with made-up data.',
       'Un prototipo de tablero para la cooperación internacional de Bogotá, con datos ficticios.',
       'Ein Dashboard-Prototyp für Bogotás internationale Zusammenarbeit, mit erfundenen Daten.'),
-    project('Sona', 'online/sona/', 'python sklearn pandas numpy matplotlib', previews + 'sona.webp', previews + 'sona-reveal.mp4',
+    project('Sona', 'online/sona/', 'python sklearn pandas numpy matplotlib', previews + 'sona-app.webp', previews + 'sona-app.mp4',
       'Predicts the mood of a song from its Spotify audio features.',
       'Predice el ánimo de una canción a partir de sus características de audio en Spotify.',
       'Sagt die Stimmung eines Songs aus seinen Spotify-Audiomerkmalen voraus.'),
