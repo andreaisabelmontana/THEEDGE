@@ -73,11 +73,11 @@
       'A sign-in page that leads to an iceberg you share with other visitors.',
       'Una página de acceso que lleva a un iceberg compartido con otros visitantes.',
       'Eine Anmeldeseite, die zu einem Eisberg führt, den man mit anderen teilt.'),
-    project('ER Flow', 'online/er-flow/', 'javascript python pandas', previews + 'er-flow.webp', previews + 'er-flow.mp4',
+    project('ER Flow', 'online/er-flow/', 'javascript python pandas', previews + 'er-flow-demo.webp', previews + 'er-flow-demo.mp4',
       'The same nurses at better hours: 7 minutes of waiting instead of 33, in a simulation.',
       'El mismo personal en mejores horarios: 7 minutos de espera en vez de 33, en una simulación.',
       'Gleich viele Pflegekräfte zu besseren Zeiten: 7 statt 33 Minuten Wartezeit, in einer Simulation.'),
-    project('Weak Link', 'online/weak-link/', 'javascript', previews + 'weak-link.webp', previews + 'weak-link.mp4',
+    project('Weak Link', 'online/weak-link/', 'javascript', previews + 'weak-link-demo.webp', previews + 'weak-link-demo.mp4',
       'Finds the pipe a town can least afford to lose.',
       'Encuentra el tubo que un pueblo menos puede perder.',
       'Findet das Rohr, auf das eine Stadt am wenigsten verzichten kann.')
